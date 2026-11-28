@@ -1,0 +1,244 @@
+{
+ "fetched_at": "2026-11-28T16:01:45+00:00",
+ "banks": {
+  "People's Bank": {
+   "rates": {
+    "3": {
+     "rate": 7.71,
+     "basis": "AER"
+    },
+    "6": {
+     "rate": 7.9,
+     "basis": "AER"
+    },
+    "12": {
+     "rate": 8.75,
+     "basis": "AER"
+    }
+   },
+   "error": null,
+   "url": "https://www.peoplesbank.lk/interest-rates/",
+   "read_at": "2026-11-28T16:01:45+00:00"
+  },
+  "NSB": {
+   "rates": {
+    "3": {
+     "rate": 6.92,
+     "basis": "AER"
+    },
+    "6": {
+     "rate": 7.12,
+     "basis": "AER"
+    },
+    "12": {
+     "rate": 7.25,
+     "basis": "AER"
+    }
+   },
+   "error": null,
+   "url": "https://www.nsb.lk/rates-tarriffs/rupee-deposit-rates/",
+   "read_at": "2026-11-28T16:01:45+00:00"
+  },
+  "Commercial Bank": {
+   "rates": {
+    "3": null,
+    "6": null,
+    "12": null
+   },
+   "error": "No 3/6/12 month rates found on the page",
+   "url": "https://www.combank.lk/business-banking/domestic-banking/fixed-deposits",
+   "read_at": null
+  },
+  "HNB": {
+   "rates": {
+    "3": {
+     "rate": 9.31,
+     "basis": "AER"
+    },
+    "6": {
+     "rate": 9.99,
+     "basis": "AER"
+    },
+    "12": {
+     "rate": 10.0,
+     "basis": "AER"
+    }
+   },
+   "error": null,
+   "url": "https://www.hnb.lk/interest-rates/fixed-deposits",
+   "read_at": "2026-11-28T16:01:45+00:00"
+  },
+  "Sampath": {
+   "rates": {
+    "3": null,
+    "6": null,
+    "12": null
+   },
+   "error": "No 3/6/12 month rates found on the page",
+   "url": "https://www.sampath.lk/personal-banking/term-deposit-accounts/regular-deposits/Fixed-Deposits?category=personal_banking",
+   "read_at": null
+  },
+  "NDB": {
+   "rates": {
+    "3": {
+     "rate": 9.84,
+     "basis": "AER"
+    },
+    "6": {
+     "rate": 9.99,
+     "basis": "AER"
+    },
+    "12": {
+     "rate": 10.0,
+     "basis": "AER"
+    }
+   },
+   "error": null,
+   "url": "https://www.ndbbank.com/rates/interest-rates-on-deposits#fixeddeposits",
+   "read_at": "2026-11-28T16:01:45+00:00"
+  },
+  "DFCC": {
+   "rates": {
+    "3": {
+     "rate": 9.5,
+     "basis": "nominal"
+    },
+    "6": {
+     "rate": 9.75,
+     "basis": "nominal"
+    },
+    "12": {
+     "rate": 10.0,
+     "basis": "nominal"
+    }
+   },
+   "error": null,
+   "url": "https://www.dfcc.lk/rates-and-tariff?tab=fixed_deposits",
+   "read_at": "2026-11-28T16:01:45+00:00"
+  },
+  "Seylan": {
+   "rates": {
+    "3": {
+     "rate": 9.31,
+     "basis": "AER"
+    },
+    "6": {
+     "rate": 9.99,
+     "basis": "AER"
+    },
+    "12": {
+     "rate": 10.0,
+     "basis": "AER"
+    }
+   },
+   "error": null,
+   "url": "https://www.seylan.lk/interest-rates",
+   "read_at": "2026-11-28T16:01:45+00:00"
+  },
+  "Nations Trust": {
+   "rates": {
+    "3": null,
+    "6": null,
+    "12": null
+   },
+   "error": "No 3/6/12 month rates found on the page",
+   "url": "https://www.nationstrust.com/deposit-interest-rates",
+   "read_at": null
+  },
+  "Pan Asia": {
+   "rates": {
+    "3": {
+     "rate": 9.31,
+     "basis": "AER"
+    },
+    "6": {
+     "rate": 9.73,
+     "basis": "AER"
+    },
+    "12": {
+     "rate": 11.1,
+     "basis": "AER"
+    }
+   },
+   "error": null,
+   "url": "https://www.pabcbank.com/corporate-banking/fixed-deposits/fixed-deposits-3/#cRate",
+   "read_at": "2026-11-28T16:01:45+00:00"
+  },
+  "Union Bank": {
+   "rates": {
+    "3": {
+     "rate": 9.31,
+     "basis": "AER"
+    },
+    "6": {
+     "rate": 9.99,
+     "basis": "AER"
+    },
+    "12": {
+     "rate": 10.5,
+     "basis": "AER"
+    }
+   },
+   "error": null,
+   "url": "https://www.unionb.com/interest-rates/fixed-deposits/",
+   "read_at": "2026-11-28T16:01:45+00:00"
+  },
+  "Cargills Bank": {
+   "rates": {
+    "3": {
+     "rate": 9.75,
+     "basis": "nominal"
+    },
+    "6": {
+     "rate": 10.0,
+     "basis": "nominal"
+    },
+    "12": {
+     "rate": 10.25,
+     "basis": "nominal"
+    }
+   },
+   "error": null,
+   "url": "https://www.cargillsbank.com/deposit-interest-rates",
+   "read_at": "2026-11-28T16:01:45+00:00"
+  },
+  "SDB": {
+   "rates": {
+    "3": {
+     "rate": 9.58,
+     "basis": "AER"
+    },
+    "6": {
+     "rate": 8.94,
+     "basis": "AER"
+    },
+    "12": {
+     "rate": 11.0,
+     "basis": "AER"
+    }
+   },
+   "error": null,
+   "url": "https://www.sdb.lk/en/rates",
+   "read_at": "2026-11-28T16:01:45+00:00"
+  },
+  "RDB": {
+   "rates": {
+    "3": {
+     "rate": 9.31,
+     "basis": "AER"
+    },
+    "6": {
+     "rate": 9.73,
+     "basis": "AER"
+    },
+    "12": {
+     "rate": 10.25,
+     "basis": "nominal"
+    }
+   },
+   "error": null,
+   "url": "https://www.rdb.lk/interest-rates/",
+   "read_at": "2026-11-28T16:01:45+00:00"
+  }
+ }
+}

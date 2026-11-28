@@ -1,0 +1,508 @@
+== People's Bank == ok
+-- table, heading: Fixed deposits (Minimum deposit Rs. 5,000/-)
+Period | At Maturity p.a. | Monthly p.a.
+01 Month | 7.00% 7.23% (AER) | -
+03 Months | 7.50% 7.71%(AER) | 7.25% 7.50%(AER)
+06 Months | 7.75% 7.90%(AER) | 7.50% 7.76%(AER)
+12 Months | 8.75% 8.75%(AER) | 8.45% 8.79%(AER)
+24 Months | 9.50% 9.09%(AER) | 8.75% 9.11%(AER)
+36 Months | 10.00% 9.14%(AER) | 8.80% 9.16%(AER)
+48 Months | 10.50% 9.16%(AER) | 8.80% 9.16%(AER)
+60 Months | 11.00% 9.16%(AER) | 8.80% 9.16%(AER)
+-- table, heading: "People's Wealth" Fixed Deposit (Minimum deposit Rs. 250,000/-)
+Applicable for f
+Period | At Maturity p.a. | Monthly p.a.
+2 Years | 10.00% 9.54% (AER) | 9.15% 9.54% (AER)
+3 Years | 10.50% 9.55%(AER) | 9.15% 9.54%(AER)
+4 Years | 11.00% 9.54%(AER) | 9.15% 9.54%(AER)
+5 Years | 11.50% 9.51%(AER) | 9.10% 9.49%(AER)
+-- table, heading: Interest rates for Co-operative sector (Minimum deposit Rs. 5,000/-)
+Term | Co-operative sector (%)
+Period | At Maturity p.a | Monthly p.a.
+01 Month | 8.00% 8.30%(AER) | -
+03 Months | 8.50% 8.77% (AER) | -
+06 Months | 8.75% 8.94%(AER) | -
+12 Months | 9.75% 9.75%(AER) | 9.35% 9.76%(AER)
+24 Months | 10.50% 10.00%(AER) | 9.60% 10.03%(AER)
+36 Months | 11.00% 9.97%(AER) | 9.55% 9.98%(AER)
+48 Months | 11.50% 9.92%(AER) | 9.50% 9.92%(AER)
+60 Months | 12.00% 9.86%(AER) | 9.45% 9.87%(AER)
+-- table, heading: Interest Rates For Samurdhi (Minimum Deposit Rs.5,000/-)
+Period | At Maturity p.a. | Monthly p.a.
+01 Month | 7.00% 7.23%(AER) | -
+03 Months | 7.50% 7.71%(AER) | -
+06 Months | 7.75% 7.90%(AER) | -
+12 Months | 8.75% 8.75%(AER) | 8.45% 8.79%(AER)
+-- table, heading: Parinatha Interest Rates (Minimum Deposit Rs.5,000/-)
+Period | At Maturity p.a. | Monthly p.a.
+06 Months | 7.75% 7.90%(AER) | 7.60% 7.87%(AER)
+12 Months | 8.87% 8.87%(AER) | 8.45% 8.79%(AER)
+24 Months | 9.50% 9.09%(AER) | 8.75% 9.11%(AER)
+-- table, heading: 8.75%
+9.11%(AER)
+Period | At Maturity p.a. | Monthly p.a.
+06 Months | 8.00% 8.16%(AER) | 7.85% 8.14%(AER)
+12 Months | 9.00% 9.00%(AER) | 8.65% 9.00%(AER)
+24 Months | 9.75% 9.35%(AER) | 8.95% 9.33%(AER)
+== NSB == ok
+-- table, heading: Savings Deposits W.E.F. 02/06/2026
+Details | Minimum Deposit | Annual Interest Rate(%) | Method of Interest Calculation | Payment of Interest | Effective Interest Rate(%)
+Ordinary Savings | 5/- | 03.00 | Daily | Monthly | 
+Postal Savings | 5/- | 03.00 | Monthly | Yearly | 
+Rata Ithuru | 100/- | 03.00 | Daily | Monthly | 
+Sthree | 500/- | 03.00 | Daily | Monthly | 
+Hapan and Punchi Hapan | 5/- | 03.50 | Daily | Monthly | 
+Ithuru Mithuru (i’m) | 1000/- | 03.00- 03.50 | Daily | Monthly | 
+Neo | 1000/- | 03.00- 03.25 | Daily | Monthly | 
+Ithurum Niwasa | 5000/- | 03.00 | Daily | Monthly | 
+Happy Savings | 1000/- | 03.00 – 06.00 | Daily | Monthly | 
+Smile | 100/- | 03.00 | Daily | Quarterly | 
+Pas Avurudu Account | 100/- – 1000/- | 07.75 | Daily | Monthly | 
+Pension Plus | 1000/- | 3.25 – 7.55 | Daily | Monthly | 
+Premier Savings Resident Sri Lankans | 1,000,000/- | 7.50-8.00 | Daily | Monthly | 
+Premier Savings – Sri Lankan citizens employed abroad & Sri Lankan citizens reside outside Sri Lanka | 500,000/- | 7.00-8.00 | Daily | Monthly | 
+Premier Savings- Corporate Customers -Non-lndividual | 5,000,000/- | 7.75-8.00 | Daily | Monthly | 
+-- table, heading: Term Deposits W.E.F. 02/06/2026
+Details | Minimum Deposit | Annual Interest Rate(%) | Method of Interest Calculation | Payment of Interest | Effective Interest Rate(%)
+Fixed Deposit 60 Months (Triple A) | 100,000/- | 08.25 | Maturity | Maturity | 07.15
+Fixed Deposit 60 Months (Triple A) | 1,000,000/- | 07.00 | Monthly | Monthly | 07.23
+Fixed Deposit 60 Months (For Retirement benefits) | 1,000,000/- | 07.50 | Monthly | Monthly | 07.76
+Fixed Deposit 48 Months (Triple A) | 1,000,000/- | 08.00 | Maturity | Maturity | 07.19
+Fixed Deposit 48 Months (Triple A) | 1,000,000/- | 07.00 | Monthly | Monthly | 07.23
+Fixed Deposit 36 Months (Triple A) | 25,000/- | 07.75 | Maturity | Maturity | 07.22
+Fixed Deposit 36 Months (Triple A) | 1,000,000/- | 07.00 | Monthly | Monthly | 07.23
+Fixed Deposit 24 Months | 1,000,000/- | 07.25 | Monthly | Monthly | 07.50
+Fixed Deposit 24 Months | 1000/- | 07.75 | Maturity | Maturity | 07.47
+Fixed Deposit 12 Months | 1000/- | 07.25 | Maturity | Maturity | 07.25
+12 Months -Monthly | 25,000/- | 07.00 | Monthly | Monthly | 07.23
+Fixed Deposit 07 Months | 500,000/- | 07.10 | Maturity | Maturity | 07.20
+Fixed Deposit 06 Months | 1000/- | 07.00 | Maturity | Maturity | 07.12
+Fixed Deposit 04 months | 500,000/- | 06.85 | Maturity | Maturity | 07.01
+Fixed Deposit 03 months | 1000/- | 06.75 | Maturity | Maturity | 06.92
+Fixed Deposit 01 month | 500,000/- | 06.25 | Maturity | Maturity | 06.43
+Pensioners A/C-Monthly | 25,000/- | 07.25 | Monthly | Monthly | 07.50
+Gaurawa (Monthly) | 25,000/- | 07.25 | Monthly | Monthly | 07.50
+Gaurawa (Maturity) | 25,000/- | 07.50 | Maturity | Maturity | 07.50
+Gaurawa + (Monthly) | 25,000/- | 07.50 | Monthly | Monthly | 07.76
+Gaurawa + (Maturity) | 25,000/- | 07.75 | Maturity | Maturity | 07.75
+Endowment Scheme | 500/- | 07.25 | Yearly | Yearly | –
+-- table, heading: Certificate of Deposits W.E.F. 02/06/2026
+Details | Minimum Deposit | Annual Interest Rate(%) | Method of Interest Calculation | Payment of Interest | Effective Interest Rate(%)
+National Savings Certificates – 03 Months | 500/- to 25000/- | 06.75 | Maturity | Maturity | 
+National Savings Certificates – 06 Months | 500/- to 25000/- | 07.00 | Maturity | Maturity | 
+National Savings Certificates – 12 Months | 500/- to 25000/- | 07.25 | Maturity | Maturity | 
+National Savings Certificates – 24 Months | 500/- to 25000/- | 07.75 | Maturity | Maturity | 
+National Savings Certificates – 36 Months | 500/- to 25000/- | 07.75 | Maturity | Maturity | 
+National Savings Certificates – 48 Months | 500/- to 25000/- | 08.00 | Maturity | Maturity | 
+Prarthana Childrens Savings Certificates (From Day 1 to year 16) | 5000/- to 100000/- | 07.25 | Yearly | Monthly | 
+Prarthana + | 25,000/- | 07.25 | Yearly | Yearly | 
+== Commercial Bank == No 3/6/12 month rates found on the page
+== HNB == ok
+-- table, heading: Fixed Deposits
+Period | Monthly | Quarterly | Semi Annually | Annually | Maturity | Annual Effective Rate
+1 Month | - | - | - | - | 8.00% | 8.30%
+3 Months | - | - | - | - | 9.00% | 9.31%
+6 Months | - | - | - | - | 9.75% | 9.99%
+12 Months | 9.55% | - | - | - | 10.00% | 10.00%
+24 Months | 10.8% | - | - | 11.35% | 12.00% | 11.35%
+36 Months | 9.55% | - | 9.75% | 9.95% | 11.00% | 9.95%
+48 Months | 9.15% | 9.20% | 9.35% | 9.55% | 11.00% | 9.55%
+60 Months | 10.05% | 10.15% | 10.25% | 10.55% | 13.00% | 10.55%
+-- table, heading: Special Fixed Deposits
+Period | Rate | Annual Effective Rate (AER) | Special Comments
+4 Months | 11.00% | 11.41% | Non Renewable
+9 Months | 11.00% | 11.15% | Non Renewable
+15 Months | 12.00% | 11.83% | Non Renewable
+18 Months | 12.00% | 11.67% | Non Renewable
+-- table, heading: Senior Citizen Fixed Deposits
+Period | Monthly | Maturity | AER
+12 Months | 10.05% | 10.50% | 10.50%
+-- table, heading: Sathkara Fixed Deposits
+Period | Monthly | Quarterly | Semi Annually | Annually | Maturity | AER
+3 Months | - | - | - | - | 9.25% | 9.58%
+6 Months | - | - | - | - | 10.00% | 10.25%
+12 Months | 10.05% | - | - | - | 10.50% | 10.50%
+== Sampath == No 3/6/12 month rates found on the page
+== NDB == ok
+-- table, heading: Foreign Currency Fixed Deposits
+Last Updated On: 2026-08-24
+Fixed Deposits | Min. rate as at 2026-08-24 | Annual Effective Rate as at 2026-08-24
+1 Month | Interest Payable at Maturity | 8.00% | 8.30%
+Neos FD Maturity | 8.25% | 8.57%
+3 Months | Interest Payable Monthly | 9.20% | 9.60%
+Interest Payable at Maturity | 9.50% | 9.84%
+Neos FD Maturity | 9.75% | 10.11%
+100 Days | Interest payable at Maturity | 9.50% | 9.83%
+200 Days | Interest payable at Maturity | 9.75% | 9.96%
+6 Months | Interest Payable Monthly | 9.40% | 9.82%
+Interest Payable at Maturity | 9.75% | 9.99%
+Neos FD Maturity | 10.00% | 10.25%
+9 Months | Interest Payable Monthly | 9.35% | 9.76%
+Interest Payable at Maturity | 9.75% | 9.87%
+Neos FD Maturity | 10.00% | 10.12%
+1 year | Interest Payable Monthly | 9.55% | 9.98%
+Interest Payable at Maturity | 10.00% | 10.00%
+Interest Payable at Quarterly | 9.65% | 10.00%
+Neos FD Maturity | 11.00% | 11.00%
+2 years | Interest Payable Monthly | 10.00% | 10.47%
+Interest Payable at Maturity | 11.00% | 10.45%
+Interest Payable at Quarterly | 10.05% | 10.44%
+Interest Payable at Annually | 10.45% | 10.45%
+Neos FD Maturity | 11.25% | 10.68%
+3 years | Interest Payable Monthly | 9.90% | 10.36%
+-- table, heading: Foreign Currency Fixed Deposits
+Last Updated On: 2026-08-24
+Savings Deposits | Description | Min. rate as at 2026-08-24 | Annual Effective Rate as at 2026-08-24
+Easy Saver | Tier 1 0-2,499.99 | 0.00% | 0.00%
+Tier 2 2,500 and above | 2.25% | 2.27%
+Salary Max Savings | Tier 1 0-2,499.99 | 0.00% | 0.00%
+Tier 2 2,500 and above | 2.50% | 2.53%
+Shilpa Children's Savings Account | Tier 1 0-999.99 | 0.00% | 0.00%
+Tier 2 1,000 and above | 2.50% | 2.53%
+Tier 3 Reward Interest (Net) | 5.00% | 5.12%
+Real Saver | Tier 1 0 - 2,499.99 | 0.00% | 0.00%
+Tier 2 2,500 and above | 2.00% | 2.02%
+Reward Interest (Net) | 4.00% | 4.07%
+Money Market Savings | Tier 1 0 - 999,999.99 | 2.00% | 2.02%
+Tier 2 1,000,000.00 and above | 7.50% | 7.76%
+NDB Pixel | Tier 1 0 - 4999.99 | 0.00% | 0.00%
+Tier 2 5000 and above | 2.50% | 2.53%
+Araliya Savings | Tier 1 0 - 2,499.99 | 0.00% | 0.00%
+Tier 2 2,500 and above | 2.50% | 2.53%
+Reward Interest (Net) | 3.125% | 3.17%
+Aachara Savings | Tier 1 0 - 999.99 | 0.00% | 0.00%
+Tier 2 1000.00 and above | 3.00% | 3.04%
+Saving Planner - Individual | 1 Year | 7.50% | 7.76%
+2-5 Years | 8.50% | 8.84%
+6 - 10 Years | 8.50% | 8.84%
+Saving Planner - Minor | 1 Year | 7.50% | 7.76%
+-- table, heading: Foreign Currency Fixed Deposits
+Last Updated On: 2026-08-24
+Foreign Currency Savings Deposits | Min. rate as at 2026-08-24 | Annual Effective Rate as at 2026-08-24
+US Dollar | 1.00% | 1.00%
+Sterling Pound | 1.00% | 1.00%
+Euro | 0.75% | 0.75%
+Australian Dollar | 1.00% | 1.00%
+Canadian Dollar | 1.00% | 1.00%
+Norwegian Krone | 0.25% | 0.25%
+Singapore Dollar | 0.25% | 0.25%
+Swedish Krona | 0.15% | 0.15%
+Danish Krone | 0.10% | 0.10%
+New Zealand Dollar | 1.00% | 1.00%
+Hong Kong Dollar | 0.25% | 0.25%
+Swiss Franc | 0.50% | 0.50%
+Japanese Yen | 0.00% | 0.00%
+Chinese Yuan | 1.00% | 1.00%
+-- table, heading: Foreign Currency Fixed Deposits
+Last Updated On: 2026-08-24
+Foreign Currency Fixed Deposits | Min. rate as at 2026-08-24 | Annual Effective Rate as at 2026-08-24
+US Dollar
+01 Month | 3.75% | 3.82%
+03 Months | 4.25% | 4.32%
+06 Months | 4.50% | 4.55%
+12 Months (Monthly) | 4.40% | 4.49%
+12 Months (Maturity) | 4.50% | 4.50%
+24 Months (Monthly) | 4.30% | 4.39%
+24 Months (Maturity) | 4.50% | 4.40%
+36 Month | 4.75% | 4.54%
+48 Month | 4.85% | 4.53%
+60 Month | 5.00% | 4.56%
+Sterling Pound
+01 Month | 2.25% | 2.27%
+03 Months | 3.50% | 3.55%
+06 Months | 4.00% | 4.04%
+12 Months (Monthly) | 4.15% | 4.23%
+12 Months (Maturity) | 4.25% | 4.25%
+24 Month | 4.25% | 4.16%
+36 Month | 4.25% | 4.08%
+48 Month | 4.25% | 4.00%
+60 Month | 4.25% | 3.93%
+Euro
+01 Month | 1.25% | 1.26%
+== DFCC == ok
+-- table, heading: (W.E.F 06 November 2026)
+Category | 1 Month | 2 Months | 3 Months | 6 Months | 1 Year
+Nominal | 7.75% | 7.75% | 9.50% | 9.75% | 10.00%
+AER | 8.03% | 8.00% | 9.84% | 9.99% | 10.00%
+Monthly | - | - | 9.43% | 9.56% | 9.57%
+AER | - | - | 9.84% | 9.99% | 10.00%
+-- table, heading: (W.E.F 06 November 2026)
+Time period | Nominal | AER
+3 Months | 9.50% | 9.84%
+6 Months | 9.75% | 9.99%
+1 Year | 10.50% | 10.50%
+-- table, heading: (W.E.F 05 November 2026)
+Time period | Nominal | AER
+3 Months | 9.43% | 9.84%
+6 Months | 9.56% | 9.99%
+1 Year | 10.03% | 10.50%
+-- table, heading: (W.E.F 06 November 2026)
+Category | 1 Year | 2 Years | 3 Years | 4 Years | 5 Years
+Nominal | 10.00% | 11.00% | 11.25% | 12.00% | 12.50%
+AER | 10.00% | 10.45% | 10.18% | 10.30% | 10.20%
+Monthly | 9.57% | 9.98% | 9.73% | 9.84% | 9.75%
+AER | 10.00% | 10.45% | 10.18% | 10.30% | 10.20%
+Quarterly | 9.65% | 10.07% | 9.81% | 9.92% | 9.83%
+AER | 10.00% | 10.45% | 10.18% | 10.30% | 10.20%
+Bi Annually | 9.76% | 10.19% | 9.93% | 10.05% | 9.95%
+AER | 10.00% | 10.45% | 10.18% | 10.30% | 10.20%
+Annually | 10.00% | 10.45% | 10.18% | 10.30% | 10.20%
+AER | 10.00% | 10.45% | 10.18% | 10.30% | 10.20%
+-- table, heading: Special Fixed Deposit Product
+Product | Tenor | Nominal Rate | AER
+FD | 100 days | 11.25% | 11.72%
+FD | 200 days | 11.50% | 11.80%
+FD | 300 days | 11.00% | 11.11%
+FD | 400 days | 11.50% | 11.44%
+-- table, heading: Foreign Currency Fixed Deposit Rates
+Category | USD | GBP | EUR | JPY | AUD | SGD | CAD | CHF | CNY | NOK | SEK | HKD | NZD
+01 Month | 2.50% | 3.25% | 1.50% | 1.00% | 3.25% | 0.50% | 2.00% | 0.60% | 1.50% | 0.25% | 0.15% | 0.60% | 1.00%
+AER | 2.53% | 3.30% | 1.51% | 1.00% | 3.30% | 0.50% | 2.02% | 0.60% | 1.51% | 0.25% | 0.15% | 0.60% | 1.00%
+03 Months - Maturity | 4.00% | 3.50% | 2.00% | 1.50% | 3.50% | 1.50% | 2.25% | 0.75% | 2.00% | 0.50% | 0.25% | 0.75% | 1.50%
+AER | 4.06% | 3.55% | 2.02% | 1.51% | 3.55% | 1.51% | 2.27% | 0.75% | 2.02% | 0.50% | 0.25% | 0.75% | 1.51%
+03 Months - Monthly | 3.99% | - | - | - | - | - | - | - | - | - | - | - | -
+AER | 4.06% | - | - | - | - | - | - | - | - | - | - | - | -
+06 Months - Maturity | 4.25% | 3.75% | 2.75% | 1.75% | 3.75% | 1.75% | 2.25% | 0.90% | 2.25% | 0.75% | 0.40% | 0.90% | 1.75%
+AER | 4.30% | 3.79% | 2.78% | 1.76% | 3.79% | 1.76% | 2.26% | 0.90% | 2.26% | 0.75% | 0.40% | 0.90% | 1.76%
+06 Months - Monthly | 4.22% | - | - | - | - | - | - | - | - | - | - | - | -
+AER | 4.30% | - | - | - | - | - | - | - | - | - | - | - | -
+01 Year - Maturity | 4.50% | 4.00% | 3.00% | 2.00% | 4.00% | 2.00% | 2.50% | 1.00% | 2.50% | 1.00% | 0.50% | 1.25% | 2.25%
+AER | 4.50% | 4.00% | 3.00% | 2.00% | 4.00% | 2.00% | 2.50% | 1.00% | 2.50% | 1.00% | 0.50% | 1.25% | 2.25%
+01 Year - Monthly | 4.41% | 3.93% | 2.96% | - | 3.93% | - | - | - | - | - | - | - | -
+AER | 4.50% | 4.00% | 3.00% | - | 4.00% | - | - | - | - | - | - | - | -
+2 Years - Maturity | 4.75% | 4.00% | 3.00% | - | 4.25% | - | - | - | - | - | - | - | -
+AER | 4.64% | 3.92% | 2.96% | - | 4.16% | - | - | - | - | - | - | - | -
+2 Years- Annually | 4.64% | 3.92% | 2.96% | - | 4.16% | - | - | - | - | - | - | - | -
+AER | 4.64% | 3.92% | 2.96% | - | 4.16% | - | - | - | - | - | - | - | -
+2 Years - Monthly | 4.54% | 3.85% | 2.92% | - | 4.09% | - | - | - | - | - | - | - | -
+AER | 4.64% | 3.92% | 2.96% | - | 4.16% | - | - | - | - | - | - | - | -
+3 Years - Maturity | 4.75% | 4.00% | 3.25% | - | 4.50% | - | - | - | - | - | - | - | -
+AER | 4.54% | 3.85% | 3.15% | - | 4.31% | - | - | - | - | - | - | - | -
+3 Years- Annually | 4.54% | 3.85% | 3.15% | - | 4.31% | - | - | - | - | - | - | - | -
+AER | 4.54% | 3.85% | 3.15% | - | 4.31% | - | - | - | - | - | - | - | -
+== Seylan == ok
+-- table, heading: 21.10.2026 w.e.f
+ | Interest Rate % p.a. | AER %
+Below LKR 999.99 | 0.00 | 0.00
+LKR 1,000.00 to LKR 9,999.99 | 2.00 | 2.02
+LKR 10,000.00 & above | 2.50 | 2.53
+-- table, heading: w.e.f. 21.10.2026
+ | Interest Rate % p.a. | AER %
+Minor Savings | 4.00 | 4.07
+-- table, heading: w.e.f. 21.10.2026
+ | Interest Rate % p.a. | AER %
+Seylfie Youth Account | 3.00 | 3.04
+-- table, heading: w.e.f. 21.10.2026
+Amount | Interest Rate % p.a. | AER %
+Below LKR 9,999 | 2.00 | 2.02
+LKR 10,000 to LKR 99,999 | 2.50 | 2.53
+Above LKR 100,000 | 3.00 | 3.04
+-- table, heading: w.e.f. 21.10.2026
+Account Balance | Interest Rate % p.a. | AER %
+Below 999.99 | 0.00 | -
+LKR 1,000 - LKR 9,999 | 2.00 | 2.02
+LKR 10,000 - LKR 49,999 | 2.50 | 2.53
+LKR 50,000/- and above | 3.00 | 3.04
+-- table, heading: Money Market Savings Account
+Amount | Interest Rate % p.a. | AER %
+Below LKR 9,999 | 0.00 | 0.00
+LKR 10,000 - LKR 499,999 | 2.50 | 2.53
+LKR 500,000 - LKR 999,999 | 5.25 | 5.38
+LKR 1,000,000 - LKR 9,999,999 | 6.25 | 6.43
+LKR 10,000,000 & above | 7.00 | 7.23
+== Nations Trust == No 3/6/12 month rates found on the page
+== Pan Asia == ok
+-- table, heading: Fixed Deposits Rates & Fees
+With effective from: - 2026-11-26
+-- table, heading: Fixed Deposits Rates & Fees
+ | 1 Month | 3 Months | 4 Months | 5 Months | 6 Months | 7 Months | 10 Months | 12 Months
+ | Maturity | Maturity | Maturity | Maturity | Monthly | Maturity | Maturity | Maturity | Monthly | Biannual | Maturity
+Int.Rate (p.a.) | 8.00% | 9.00% | 11.50% | 9.75% | 9.32% | 9.50% | 11.75% | 11.00% | 8.65% | 8.81% | 9.00%
+AER | 8.30% | 9.31% | 11.95% | 10.03% | 9.73% | 9.73% | 12.04% | 11.10% | 9.00% | 9.00% | 9.00%
+-- table, heading: Fixed Deposits Rates & Fees
+ | 13 Months | 24 Months | 30 Months | 36 Months
+ | Maturity | Monthly | Biannual | Annual | Maturity | Maturity | Monthly | Biannual | Annual | Maturity
+Int.Rate (p.a.) | 11.00% | 9.98% | 10.19% | 10.45% | 11.00% | 12.50% | 9.16% | 9.34% | 9.56% | 10.50%
+AER | 10.95% | 10.45% | 10.45% | 10.45% | 10.45% | 11.49% | 9.56% | 9.56% | 9.56% | 9.56%
+-- table, heading: Fixed Deposits Rates & Fees
+ | 48 Months | 60 Months | 10 Years
+ | Monthly | Biannual | Annual | Maturity | Monthly | Biannual | Annual | Maturity | Monthly | Biannual | Annual | Maturity
+Int.Rate (p.a.) | 9.15% | 9.33% | 9.54% | 11.00% | 10.06% | 10.27% | 10.53% | 13.00% | 10.00% | 9.37% | 9.60% | 15.00%
+AER | 9.54% | 9.54% | 9.54% | 9.54% | 10.53% | 10.53% | 10.53% | 10.53% | 10.47% | 9.60% | 9.60% | 9.60%
+== Union Bank == ok
+-- table, heading: Fixed Deposits
+MONTHS | MATURITY % | AER % | MONTHLY % | AER %
+01 | 08.00 | 08.30 | - | -
+03 | 09.00 | 09.31 | 08.35 | 08.68
+06 | 09.75 | 09.99 | 09.50 | 09.92
+12 | 10.50 | 10.50 | 09.85 | 10.31
+24 | 12.00 | 11.36 | 10.50 | 11.02
+36 | 12.00 | 10.78 | 10.15 | 10.64
+48 | 12.00 | 10.30 | 09.75 | 10.20
+60 | 13.50 | 10.87 | 10.25 | 10.75
+12 (Senior Citizens) | 9.50 | 09.50 | 09.00 | 09.38
+Premature withdrawals (penal rate) 1.00% |  |  |  | 
+== Cargills Bank == ok
+-- table, heading: Special Fixed Deposits
+Period | Interest Paid at Maturity (p.a) | A.E.R | Interest Paid at Monthly (p.a) | A.E.R
+60 Days | 7.00% | 7.21% |  | 
+100 Days | 9.00% | 9.30% |  | 
+200 Days | 9.50% | 9.70% |  | 
+11 Months | 8.50% | 8.53% | 8.20% | 8.52%
+13 Months | 11.50% | 11.45% | 10.89% | 11.45%
+300 Days | 9.75% | 9.83% |  | 
+500 Days | 10.50% | 10.31% | 9.85% | 10.31%
+18 Months | 8.25% | 8.09% | 7.80% | 8.08%
+1000 Days | 12.00% | 10.93% | 10.40% | 10.91%
+-- table, heading: Fixed Deposits (LKR)
+Tenor | Maturity | A.E.R. | Monthly | A.E.R. | Annually
+01 month | 8.75% | 9.11% | – | – | –
+03 Month | 9.75% | 10.11% | – | – | –
+04 Month | 11.25% | 11.68% |  |  | 
+06 Month | 10.00% | 10.25% | 9.80% | 10.25% | –
+09 Month | 10.00% | 10.12% | 9.68% | 10.12% | 
+26 Month | 13.00% | 12.25% | 11.60% | 12.24% | 
+1 Year | 10.25% | 10.25% | 9.80% | 10.25% | 10.25%
+2 Years | 11.00% | 10.45% | 9.95% | 10.42% | 10.45%
+3 Years | 11.60% | 10.47% | 10.00% | 10.47% | 10.47%
+4 Years | 12.25% | 10.48% | 10.00% | 10.47% | 10.48%
+5 Years | 15.00% | 11.84% | 11.20% | 11.79% | 11.84%
+-- table, heading: Account Types
+Account Type | Rate P.A. | A.E.R.
+Cargills Cash Savings Account | 3.00% | 3.05%
+Savings Account – Senior Citizens | 5.00% | 5.13%
+Abhimani Women’s Savings Account | 3.00% | 3.05%
+Podihitiyo Children’s Savings Account (Maximum interest rate up to) | 7.50% | 7.79%
+Salary Account (Maximum interest rate up to) | 5.00% | 5.12%
+High return saver(Maximum interest rate up to) | 6.00% | 6.18%
+-- table, heading: Senior Citizen Fixed Deposits
+Tenor | Maturity | Monthly
+1 Month | 8.75% | –
+3 Months | 9.75% | –
+6 Months | 10.00% | 9.80%
+9 Months | 10.00% | 9.68%
+1 Year | 10.25% | 9.80%
+2 Years | 11.00% | 9.95%
+3 Years | 11.60% | 10.00%
+4 Years | 12.25% | 10.00%
+5 Years | 15.00% | 11.20%
+-- table, heading: Call Deposits
+Tenor | Maturity
+7 Days | 4.00%
+-- table, heading: Foreign Currency Deposit Rates
+
+Currency Type | Savings Interest Rate | Interest Frequency | Fixed Deposits
+1 Month | 3 Months | 6 Months | 1 Year
+USD | 1.75% | At Maturity | Int. Rate (p.a.) | 4.00% | 4.50% | 4.75% | 5.00%
+ | AER | 4.07% | 4.58% | 4.81% | 5.00%
+Monthly | Int. Rate (p.a.) | N/A | N/A | 4.70% | 4.85%
+ | AER | N/A | N/A | 4.80% | 4.96%
+Annual | Int. Rate (p.a.) | N/A | N/A | N/A | 5.00%
+EUR | 0.50% | At Maturity | Int. Rate (p.a.) | 1.00% | 1.00% | 1.00% | 1.00%
+AER | 1.00% | 1.00% | 1.00% | 1.00%
+GBP | 0.50% | At Maturity | Int. Rate (p.a.) | 1.00% | 1.00% | 1.00% | 1.00%
+AER | 1.00% | 1.00% | 1.00% | 1.00%
+== SDB == ok
+-- table, heading: Toggle navigation
+Product Type | Interest Rate (p.a)
+SDB Lakdaru | Below Rs. 5,000 - 2.50% Above Rs. 5,000 - 4.50%
+SDB Business Saver | Below 5,000: 0.00% 5,000 to below 100,000: 3.00% 100,000 to below 500,000: 3.50% 500,000 to below 1 Mn: 4.00% 1 Mn to below 5 Mn: 4.50% 5 Mn to 50 Mn: 5.00% 50 Mn & above: 6.00%
+SDB Jawaya | Below Rs 1 Mn: 3.00% Rs 1 Mn & Above: 3.25%
+SDB Uththamavi | Below Rs 1 Mn: 3.00% Rs 1 Mn & Above: 3.25%
+SDB Top Saver Plus | Below 5,000: 0.00% 5,000 to below 100,000: 3.00% 100,000 to below 500,000: 3.50% 500,000 to below 1 Mn: 4.00% 1 Mn to below 5 Mn: 4.50% 5 Mn to 50 Mn: 5.00% 50 Mn & above: 6.00%
+SDB Savings / Investment / New Bhagya Savings | 2.50%
+SDB Upahara Savings | Less than Rs 1 Mn: 3.00% Rs 1 Mn & Above: 3.25%
+SDB Dashaka | Rs 1,000 – Rs 99,999: 3.00% Rs 100,000 – Rs 999,999: 3.25% Rs 1 Mn & Above: 3.50%
+SDB Corporate Top Saver | Below Rs 25,000: 0.00% Rs 25,000 to below Rs 100,000: 3.00% Rs 100,000 to below Rs 500,000: 3.25% Rs 500,000 to below Rs 1Mn: 3.50% Rs 1Mn to below Rs 5Mn: 4.00% Rs 5Mn to below Rs 10Mn: 4.50% Rs 10Mn to below Rs 25Mn: 4.75% Rs 25Mn to below Rs 50Mn: 5.00% Rs 50Mn & above: 6.00%
+SDB Co-Operative Top Saver | Below Rs 25,000: 0.00% Rs 25,000 to below Rs 100,000: 3.00% Rs 100,000 to below Rs 500,000: 3.25% Rs 500,000 to below Rs 1Mn: 3.50% Rs 1Mn to below Rs 5Mn: 4.00% Rs 5Mn to below Rs 10Mn: 4.50% Rs 10Mn to below Rs 25Mn: 4.75% Rs 25Mn to below Rs 50Mn: 5.00% Rs 50Mn & above: 6.00%
+SDB Sahanya Savings | Rs 5,000 – Rs 99,999: 2.50% Rs 100,000 – Rs 999,999: 3.00% Rs 1 Mn & above: 4.00%
+SDB Dayada Investment Plan | 5.25%
+SDB Uththamavi Investment | 5.00%
+SDB Ayojana Investment Plan (Below 2 Years) | 7.50%
+SDB Ayojana Investment Plan (2 Years and above) | 10.00%
+Upay Savings | 2.50%
+Seven Day Call Deposits | 6.00% p.a. (AER 6.17% for over Rs. 250,000)
+5 years Annual | 9.75% (Interest release annually)
+Agri Saving Account | Rs. 1,000 & above: 3.00% Rs.10,000 & above: 3.50%
+Money Market Savings | Rs.500,000 & above: 7.50% Rs.25 Mn & above: 8.00% Rs.50 Mn & above: 8.50%
+Uththamavi Suraksha | Rs.100,000 & above (FV): 7.00%
+Savings Certificate | 3.00%
+Conditions apply
+-- table, heading: Interest Rate (p.a)
+ | 1 Month | 3 Months | 6 Months | 12 Months | 24 Months | 36 Months | 48 Months | 60 Months | 120 Months
+Maturity | 7.50% | 9.25% | 8.75% | 11.00% | 11.00% | 11.25% | 12.00% | 13.75% | 13.00%
+AER | 7.76% | 9.58% | 8.94% | 11.00% | 10.45% | 10.18% | 10.30% | 11.03% | 8.69%
+Monthly | - | - | - | 9.50% | 9.25% | 9.50% | 9.75% | 10.50% | 9.75%
+AER | - | - | - | 9.92% | 8.51% | 9.92% | 10.20% | 11.02% | 10.20%
+With effect from 28th October 2026
+-- table, heading: With effect from 28th October 2026
+Upahara FD Rs.10,000/- & above (Over 55 of Age) | 1 Month | 3 Months | 6 Months | 12 Months | 13 Months | 24 Months | 36 Months | 48 Months | 60 Months | 120 Months
+Maturity | 7.50% | 9.25% | 8.75% | 11.00% | 11.25% | 11.25% | 11.50% | 12.25% | 13.75% | 13.00%
+AER | 7.76% | 9.58% | 8.94% | 11.00% | 11.20% | 10.68% | 10.38% | 10.48% | 11.03% | 8.69%
+Monthly | - | - | - | 9.50% | 10.60% | 9.50% | 9.75% | 9.80% | 10.50% | 9.75%
+AER | - | - | - | 9.92% | 11.13% | 8.72% | 10.20% | 10.25% | 11.02% | 10.20%
+With effect from 28th October 2026
+* Conditions apply
+-- table, heading: *
+ | 12 Months | 24 Months | 36 Months | 48 Months | 60 Months | 120 Months
+Maturity | 11.00% | 11.00% | 11.25% | 12.00% | 13.75% | 13.00%
+AER | 11.00% | 10.45% | 10.18% | 10.30% | 11.03% | 8.69%
+With effect from 28th October 2026
+-- table, heading: SDB Power Fixed Deposits
+ | 120 Days | 210 Days | 330 Days | 390 Days
+Interest Rate at Maturity | 11.00% | 11.50% | 11.00% | 11.25%
+AER | 11.41% | 11.78% | 11.06% | 11.21%
+With effect from 28th October 2026
+* Conditions apply
+-- table, heading: Special Fixed Deposits
+ | 100 Days | 200 Days
+Interest Rate at Maturity | 11.00% | 11.50%
+AER | 11.45% | 11.80%
+With effect from 28th October 2026
+* Conditions apply
+== RDB == ok
+-- table, heading: Fixed Deposits
+Details | Interest paid on Maturity (% p.a)
+RDB MAX FD – 400 Days | 10.25% (AER 10.20 %)
+Minimum Deposit (Rs) 500,000.00
+RDB MAX FD – 100 Days | 9.25% (AER 9.56 %)
+Minimum Deposit (Rs) 500,000.00
+RDB MAX FD – 6 Months | 9.50% (AER 9.73%)
+Minimum Deposit (Rs) 500,000.00
+RDB MAX FD – 10 Months | 9.75% (AER 9.83 %)
+Minimum Deposit (Rs) 500,000.00
+RDB MAX FD – 01 Year | 10% (AER 10.00%)
+Minimum Deposit (Rs) 500,000.00
+RDB MAX 3 (Personal)-03 Years | 11.25% (AER 10.18%)
+Minimum Deposit (Rs) 25,000.00
+RDB MAX 3 (Corporate) 03 Years | 11.25% (AER 10.18%)
+Minimum Deposit (Rs) 25,000.00
+-- table, heading: Interest paid on Maturity (% p.a)
+Details | Interest paid on Maturity (% p.a) | Interest paid Monthly (% p.a.) | Interest paid Annually (% p.a.)
+FD – 04 Months | 8.00% | – | –
+Minimum Deposit (Rs) 1,000,000.00 | (AER 8.22%)
+FD – 18 Months Minimum Deposit (Rs) 50,000.00 | 10.50% |  | 
+(AER 10.24%)
+-- table, heading: Interest paid Annually (% p.a.)
+Details | Interest paid on Maturity (% p.a.) | Interest paid Monthly (% p.a.) | Interest paid Annually (% p.a.)
+FD – 01 Month | 7.00% (AER 7.23%) | – | –
+FD – 02 Months | 7.25% (AER 7.47%) | – | –
+FD – 03 Months | 9.00% (AER 9.31%) | – | –
+FD – 06 Months | 9.5% (AER 9.73%) | – | –
+FD – 09 Months | 8.10% (AER 8.18%) | – | –
+FD – 01 Year | 10.00% (AER 10.00 %) | 9.6% (AER 10.03 %) | 10.00% (AER 10.00 %)
+FD – 02 Years | 10.75% (AER 10.23 %) | 9.60 % (AER 10.05 %) | 10.00 % (AER 10.00 %)
+-- table, heading: Annually (% p.a.)
+FD – 03 Years | 11.25% (AER 10.18 %) | 9.6% (AER 10.06 %) | 10.00% (AER 10.00%)
+FD – 04 Years | 11.75 % (AER 10.11 %) | 9.6 % (AER 10.07 %) | 10.00 % (AER 10.00 %)
+FD – 05 Years | 12.25% (AER 10.03%) | 9.6% (AER 10.07 %) | 10.00 % (AER 10.00 %)
+
+Details | Interest paid on Maturity (% p.a.) | Interest paid Monthly (% p.a.) | Interest paid Annually (% p.a.)
+FD – Senior Citizens (Age above 60 yrs) – 1 Year | 10.25% (AER 10.25%) | 9.8% (AER 10.25%) | –
+ |  |  | 
+
+Details | Interest paid on Maturity (% p.a.) | Interest paid Monthly (% %p.a.) | Interest paid Annually (% p.a.)
+FD – Athata Poliya – 1 Year | 7.75% (AER 7.75%) | – | –
+
+Details | Interest paid on Maturity (% p.a.) | Interest paid Monthly (% p.a.) | Interest paid Annually (% p.a.)
+Call Deposits – 7 Days Call Deposits Minimum Deposit (Rs) 50,000.00 | 7.00% (AER 7.25%) | – | –
