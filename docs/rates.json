@@ -1,5 +1,5 @@
 {
- "fetched_at": "2026-11-28T22:04:34+00:00",
+ "fetched_at": "2026-11-28T23:01:49+00:00",
  "banks": {
   "People's Bank": {
    "rates": {
@@ -18,7 +18,7 @@
    },
    "error": null,
    "url": "https://www.peoplesbank.lk/interest-rates/",
-   "read_at": "2026-11-28T22:04:34+00:00"
+   "read_at": "2026-11-28T23:01:49+00:00"
   },
   "NSB": {
    "rates": {
@@ -37,7 +37,7 @@
    },
    "error": null,
    "url": "https://www.nsb.lk/rates-tarriffs/rupee-deposit-rates/",
-   "read_at": "2026-11-28T22:04:34+00:00"
+   "read_at": "2026-11-28T23:01:49+00:00"
   },
   "Commercial Bank": {
    "rates": {
@@ -66,7 +66,7 @@
    },
    "error": null,
    "url": "https://www.hnb.lk/interest-rates/fixed-deposits",
-   "read_at": "2026-11-28T22:04:34+00:00"
+   "read_at": "2026-11-28T23:01:49+00:00"
   },
   "Sampath": {
    "rates": {
@@ -95,7 +95,7 @@
    },
    "error": null,
    "url": "https://www.ndbbank.com/rates/interest-rates-on-deposits#fixeddeposits",
-   "read_at": "2026-11-28T22:04:34+00:00"
+   "read_at": "2026-11-28T23:01:49+00:00"
   },
   "DFCC": {
    "rates": {
@@ -114,7 +114,7 @@
    },
    "error": null,
    "url": "https://www.dfcc.lk/rates-and-tariff?tab=fixed_deposits",
-   "read_at": "2026-11-28T22:04:34+00:00"
+   "read_at": "2026-11-28T23:01:49+00:00"
   },
   "Seylan": {
    "rates": {
@@ -133,7 +133,7 @@
    },
    "error": null,
    "url": "https://www.seylan.lk/interest-rates",
-   "read_at": "2026-11-28T22:04:34+00:00"
+   "read_at": "2026-11-28T23:01:49+00:00"
   },
   "Nations Trust": {
    "rates": {
@@ -172,7 +172,7 @@
    },
    "error": null,
    "url": "https://www.pabcbank.com/corporate-banking/fixed-deposits/fixed-deposits-3/#cRate",
-   "read_at": "2026-11-28T22:04:34+00:00"
+   "read_at": "2026-11-28T23:01:49+00:00"
   },
   "Union Bank": {
    "rates": {
@@ -191,7 +191,7 @@
    },
    "error": null,
    "url": "https://www.unionb.com/interest-rates/fixed-deposits/",
-   "read_at": "2026-11-28T22:04:34+00:00"
+   "read_at": "2026-11-28T23:01:49+00:00"
   },
   "Cargills Bank": {
    "rates": {
@@ -210,7 +210,7 @@
    },
    "error": null,
    "url": "https://www.cargillsbank.com/deposit-interest-rates",
-   "read_at": "2026-11-28T22:04:34+00:00"
+   "read_at": "2026-11-28T23:01:49+00:00"
   },
   "SDB": {
    "rates": {
@@ -229,7 +229,7 @@
    },
    "error": null,
    "url": "https://www.sdb.lk/en/rates",
-   "read_at": "2026-11-28T22:04:34+00:00"
+   "read_at": "2026-11-28T23:01:49+00:00"
   },
   "RDB": {
    "rates": {
@@ -248,7 +248,7 @@
    },
    "error": null,
    "url": "https://www.rdb.lk/interest-rates/",
-   "read_at": "2026-11-28T22:04:34+00:00"
+   "read_at": "2026-11-28T23:01:49+00:00"
   }
  }
 }
