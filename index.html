@@ -12,8 +12,7 @@
 <title>Sri Lanka FD and T-bill planner</title>
 <link href="https://fonts.googleapis.com/css2?family=Newsreader:opsz,wght@6..72,500;6..72,600&family=Figtree:wght@400;500;600&display=swap" rel="stylesheet">
 <style>
-:root{--bg:#eef2f3;--panel:#fff;--ink:#0f2a37;--mute:#5b7280;--line:#d4dde1;--fd:#0f5e73;--tb:#d9992b;--warn:#b4492f;--ok:#2f7d5a;
-box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+:root{--bg:#eef2f3;--panel:#fff;--ink:#0f2a37;--mute:#5b7280;--line:#d4dde1;--fd:#0f5e73;--tb:#d9992b;--warn:#b4492f;--ok:#2f7d5a;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
 @media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0b1a22;--panel:#13262f;--ink:#e6eef1;--mute:#8fa5b0;--line:#27404b;--fd:#4cb3cc;--tb:#e8b04f;--warn:#e8826a;--ok:#5fc08f}}
 :root[data-theme="dark"]{--bg:#0b1a22;--panel:#13262f;--ink:#e6eef1;--mute:#8fa5b0;--line:#27404b;--fd:#4cb3cc;--tb:#e8b04f;--warn:#e8826a;--ok:#5fc08f}
 *{box-sizing:border-box}
@@ -45,12 +44,32 @@ td input{width:76px;text-align:right;padding:4px 6px}
 .warn{color:var(--warn);font-size:13px}
 .note{font-size:13px;color:var(--mute);margin-top:16px}
 h2{font:600 20px/1.2 Newsreader,Georgia,serif;margin:22px 0 8px}
+.pass{margin-bottom:20px}
+.pass .row{display:flex;gap:8px;margin-top:10px}
+.pass .row input{flex:1;min-width:0}
+.btn{padding:9px 14px;border:1px solid var(--fd);border-radius:6px;background:var(--fd);color:#fff;font:inherit;font-weight:600;cursor:pointer}
+.btn.ghost{background:transparent;color:var(--fd)}
+.pstat{font-weight:500}
+.pstat.on{color:var(--ok)}
+.locked td{text-align:left!important;white-space:normal;color:var(--warn);font-size:13px}
 </style>
 </head>
 <body>
 <main>
 <h1>Sri Lanka FD and T-bill planner</h1>
 <p class="sub">Enter an amount, risk profile and tenure. The planner splits the money between fixed deposits and Treasury bills, and spreads the FD slice across banks.</p>
+
+<section class="card pass" id="passbox" aria-label="Pass">
+<div class="pstat" id="pstat">Free preview</div>
+<p class="hint" id="phelp"></p>
+<div class="row" id="prow">
+<input id="pcode" type="text" placeholder="Paste your pass code" autocomplete="off" autocapitalize="off" spellcheck="false" aria-label="Pass code">
+<button class="btn" id="pgo" type="button">Unlock</button>
+</div>
+<p class="hint" id="pmsg" role="status"></p>
+<button class="btn ghost" id="pout" type="button" style="display:none;margin-top:8px">Remove code from this device</button>
+</section>
+
 <div class="grid">
 <section class="card" aria-label="Inputs">
 <label for="amt">Amount (LKR)</label>
@@ -84,16 +103,71 @@ h2{font:600 20px/1.2 Newsreader,Georgia,serif;margin:22px 0 8px}
 </main>
 <script>
 const INSURED=1100000;
+const FREE_BANKS=3;
+const HELP_TEXT="A 3-month pass unlocks live rates for all banks. To buy one, contact InvestMe Consultants.";
+const STORE_KEY="fd_pass_code";
 const NAMES=["People's Bank", "NSB", "Commercial Bank", "HNB", "Sampath", "NDB", "DFCC", "Seylan", "Nations Trust", "Pan Asia", "Union Bank", "Cargills Bank", "SDB", "RDB"];
 const SNAP={"People's Bank": [7.71, 7.9, 8.75], "Seylan": [9.31, 9.99, 10.0], "Nations Trust": [9.31, 9.99, 10.0], "Union Bank": [9.31, 9.99, 10.5], "Cargills Bank": [10.11, 10.25, 10.25], "SDB": [9.58, 8.94, 11.0], "RDB": [9.31, 9.73, 10.0], "Pan Asia": [9.31, 9.73, 9.0], "NSB": [6.92, 7.12, 7.25], "NDB": [9.84, 9.99, 10.0]};
-const DATA={};
-NAMES.forEach(n=>{DATA[n]=SNAP[n]?{snap:true,rates:{3:{rate:SNAP[n][0],basis:"AER"},6:{rate:SNAP[n][1],basis:"AER"},12:{rate:SNAP[n][2],basis:"AER"}}}:{rates:{}}});
+let DATA={};
+function initData(){DATA={};NAMES.forEach(n=>{DATA[n]=SNAP[n]?{snap:true,rates:{3:{rate:SNAP[n][0],basis:"AER"},6:{rate:SNAP[n][1],basis:"AER"},12:{rate:SNAP[n][2],basis:"AER"}}}:{rates:{}}});}
+initData();
 const OVR={3:{},6:{},12:{}};
 const BASE={conservative:.4,balanced:.5,aggressive:.6};
 const $=id=>document.getElementById(id);
 const f0=n=>Math.round(n).toLocaleString("en-LK");
 const pc=n=>n.toFixed(2)+"%";
-let polling=null,lastMsg="Live fetch is not running (open through python app.py). Showing the saved snapshot.";
+let polling=null,lastMsg="Starting...",pass=null,pubKey=null,latest=0;
+
+/* ---------- pass codes ---------- */
+function nowMs(){return Math.max(Date.now(),latest)}
+function b64u(s){s=s.replace(/-/g,"+").replace(/_/g,"/");s+="=".repeat((4-s.length%4)%4);return Uint8Array.from(atob(s),c=>c.charCodeAt(0))}
+async function checkCode(code){
+  const bad=(m,keep)=>({ok:false,msg:m,keep:!!keep});
+  if(!pubKey)return bad("Pass checking is not switched on yet. Please try again later.",true);
+  if(!(window.crypto&&crypto.subtle))return bad("This browser cannot check codes. Open the page in Chrome or Safari over https.",true);
+  const parts=String(code||"").replace(/\s+/g,"").split(".");
+  if(parts.length!==2||!parts[0]||!parts[1])return bad("That code is not in the right format. Paste the whole code.");
+  let payload,sig;
+  try{payload=b64u(parts[0]);sig=b64u(parts[1])}catch(e){return bad("That code is not in the right format. Paste the whole code.")}
+  let good=false;
+  try{
+    const key=await crypto.subtle.importKey("jwk",pubKey,{name:"ECDSA",namedCurve:"P-256"},false,["verify"]);
+    good=await crypto.subtle.verify({name:"ECDSA",hash:"SHA-256"},key,sig,payload);
+  }catch(e){return bad("This browser could not check the code.",true)}
+  if(!good)return bad("That code is not valid. Check that you pasted all of it.");
+  const f=new TextDecoder().decode(payload).split("|");
+  const end=new Date(f[1]+"T23:59:59");
+  if(!f[1]||isNaN(end))return bad("That code is not valid.");
+  return{ok:true,name:f[0],exp:f[1],end:end.getTime()};
+}
+function save(code){try{if(code)localStorage.setItem(STORE_KEY,code);else localStorage.removeItem(STORE_KEY)}catch(e){}}
+function stored(){try{return localStorage.getItem(STORE_KEY)||""}catch(e){return ""}}
+function renderPass(){
+  const on=!!pass,st=$("pstat");
+  st.className="pstat"+(on?" on":"");
+  if(on){
+    const days=Math.max(0,Math.ceil((pass.end-nowMs())/864e5));
+    st.textContent="Pass active for "+pass.name+". Valid until "+pass.exp+" ("+days+" day"+(days===1?"":"s")+" left).";
+    $("phelp").textContent="";
+  }else{
+    st.textContent="Free preview: saved snapshot rates and the top "+FREE_BANKS+" banks.";
+    $("phelp").textContent=HELP_TEXT;
+  }
+  $("prow").style.display=on?"none":"flex";
+  $("pout").style.display=on?"":"none";
+  $("rf").style.display=on?"":"none";
+}
+function endPass(msg){pass=null;save("");initData();lastMsg="Free preview. These are saved snapshot rates, not live.";renderPass();$("pmsg").textContent=msg||"";run()}
+function recheck(){if(pass&&pass.end<nowMs())endPass("Your pass expired on "+pass.exp+". Enter a new code to unlock live rates.")}
+async function tryCode(code,quiet){
+  const r=await checkCode(code);
+  if(!r.ok){if(!quiet)$("pmsg").textContent=r.msg;else if(!r.keep)save("");return false}
+  if(r.end<nowMs()){if(!quiet)$("pmsg").textContent="That pass expired on "+r.exp+".";else save("");return false}
+  pass={name:r.name,exp:r.exp,end:r.end};save(code.replace(/\s+/g,""));
+  $("pmsg").textContent="";$("pcode").value="";renderPass();return true;
+}
+
+/* ---------- planner ---------- */
 function get(n,m){const d=DATA[n],o=OVR[m][n];const r=d.rates&&d.rates[m];
   if(o!=null)return{rate:o,basis:"edited",status:"Edited by you"};
   if(r)return{rate:r.rate,basis:r.basis,status:d.stale?"Old read "+(d.read_at||"").slice(0,10)+", "+r.basis:(d.snap?"Snapshot, ":"Live, ")+r.basis};
@@ -102,7 +176,8 @@ function run(){
   const amt=+$("amt").value||0,risk=$("risk").value,m=$("mon").value;
   const tb=+$("tb").value||0,wf=(+$("wf").value||0)/100,wt=(+$("wt").value||0)/100;
   const all=NAMES.map(n=>({n,...get(n,m)}));
-  const rows=all.filter(x=>x.rate!=null).sort((a,b)=>b.rate-a.rate);
+  let rows=all.filter(x=>x.rate!=null).sort((a,b)=>b.rate-a.rate);
+  if(!pass)rows=rows.slice(0,FREE_BANKS);
   $("split").nextElementSibling&&$("split").nextElementSibling.classList.contains("warn")&&$("split").nextElementSibling.remove();
   if(!rows.length){$("head").textContent="No rates yet";$("bar").innerHTML="";$("stats").innerHTML="";$("split").innerHTML="";}
   else{
@@ -121,34 +196,48 @@ function run(){
   let h='<tr><th>Bank</th><th>Gross</th><th>Net</th><th>Amount (LKR)</th><th>Net interest a year</th></tr>';
   top.forEach(r=>{h+='<tr><td>'+r.n+'</td><td>'+pc(r.rate)+'</td><td>'+pc(r.rate*(1-wf))+'</td><td>'+f0(per)+(per>INSURED?' <span class="warn">over insured limit</span>':'')+'</td><td>'+f0(per*r.rate/100*(1-wf))+'</td></tr>'});
   $("split").innerHTML=h;
-  if(n<need)$("split").insertAdjacentHTML("afterend",'<p class="warn">More banks are needed to keep every deposit under the insured limit.</p>');}
-  const ordered=[...rows,...all.filter(x=>x.rate==null)];
-  $("rates").innerHTML='<tr><th>Bank</th><th>Rate (% a year)</th><th>Status</th></tr>'+ordered.map(x=>'<tr><td>'+x.n+'</td><td>'+(x.rate!=null?'<input type="number" step="0.05" value="'+x.rate+'" data-b="'+x.n.replace(/"/g,"")+'" aria-label="'+x.n+' rate">':'-')+'</td><td'+(x.rate==null?' class="warn"':'')+'>'+x.status+'</td></tr>').join("");
+  if(n<need)$("split").insertAdjacentHTML("afterend",'<p class="warn">'+(pass?"More banks are needed to keep every deposit under the insured limit.":"Unlock all banks with a pass to spread this amount and keep every deposit under the insured limit.")+'</p>');}
+  const ordered=pass?[...rows,...all.filter(x=>x.rate==null)]:rows;
+  $("rates").innerHTML='<tr><th>Bank</th><th>Rate (% a year)</th><th>Status</th></tr>'+ordered.map(x=>'<tr><td>'+x.n+'</td><td>'+(x.rate!=null?'<input type="number" step="0.05" value="'+x.rate+'" data-b="'+x.n.replace(/"/g,"")+'" aria-label="'+x.n+' rate">':'-')+'</td><td'+(x.rate==null?' class="warn"':'')+'>'+x.status+'</td></tr>').join("")+(pass?"":'<tr class="locked"><td colspan="3">'+(NAMES.length-FREE_BANKS)+' more banks and live hourly rates are unlocked with a pass.</td></tr>');
   document.querySelectorAll("#rates input").forEach(i=>i.onchange=()=>{OVR[m][i.dataset.b]=+i.value||0;run()});
   const aer=rows.filter(x=>x.basis==="AER").length,nom=rows.filter(x=>x.basis==="nominal").length;
-  $("jmsg").textContent=lastMsg+" "+rows.length+" of "+NAMES.length+" banks have a "+m+"-month rate."+(aer&&nom?" Mixed bases: "+aer+" AER, "+nom+" nominal, so the ranking is not like for like.":"");
+  $("jmsg").textContent=pass?lastMsg+" "+rows.length+" of "+NAMES.length+" banks have a "+m+"-month rate."+(aer&&nom?" Mixed bases: "+aer+" AER, "+nom+" nominal, so the ranking is not like for like.":""):lastMsg;
 }
 function apply(s,mode){
   Object.entries(s.banks||{}).forEach(([n,b])=>{if(!DATA[n])return;DATA[n]={rates:{3:b.rates["3"],6:b.rates["6"],12:b.rates["12"]},error:b.error,stale:b.stale,read_at:b.read_at};});
   if(mode==="static"){
     const t=new Date(s.fetched_at),hrs=(Date.now()-t)/36e5;
+    if(!isNaN(t))latest=Math.max(latest,t.getTime());
     lastMsg="Rates read automatically on "+t.toLocaleString()+" (updated about every hour)."+(hrs>6?" These rates are more than 6 hours old, so check the update job.":"");
     return}
   if(s.running){NAMES.forEach(n=>{if(!(s.banks||{})[n])DATA[n].pending=true});lastMsg="Reading banks: "+s.done+" of "+s.total+" done.";}
   else lastMsg=s.fetched_at?"Live rates read "+s.fetched_at.replace("T"," ")+".":"Waiting for the first read.";
 }
 async function poll(force){
+  if(!pass){lastMsg="Free preview. These are saved snapshot rates, not live.";run();return}
   let s=null,mode="";
   try{const r=await fetch("rates.json?t="+Date.now());if(r.ok){s=await r.json();mode="static"}}catch(e){}
   if(!s){try{const r=await fetch("/api/state"+(force?"?refresh=1":""));if(r.ok){s=await r.json();mode="live"}}catch(e){}}
   if(!s){lastMsg="Live data is not available yet, so the saved snapshot is shown.";run();return}
-  apply(s,mode);run();
+  apply(s,mode);recheck();renderPass();run();
   clearTimeout(polling);
   if(mode==="live"&&s.running)polling=setTimeout(()=>poll(false),2500);
 }
 ["amt","risk","mon","tb","wf","wt"].forEach(id=>$(id).addEventListener("input",run));
-$("rf").addEventListener("click",()=>{NAMES.forEach(n=>{if(DATA[n].snap){}});poll(true)});
-run();poll(false);
+$("rf").addEventListener("click",()=>poll(true));
+$("pgo").addEventListener("click",async()=>{
+  $("pmsg").textContent="Checking...";
+  if(await tryCode($("pcode").value,false))poll(false);
+});
+$("pcode").addEventListener("keydown",e=>{if(e.key==="Enter")$("pgo").click()});
+$("pout").addEventListener("click",()=>endPass("Code removed from this device."));
+(async function start(){
+  renderPass();run();
+  try{const r=await fetch("pass_public.json?t="+Date.now());if(r.ok)pubKey=await r.json()}catch(e){}
+  const c=stored();
+  if(c)await tryCode(c,true);
+  renderPass();poll(false);
+})();
 if("serviceWorker" in navigator&&location.protocol.indexOf("http")===0)navigator.serviceWorker.register("sw.js").catch(()=>{});
 </script>
 </body>
