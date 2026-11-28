@@ -1,4 +1,4 @@
-"""Read 3, 6 and 12 month FD rates from bank pages (AER when the page gives one).
+"""Read 1, 3, 6, 9, 12, 24, 36, 48, 60 month and 100/200 day FD rates from bank pages (AER when the page gives one).
 
 Used by app.py:  python fetch_rates.py --one "Bank name"   -> prints JSON for that bank
 Standalone:      python fetch_rates.py                    -> reads all banks, writes rates.json + debug_rows.txt
@@ -11,10 +11,20 @@ import sys
 
 HERE = pathlib.Path(__file__).parent
 PCT = re.compile(r"(\d+(?:\.\d+)?)\s*%")
+TENORS = ["1", "3", "6", "9", "12", "24", "36", "48", "60", "100d", "200d"]
 LABEL = re.compile(
-    r"^\W*(?:fd|f\.d\.|fixed deposits?|term deposits?|term)?\W*(?<![\d.])(0?3|0?6|12|1)\s*(months?|mths?|mos?|years?|yrs?)\b", re.I)
-BARE = re.compile(r"^\W*(03|06|12|3|6)\W*$")
-TEN = {"3": "3", "03": "3", "6": "6", "06": "6", "12": "12", "1": "12"}
+    r"^\W*(?:fd|f\.d\.|fixed deposits?|term deposits?|term)?\W*(?<![\d.])(\d{1,3})\s*(days?|months?|mths?|mos?|years?|yrs?)\b", re.I)
+BARE = re.compile(r"^\W*(03|06|09|12|24|36|48|60|3|6|9)\W*$")
+SKIP = re.compile(r"triple|senior|pension|staff|minor|children", re.I)
+
+
+def tenor_key(n, unit):
+    n, u = int(n), unit.lower()
+    if u.startswith("d"):
+        return {100: "100d", 200: "200d"}.get(n)
+    if u.startswith("y"):
+        return str(n * 12) if 1 <= n <= 5 else None
+    return str(n) if n in (1, 3, 6, 9, 12, 24, 36, 48, 60) else None
 
 
 OPT = {"prefer": None, "nominal_only": False}
@@ -25,22 +35,16 @@ def clean(s):
 
 
 def tenure_of(cell, bare_ok=False):
-    """Return (tenure, end_index) if the cell starts like '3 Months', '1 Year', '03'; else (None, 0)."""
+    """Return (tenor key, end_index) for cells like '3 Months', '100 Days', '2 Years', '03'; else (None, 0)."""
     c = clean(cell)
-    if len(c) > 60:
+    if len(c) > 60 or SKIP.search(c):
         return None, 0
     m = LABEL.match(c)
     if m:
-        n, unit = m.group(1), m.group(2).lower()
-        if n in ("1",) and not unit.startswith(("y",)):
-            return None, 0
-        if n in ("12",) and unit.startswith("y"):
-            return None, 0
-        if n in ("3", "03", "6", "06") and unit.startswith("y"):
-            return None, 0
-        return TEN.get(n), m.end()
+        k = tenor_key(m.group(1), m.group(2))
+        return (k, m.end()) if k else (None, 0)
     if bare_ok and BARE.match(c):
-        return TEN[BARE.match(c).group(1)], len(c)
+        return str(int(BARE.match(c).group(1))), len(c)
     return None, 0
 
 
@@ -286,11 +290,11 @@ def read_bank(browser, bank):
             debug += [" | ".join(clean(c) for c in r) for r in t["rows"][:25]]
         if not res["tables"]:
             debug += [l for l in res["text"].splitlines() if re.search(r"month|year", l, re.I)][:30]
-        rates = {m: ({"rate": found[m][0], "basis": found[m][1]} if m in found else None) for m in ("3", "6", "12")}
-        err = None if found else "No 3/6/12 month rates found on the page"
+        rates = {m: ({"rate": found[m][0], "basis": found[m][1]} if m in found else None) for m in TENORS}
+        err = None if found else "No FD rates found on the page"
         return {"rates": rates, "error": err, "debug": debug}
     except Exception as e:
-        return {"rates": {"3": None, "6": None, "12": None}, "error": "Page failed to load: " + str(e)[:120], "debug": debug}
+        return {"rates": {}, "error": "Page failed to load: " + str(e)[:120], "debug": debug}
     finally:
         page.close()
 
