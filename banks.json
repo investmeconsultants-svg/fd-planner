@@ -1,0 +1,81 @@
+[
+ {
+  "name": "People's Bank",
+  "url": "https://www.peoplesbank.lk/interest-rates/",
+  "checked": true
+ },
+ {
+  "name": "NSB",
+  "url": "https://www.nsb.lk/rates-tarriffs/rupee-deposit-rates/",
+  "checked": true
+ },
+ {
+  "name": "Commercial Bank",
+  "url": "https://www.combank.lk/business-banking/domestic-banking/fixed-deposits",
+  "checked": true,
+  "section": "interest rates",
+  "tab": "interest rates"
+ },
+ {
+  "name": "HNB",
+  "url": "https://www.hnb.lk/interest-rates/fixed-deposits",
+  "checked": true
+ },
+ {
+  "name": "Sampath",
+  "url": "https://www.sampath.lk/personal-banking/term-deposit-accounts/regular-deposits/Fixed-Deposits?category=personal_banking",
+  "checked": true,
+  "section": "normal fixed",
+  "prefer": "paid at maturity",
+  "nominal_only": true
+ },
+ {
+  "name": "NDB",
+  "url": "https://www.ndbbank.com/rates/interest-rates-on-deposits#fixeddeposits",
+  "checked": true
+ },
+ {
+  "name": "DFCC",
+  "url": "https://www.dfcc.lk/rates-and-tariff?tab=fixed_deposits",
+  "checked": true,
+  "section": "nominal fixed",
+  "prefer": "nominal",
+  "nominal_only": true,
+  "tab": "fixed deposits"
+ },
+ {
+  "name": "Seylan",
+  "url": "https://www.seylan.lk/interest-rates",
+  "checked": true
+ },
+ {
+  "name": "Nations Trust",
+  "url": "https://www.nationstrust.com/deposit-interest-rates",
+  "checked": true
+ },
+ {
+  "name": "Pan Asia",
+  "url": "https://www.pabcbank.com/corporate-banking/fixed-deposits/fixed-deposits-3/#cRate",
+  "checked": true
+ },
+ {
+  "name": "Union Bank",
+  "url": "https://www.unionb.com/interest-rates/fixed-deposits/",
+  "checked": true
+ },
+ {
+  "name": "Cargills Bank",
+  "url": "https://www.cargillsbank.com/deposit-interest-rates",
+  "checked": true
+ },
+ {
+  "name": "SDB",
+  "url": "https://www.sdb.lk/en/rates",
+  "checked": true
+ },
+ {
+  "name": "RDB",
+  "url": "https://www.rdb.lk/interest-rates/",
+  "checked": true
+ }
+]

@@ -1,0 +1,328 @@
+"""Read 3, 6 and 12 month FD rates from bank pages (AER when the page gives one).
+
+Used by app.py:  python fetch_rates.py --one "Bank name"   -> prints JSON for that bank
+Standalone:      python fetch_rates.py                    -> reads all banks, writes rates.json + debug_rows.txt
+"""
+import datetime
+import json
+import pathlib
+import re
+import sys
+
+HERE = pathlib.Path(__file__).parent
+PCT = re.compile(r"(\d+(?:\.\d+)?)\s*%")
+LABEL = re.compile(
+    r"^\W*(?:fd|f\.d\.|fixed deposits?|term deposits?|term)?\W*(?<![\d.])(0?3|0?6|12|1)\s*(months?|mths?|mos?|years?|yrs?)\b", re.I)
+BARE = re.compile(r"^\W*(03|06|12|3|6)\W*$")
+TEN = {"3": "3", "03": "3", "6": "6", "06": "6", "12": "12", "1": "12"}
+
+
+OPT = {"prefer": None, "nominal_only": False}
+
+
+def clean(s):
+    return " ".join(str(s).split())
+
+
+def tenure_of(cell, bare_ok=False):
+    """Return (tenure, end_index) if the cell starts like '3 Months', '1 Year', '03'; else (None, 0)."""
+    c = clean(cell)
+    if len(c) > 60:
+        return None, 0
+    m = LABEL.match(c)
+    if m:
+        n, unit = m.group(1), m.group(2).lower()
+        if n in ("1",) and not unit.startswith(("y",)):
+            return None, 0
+        if n in ("12",) and unit.startswith("y"):
+            return None, 0
+        if n in ("3", "03", "6", "06") and unit.startswith("y"):
+            return None, 0
+        return TEN.get(n), m.end()
+    if bare_ok and BARE.match(c):
+        return TEN[BARE.match(c).group(1)], len(c)
+    return None, 0
+
+
+def explicit_aer(text):
+    t = clean(text)
+    m = re.search(r"AER\W{0,6}(\d+(?:\.\d+)?)", t, re.I)       # "(AER 9.31)" / "AER: 9.31%"
+    if m:
+        return float(m.group(1))
+    m = re.search(r"(\d+(?:\.\d+)?)\s*%?\s*\(?\s*(?:AER|effective)", t, re.I)  # "7.64%(AER)"
+    if m:
+        return float(m.group(1))
+    return None
+
+
+def pcts(text):
+    return [float(x) for x in PCT.findall(text)]
+
+
+def num(text):
+    t = clean(text)
+    p = pcts(t)
+    if p:
+        return p[0]
+    m = re.fullmatch(r"(\d{1,2}(?:\.\d{1,3})?)", t)
+    return float(m.group(1)) if m else None
+
+
+def role(h):
+    h = h.lower()
+    if re.search(r"\baer\b|effective|annual equivalent", h):
+        return "aer"
+    if "monthly" in h:
+        return "monthly"
+    if re.search(r"maturity|end of|at the end|annual", h):
+        return "maturity"
+    return ""
+
+
+def pick_from_cells(cells, roles, heads=None):
+    """cells: value cells of one tenure row. Returns (rate, basis) or None."""
+    no, pf = OPT["nominal_only"], OPT["prefer"]
+    if pf and heads:
+        for i, c in enumerate(cells):
+            h = heads.get(i, "")
+            if re.search(pf, h, re.I) and num(c) is not None and not (no and role(h) == "aer"):
+                return num(c), ("AER" if role(h) == "aer" else "nominal")
+    if not no:
+        for c in cells:
+            a = explicit_aer(c)
+            if a is not None:
+                return a, "AER"
+        for i, c in enumerate(cells):
+            if roles.get(i) == "aer" and num(c) is not None:
+                return num(c), "AER"
+    for i, c in enumerate(cells):
+        if roles.get(i) == "maturity" and num(c) is not None:
+            return num(c), "nominal"
+    for i, c in enumerate(cells):
+        if roles.get(i) in ("monthly", "aer"):
+            continue
+        if num(c) is not None and (pcts(c) or roles):
+            return num(c), "nominal"
+    for c in cells:
+        if pcts(c):
+            return pcts(c)[0], "nominal"
+    return None
+
+
+DESC = re.compile(r"interest payable|payable|maturity|monthly|quarterly|annually", re.I)
+
+
+def parse_grouped(rows):
+    """Tenure shown once, then one sub-row per payment type (NDB style).
+    Takes the 'at Maturity' row (never 'Neos'), AER = the 'effective' column when the header has one."""
+    out = {}
+    head = " ".join(" ".join(r) for r in rows[:2]).lower()
+    effective = bool(re.search(r"effective|aer", head))
+    cur = None
+    for r in rows:
+        if not r:
+            continue
+        ten, _ = tenure_of(r[0])
+        if ten is not None and len(r) > 1 and DESC.search(r[1]):
+            cur, desc, vals = ten, r[1], r[2:]
+        elif cur and (not clean(r[0]) or DESC.search(r[0])):
+            if not clean(r[0]) and len(r) > 1:
+                desc, vals = r[1], r[2:]
+            else:
+                desc, vals = r[0], r[1:]
+        else:
+            cur = None
+            continue
+        if "maturity" not in desc.lower() or "neos" in desc.lower() or cur in out:
+            continue
+        p = [x for c in vals for x in pcts(c)]
+        if p:
+            out[cur] = (p[-1], "AER") if (effective and len(p) >= 2) else (p[0], "nominal")
+    return out
+
+def parse_table(rows):
+    out = {}
+    if any(tenure_of(r[0])[0] and len(r) > 1 and DESC.search(r[1]) for r in rows if r):
+        out = parse_grouped(rows)
+        if out:
+            return out
+    flat = " ".join(" ".join(r) for r in rows[:3]).lower()
+    bare_ok = bool(re.search(r"\bmonths?\b", flat))
+    # --- layout A: tenure labels down the first column
+    roles, heads, hdr_done = {}, {}, False
+    for r in rows:
+        if not r:
+            continue
+        ten, end = tenure_of(r[0], bare_ok)
+        if ten is None and len(r) > 1:
+            ten, end = tenure_of(r[1], bare_ok)  # label in second column (after a type column)
+            vals = r[2:] if ten else []
+        else:
+            vals = r[1:] if len(r) > 1 else [clean(r[0])[end:]]
+        if ten is None:
+            if not hdr_done and all(num(c) is None for c in r[1:]):
+                roles = {i - 1: role(c) for i, c in enumerate(r) if i > 0}
+                heads = {i - 1: c for i, c in enumerate(r) if i > 0}
+            continue
+        hdr_done = True
+        if ten in out:
+            continue
+        got = pick_from_cells(vals, roles, heads)
+        if got:
+            out[ten] = got
+    if out:
+        return out
+    # --- layout B: tenures across a header row, rates in rows below
+    for hi, r in enumerate(rows):
+        cols = {}
+        for i, c in enumerate(r):
+            t, _ = tenure_of(c, bare_ok)
+            if t and clean(c) and i > 0 or (t and i == 0 and len(r) > 2):
+                cols[i] = t
+        if len(cols) < 2:
+            continue
+        body = []
+        for r2 in rows[hi + 1:]:
+            if sum(1 for i in cols if i < len(r2) and tenure_of(r2[i], bare_ok)[0]) >= 2:
+                break
+            body.append(r2)
+        for ten_i, ten in cols.items():
+            if ten in out:
+                continue
+            aer = mat = first = pref = None
+            no, pf = OPT["nominal_only"], OPT["prefer"]
+            for r2 in body:
+                if ten_i >= len(r2):
+                    continue
+                cell, lab = r2[ten_i], (r2[0] if r2 else "").lower()
+                e = None if no else explicit_aer(cell)
+                v = num(cell)
+                if pf and v is not None and re.search(pf, lab, re.I) and not (no and role(lab) == "aer"):
+                    pref = pref if pref is not None else v
+                if e is not None:
+                    aer = aer or e
+                elif v is not None:
+                    if role(lab) == "aer":
+                        if not no:
+                            aer = aer or v
+                    elif "monthly" in lab:
+                        continue
+                    elif "maturity" in lab:
+                        mat = mat or v
+                    else:
+                        first = first or v
+            if pref is not None:
+                out[ten] = (pref, "AER" if role((pf or "")) == "aer" else "nominal")
+            elif aer is not None:
+                out[ten] = (aer, "AER")
+            elif mat is not None or first is not None:
+                out[ten] = (mat if mat is not None else first, "nominal")
+        if out:
+            return out
+    return out
+
+
+def parse_page(tables, lines, bank=None):
+    OPT["prefer"] = (bank or {}).get("prefer")
+    OPT["nominal_only"] = bool((bank or {}).get("nominal_only"))
+    """tables: list of tables (list of rows (list of cell text)); lines: body text lines."""
+    result = {}
+    for t in tables:
+        for ten, v in parse_table(t).items():
+            result.setdefault(ten, v)
+    if len(result) < 3:
+        rows = [re.split(r"\t|\s{2,}", clean_line(l)) for l in lines]
+        for ten, v in parse_table([r for r in rows if r]).items():
+            result.setdefault(ten, v)
+    return result
+
+
+def clean_line(l):
+    return l.strip()
+
+
+JS = """() => {
+  const heads = [...document.querySelectorAll('h1,h2,h3,h4,h5,h6,button,summary,[role=tab],strong,caption,legend')];
+  const tables = [...document.querySelectorAll('table')].map(t => {
+    let ctx = '';
+    for (const h of heads) { if (h.compareDocumentPosition(t) & 4) ctx = (h.innerText || h.textContent || '').trim().slice(0, 80); }
+    return {ctx, rows: [...t.querySelectorAll('tr')].map(tr => [...tr.children].map(c => c.innerText || c.textContent || ''))};
+  });
+  return {tables, text: document.body.innerText};
+}"""
+
+
+def read_bank(browser, bank):
+    url = bank["url"]
+    page = browser.new_page()
+    debug = []
+    try:
+        page.goto(url, wait_until="domcontentloaded", timeout=60000)
+        try:
+            page.wait_for_load_state("networkidle", timeout=15000)
+        except Exception:
+            pass
+        page.wait_for_timeout(2500)
+        res, found = None, {}
+        for attempt in range(4):
+            res = page.evaluate(JS)
+            tabs_ = res["tables"]
+            if bank.get("section"):
+                pat = re.compile(bank["section"], re.I)
+                tabs_ = [t for t in tabs_ if pat.search(t["ctx"])] + [t for t in tabs_ if not pat.search(t["ctx"])]
+            found = parse_page([t["rows"] for t in tabs_], res["text"].splitlines(), bank)
+            if len(found) >= 3 or attempt == 3:
+                break
+            # rates may sit behind a tab: click the next fixed-deposit-looking tab and read again
+            tabs = page.locator("a, button, li, [role=tab]").filter(has_text=re.compile(r"^\s*(%s)\s*$" % bank.get("tab", r"(fixed|term)\s+deposits?"), re.I))
+            try:
+                if attempt < tabs.count():
+                    tabs.nth(attempt).click(timeout=3000)
+                    page.wait_for_timeout(1500)
+            except Exception:
+                pass
+        for t in res["tables"][:6]:
+            debug.append("-- table, heading: " + t["ctx"])
+            debug += [" | ".join(clean(c) for c in r) for r in t["rows"][:25]]
+        if not res["tables"]:
+            debug += [l for l in res["text"].splitlines() if re.search(r"month|year", l, re.I)][:30]
+        rates = {m: ({"rate": found[m][0], "basis": found[m][1]} if m in found else None) for m in ("3", "6", "12")}
+        err = None if found else "No 3/6/12 month rates found on the page"
+        return {"rates": rates, "error": err, "debug": debug}
+    except Exception as e:
+        return {"rates": {"3": None, "6": None, "12": None}, "error": "Page failed to load: " + str(e)[:120], "debug": debug}
+    finally:
+        page.close()
+
+
+def load_banks():
+    return json.loads((HERE / "banks.json").read_text(encoding="utf-8"))
+
+
+def read_one(name):
+    from playwright.sync_api import sync_playwright
+    bank = next(b for b in load_banks() if b["name"] == name)
+    with sync_playwright() as p:
+        br = p.chromium.launch(headless=True)
+        out = read_bank(br, bank)
+        br.close()
+    return out
+
+
+if __name__ == "__main__":
+    if len(sys.argv) > 2 and sys.argv[1] == "--one":
+        print("@@JSON@@" + json.dumps(read_one(sys.argv[2])))
+        sys.exit(0)
+    from playwright.sync_api import sync_playwright
+    allr, dbg = {}, []
+    with sync_playwright() as p:
+        br = p.chromium.launch(headless=True)
+        for b in load_banks():
+            r = read_bank(br, b)
+            allr[b["name"]] = r
+            dbg.append("== %s == %s" % (b["name"], r["error"] or "ok"))
+            dbg += r["debug"]
+            print("%-24s" % b["name"], *[("%s%%" % r["rates"][m]["rate"]) if r["rates"][m] else "-" for m in ("3", "6", "12")])
+        br.close()
+    (HERE / "debug_rows.txt").write_text("\n".join(dbg), encoding="utf-8")
+    print("Saved debug_rows.txt")
