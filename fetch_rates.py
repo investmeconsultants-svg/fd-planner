@@ -240,7 +240,37 @@ def parse_page(tables, lines, bank=None):
         rows = [re.split(r"\t|\s{2,}", clean_line(l)) for l in lines]
         for ten, v in parse_table([r for r in rows if r]).items():
             result.setdefault(ten, v)
+    if not result:
+        for ten, v in parse_table(rows_from_vertical(lines)).items():
+            result.setdefault(ten, v)
     return result
+
+
+def rows_from_vertical(lines):
+    """For pages that are not <table> tags: each cell comes out on its own text line
+    ('1 Month (LKR)', '8.00', '8.30', ...). Rebuild rows: a text line starts a row, number lines join it."""
+    toks = [clean(l) for l in lines if clean(l)]
+    rows, cur = [], None
+    for t in toks:
+        if num(t) is not None and cur is not None:
+            cur.append(t)
+        else:
+            if cur is not None:
+                rows.append(cur)
+            cur = [t]
+    if cur is not None:
+        rows.append(cur)
+    out, pend, hdr_added = [], [], False
+    for r in rows:
+        if len(r) == 1:
+            if tenure_of(r[0])[0] is None:
+                pend.append(r[0])
+            continue
+        if not hdr_added and tenure_of(r[0])[0] and len(pend) >= len(r) - 1:
+            out.append([""] + pend[-(len(r) - 1):])  # column headings sit just above the first data row
+            hdr_added = True
+        out.append(r)
+    return out
 
 
 def clean_line(l):
