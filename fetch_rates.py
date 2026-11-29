@@ -153,7 +153,7 @@ def parse_table(rows):
     flat = " ".join(" ".join(r) for r in rows[:3]).lower()
     bare_ok = bool(re.search(r"\bmonths?\b", flat))
     # --- layout A: tenure labels down the first column
-    roles, heads, hdr_done = {}, {}, False
+    roles, heads, hdr_done, is_mat = {}, {}, False, {}
     for r in rows:
         if not r:
             continue
@@ -169,11 +169,13 @@ def parse_table(rows):
                 heads = {i - 1: c for i, c in enumerate(r) if i > 0}
             continue
         hdr_done = True
-        if ten in out:
-            continue
+        mat_row = "maturity" in clean(r[0]).lower()
+        if ten in out and not (mat_row and not is_mat.get(ten)):
+            continue  # first row wins, unless a later "at maturity" row replaces a monthly-paid one
         got = pick_from_cells(vals, roles, heads)
         if got:
             out[ten] = got
+            is_mat[ten] = mat_row
     if out:
         return out
     # --- layout B: tenures across a header row, rates in rows below
@@ -294,7 +296,7 @@ def read_bank(browser, bank):
         err = None if found else "No FD rates found on the page"
         return {"rates": rates, "error": err, "debug": debug}
     except Exception as e:
-        return {"rates": {}, "error": "Page failed to load: " + str(e)[:120], "debug": debug}
+        return {"rates": {m: None for m in TENORS}, "error": "Page failed to load: " + str(e)[:120], "debug": debug}
     finally:
         page.close()
 
