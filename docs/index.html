@@ -172,7 +172,7 @@ async function tryCode(code,quiet){
 /* ---------- planner ---------- */
 function get(n,m){const d=DATA[n],o=OVR[m][n];const r=d.rates&&d.rates[m];
   if(o!=null)return{rate:o,basis:"edited",status:"Edited by you"};
-  if(r)return{rate:r.rate,basis:r.basis,status:d.stale?"Old read "+(d.read_at||"").slice(0,10)+", "+r.basis:(d.snap?"Snapshot, ":"Live, ")+r.basis};
+  if(r)return{rate:r.rate,basis:r.basis,status:d.manual?"Manual "+(d.read_at||"")+(d.oldManual?" (check bank)":"")+", "+r.basis:d.stale?"Old read "+(d.read_at||"").slice(0,10)+", "+r.basis:(d.snap?"Snapshot, ":"Live, ")+r.basis};
   return{rate:null,status:d.pending?"Reading...":(d.error||"Not read yet")}}
 function run(){
   const amt=+$("amt").value||0,risk=$("risk").value,m=$("mon").value;
@@ -206,6 +206,9 @@ function run(){
   const aer=rows.filter(x=>x.basis==="AER").length,nom=rows.filter(x=>x.basis==="nominal").length;
   $("jmsg").textContent=pass?lastMsg+" "+rows.length+" of "+NAMES.length+" banks have a "+TL[m]+" rate."+(aer&&nom?" Mixed bases: "+aer+" AER, "+nom+" nominal, so the ranking is not like for like.":""):lastMsg;
 }
+let MANUAL=null;
+async function loadManual(){try{const r=await fetch("manual_rates.json?t="+Date.now());if(r.ok)MANUAL=await r.json()}catch(e){}}
+function mergeManual(){if(!MANUAL||!MANUAL.banks)return;Object.entries(MANUAL.banks).forEach(([n,b])=>{if(!DATA[n])return;const live=DATA[n].rates&&Object.values(DATA[n].rates).some(x=>x)&&!DATA[n].stale;if(!live)DATA[n]={rates:b.rates||{},manual:true,read_at:b.as_of,oldManual:(Date.now()-new Date(b.as_of))/864e5>7}})}
 function apply(s,mode){
   Object.entries(s.banks||{}).forEach(([n,b])=>{if(!DATA[n])return;DATA[n]={rates:b.rates||{},error:b.error,stale:b.stale,read_at:b.read_at};});
   if(mode==="static"){
@@ -222,7 +225,7 @@ async function poll(force){
   try{const r=await fetch("rates.json?t="+Date.now());if(r.ok){s=await r.json();mode="static"}}catch(e){}
   if(!s){try{const r=await fetch("/api/state"+(force?"?refresh=1":""));if(r.ok){s=await r.json();mode="live"}}catch(e){}}
   if(!s){lastMsg="Live data is not available yet, so the saved snapshot is shown.";run();return}
-  apply(s,mode);recheck();renderPass();run();
+  apply(s,mode);await loadManual();mergeManual();recheck();renderPass();run();
   clearTimeout(polling);
   if(mode==="live"&&s.running)polling=setTimeout(()=>poll(false),2500);
 }
