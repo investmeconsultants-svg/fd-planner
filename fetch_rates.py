@@ -13,8 +13,10 @@ HERE = pathlib.Path(__file__).parent
 PCT = re.compile(r"(\d+(?:\.\d+)?)\s*%")
 TENORS = ["1", "3", "6", "9", "12", "24", "36", "48", "60", "100d", "200d"]
 LABEL = re.compile(
-    r"^\W*(?:fd|f\.d\.|fixed deposits?|term deposits?|term)?\W*(?<![\d.])(\d{1,3})\s*(days?|months?|mths?|mos?|years?|yrs?)\b", re.I)
+    r"^\W*(?:fd|f\.d\.|fixed deposits?|term deposits?|term|rdb\s*max\s*fd)?\W*(?<![\d.])(\d{1,3})\s*(days?|months?|mths?|mos?|years?|yrs?)\b", re.I)
 BARE = re.compile(r"^\W*(03|06|09|12|24|36|48|60|3|6|9)\W*$")
+EXPAND = {"Pan Asia"}   # banks whose tables use merged header cells (colspan)
+PAYWORD = re.compile(r"(maturity|monthly|quarterly|bi-?annual|annual|semi)", re.I)
 SKIP = re.compile(r"triple|senior|pension|staff|minor|children", re.I)
 
 
@@ -74,7 +76,7 @@ def num(text):
 
 def role(h):
     h = h.lower()
-    if re.search(r"\baer\b|effective|annual equivalent", h):
+    if re.search(r"\baer\b|a\.e\.r|effective|annual equivalent", h):
         return "aer"
     if "monthly" in h:
         return "monthly"
@@ -192,7 +194,16 @@ def parse_table(rows):
             if sum(1 for i in cols if i < len(r2) and tenure_of(r2[i], bare_ok)[0]) >= 2:
                 break
             body.append(r2)
-        for ten_i, ten in cols.items():
+        pay = {}
+        for r2 in body:
+            if not clean(r2[0] if r2 else "") and sum(1 for c in r2[1:] if PAYWORD.match(clean(c))) >= 2:
+                pay = {i: clean(c).lower() for i, c in enumerate(r2)}
+                break
+        best = {}
+        for i, t in cols.items():
+            if t not in best or (pay.get(i, "").startswith("maturity") and not pay.get(best[t], "").startswith("maturity")):
+                best[t] = i
+        for ten, ten_i in best.items():
             if ten in out:
                 continue
             aer = mat = first = pref = None
@@ -277,20 +288,37 @@ def clean_line(l):
     return l.strip()
 
 
-JS = """() => {
+JS = """(expand) => {
   const heads = [...document.querySelectorAll('h1,h2,h3,h4,h5,h6,button,summary,[role=tab],strong,caption,legend')];
   const tables = [...document.querySelectorAll('table')].map(t => {
     let ctx = '';
     for (const h of heads) { if (h.compareDocumentPosition(t) & 4) ctx = (h.innerText || h.textContent || '').trim().slice(0, 80); }
-    return {ctx, rows: [...t.querySelectorAll('tr')].map(tr => [...tr.children].map(c => c.innerText || c.textContent || ''))};
+    return {ctx, rows: [...t.querySelectorAll('tr')].map(tr => [...tr.children].flatMap(c => { const x = c.innerText || c.textContent || ''; return expand ? Array(c.colSpan || 1).fill(x) : [x]; }))};
   });
   return {tables, text: document.body.innerText};
 }"""
 
 
+UA = "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/124.0.0.0 Safari/537.36"
+
+
+def read_all_frames(page, expand):
+    """Read the page and any frames inside it (some banks put their rates table in an iframe)."""
+    res = page.evaluate(JS, expand)
+    for fr in page.frames[1:]:
+        try:
+            r2 = fr.evaluate(JS, expand)
+            res["tables"] += r2["tables"]
+            res["text"] += "\n" + r2["text"]
+        except Exception:
+            pass
+    return res
+
+
 def read_bank(browser, bank):
     url = bank["url"]
-    page = browser.new_page()
+    ctx = browser.new_context(user_agent=UA, viewport={"width": 1366, "height": 900}, locale="en-GB")
+    page = ctx.new_page()
     debug = []
     try:
         page.goto(url, wait_until="domcontentloaded", timeout=60000)
@@ -299,9 +327,14 @@ def read_bank(browser, bank):
         except Exception:
             pass
         page.wait_for_timeout(2500)
+        try:
+            page.mouse.wheel(0, 3000)  # scroll once, in case the table loads when it comes into view
+            page.wait_for_timeout(1500)
+        except Exception:
+            pass
         res, found = None, {}
         for attempt in range(4):
-            res = page.evaluate(JS)
+            res = read_all_frames(page, bank["name"] in EXPAND)
             tabs_ = res["tables"]
             if bank.get("section"):
                 pat = re.compile(bank["section"], re.I)
@@ -322,6 +355,9 @@ def read_bank(browser, bank):
             debug += [" | ".join(clean(c) for c in r) for r in t["rows"][:25]]
         if not res["tables"]:
             debug += [l for l in res["text"].splitlines() if re.search(r"month|year", l, re.I)][:30]
+        if not found:  # say what the page looked like, so a block or an empty page is easy to spot
+            debug.append("-- page title: " + page.title()[:100])
+            debug += ["-- first text: " + clean(l)[:120] for l in res["text"].splitlines() if clean(l)][:8]
         rates = {m: ({"rate": found[m][0], "basis": found[m][1]} if m in found else None) for m in TENORS}
         err = None if found else "No FD rates found on the page"
         return {"rates": rates, "error": err, "debug": debug}
@@ -329,6 +365,7 @@ def read_bank(browser, bank):
         return {"rates": {m: None for m in TENORS}, "error": "Page failed to load: " + str(e)[:120], "debug": debug}
     finally:
         page.close()
+        ctx.close()
 
 
 def load_banks():
