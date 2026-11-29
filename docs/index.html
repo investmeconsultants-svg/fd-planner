@@ -172,7 +172,7 @@ async function tryCode(code,quiet){
 /* ---------- planner ---------- */
 function get(n,m){const d=DATA[n],o=OVR[m][n];const r=d.rates&&d.rates[m];
   if(o!=null)return{rate:o,basis:"edited",status:"Edited by you"};
-  if(r)return{rate:r.rate,basis:r.basis,status:d.manual?"Manual "+(d.read_at||"")+(d.oldManual?" (check bank)":"")+", "+r.basis:d.stale?"Old read "+(d.read_at||"").slice(0,10)+", "+r.basis:(d.snap?"Snapshot, ":"Live, ")+r.basis};
+  if(r)return{rate:r.rate,basis:r.basis,status:d.manual?(d.oldManual?"Old read "+(d.read_at||"").slice(0,10)+", ":"Live, ")+r.basis:d.stale?"Old read "+(d.read_at||"").slice(0,10)+", "+r.basis:(d.snap?"Snapshot, ":"Live, ")+r.basis};
   return{rate:null,status:d.pending?"Reading...":(d.error||"Not read yet")}}
 function run(){
   const amt=+$("amt").value||0,risk=$("risk").value,m=$("mon").value;
