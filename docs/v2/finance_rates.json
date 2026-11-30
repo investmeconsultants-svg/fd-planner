@@ -1,0 +1,14 @@
+{
+ "note": "Finance company FD rates, typed in by hand. For each company fill in the rate numbers and set as_of to the date you checked them (YYYY-MM-DD). Keys are months (1, 3, 6, 9, 12, 24, 36, 48, 60) or 100d / 200d. basis is AER or nominal. A tenure with no entry is skipped. To add a company, copy one block and change the name.",
+ "example_do_not_use": {"as_of": "2026-11-30", "rates": {"12": {"rate": 10.5, "basis": "AER"}}},
+ "finance": {
+  "LB Finance": {"as_of": "", "rates": {}},
+  "LOLC Finance": {"as_of": "", "rates": {}},
+  "Commercial Credit and Finance": {"as_of": "", "rates": {}},
+  "People's Leasing and Finance": {"as_of": "", "rates": {}},
+  "Singer Finance": {"as_of": "", "rates": {}},
+  "Siyapatha Finance": {"as_of": "", "rates": {}},
+  "Central Finance": {"as_of": "", "rates": {}},
+  "Mercantile Investments and Finance": {"as_of": "", "rates": {}}
+ }
+}
