@@ -5,7 +5,8 @@
 == LOLC Finance == ok, 8 tenures
 == Central Finance == FAILED: No usable rates table found
    no table matched heading 'cf term' (0 tables on the page)
-== Dialog Finance == ok, 8 tenures
+== Dialog Finance == FAILED, kept old read: No usable rates table found
+   no table matched heading 'non-senior' (0 tables on the page)
 == CDB == ok, 9 tenures
 == HNB Finance == ok, 8 tenures
 == Siyapatha Finance == FAILED: No usable rates table found

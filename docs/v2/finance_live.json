@@ -1,5 +1,5 @@
 {
- "fetched_at": "2026-12-01T15:37:49+00:00",
+ "fetched_at": "2026-12-01T18:20:03+00:00",
  "finance": {
   "People's Leasing and Finance": {
    "rates": {},
@@ -48,7 +48,7 @@
      "basis": "AER"
     }
    },
-   "read_at": "2026-12-01T15:37:49+00:00",
+   "read_at": "2026-12-01T18:20:03+00:00",
    "stale": false,
    "error": null,
    "rating": "Fitch A-(lka)",
@@ -89,7 +89,7 @@
      "basis": "AER"
     }
    },
-   "read_at": "2026-12-01T15:37:49+00:00",
+   "read_at": "2026-12-01T18:20:03+00:00",
    "stale": false,
    "error": null,
    "rating": "LRA BBB+",
@@ -130,7 +130,7 @@
      "basis": "AER"
     }
    },
-   "read_at": "2026-12-01T15:37:49+00:00",
+   "read_at": "2026-12-01T18:20:03+00:00",
    "stale": false,
    "error": null,
    "rating": "LRA A+",
@@ -180,8 +180,8 @@
     }
    },
    "read_at": "2026-12-01T15:37:49+00:00",
-   "stale": false,
-   "error": null,
+   "stale": true,
+   "error": "No usable rates table found",
    "rating": "",
    "source": "https://www.dialogfinance.lk/rates-and-charges.php"
   },
@@ -224,7 +224,7 @@
      "basis": "AER"
     }
    },
-   "read_at": "2026-12-01T15:37:49+00:00",
+   "read_at": "2026-12-01T18:20:03+00:00",
    "stale": false,
    "error": null,
    "rating": "Fitch BBB(lka)",
@@ -265,7 +265,7 @@
      "basis": "AER"
     }
    },
-   "read_at": "2026-12-01T15:37:49+00:00",
+   "read_at": "2026-12-01T18:20:03+00:00",
    "stale": false,
    "error": null,
    "rating": "Fitch A(lka)",
