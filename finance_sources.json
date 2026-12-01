@@ -5,8 +5,9 @@
    "name": "People's Leasing and Finance",
    "url": "https://www.plc.lk/products/fixed-deposits-savings/fixed-deposits/",
    "rating": "Fitch A(lka)",
-   "ctx": "current|normal",
-   "col": 2
+   "ctx": "current interest rates",
+   "col": 2,
+   "skip_header_check": true
   },
   {
    "name": "LB Finance",
