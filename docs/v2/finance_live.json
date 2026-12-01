@@ -1,5 +1,5 @@
 {
- "fetched_at": "2026-12-01T03:26:02+00:00",
+ "fetched_at": "2026-12-01T06:43:20+00:00",
  "finance": {
   "People's Leasing and Finance": {
    "rates": {},
@@ -48,7 +48,7 @@
      "basis": "AER"
     }
    },
-   "read_at": "2026-12-01T03:26:02+00:00",
+   "read_at": "2026-12-01T06:43:20+00:00",
    "stale": false,
    "error": null,
    "rating": "Fitch A-(lka)",
@@ -89,7 +89,7 @@
      "basis": "AER"
     }
    },
-   "read_at": "2026-12-01T03:26:02+00:00",
+   "read_at": "2026-12-01T06:43:20+00:00",
    "stale": false,
    "error": null,
    "rating": "LRA BBB+",
@@ -130,7 +130,7 @@
      "basis": "AER"
     }
    },
-   "read_at": "2026-12-01T03:26:02+00:00",
+   "read_at": "2026-12-01T06:43:20+00:00",
    "stale": false,
    "error": null,
    "rating": "LRA A+",
@@ -191,7 +191,7 @@
      "basis": "AER"
     }
    },
-   "read_at": "2026-12-01T03:26:02+00:00",
+   "read_at": "2026-12-01T06:43:20+00:00",
    "stale": false,
    "error": null,
    "rating": "Fitch BBB(lka)",
@@ -232,7 +232,7 @@
      "basis": "AER"
     }
    },
-   "read_at": "2026-12-01T03:26:02+00:00",
+   "read_at": "2026-12-01T06:43:20+00:00",
    "stale": false,
    "error": null,
    "rating": "Fitch A(lka)",
