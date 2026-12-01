@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <link rel="icon" type="image/png" href="../favicon.png">
-<link rel="manifest" href="manifest.webmanifest">
+<link rel="manifest" href="../manifest.webmanifest">
 <meta name="theme-color" content="#0f5e73">
 <link rel="apple-touch-icon" href="../apple-touch-icon.png">
 <meta name="apple-mobile-web-app-capable" content="yes">
@@ -181,8 +181,9 @@ async function tryCode(code,quiet){
 /* ---------- planner ---------- */
 function get(n,m){const d=(KIND==="fin"?FDATA:DATA)[n],o=OVR[m][n];const r=d.rates&&d.rates[m];
   if(o!=null)return{rate:o,basis:"edited",status:"Edited by you"};
+  if(r&&d.fin)return{rate:r.rate,basis:r.basis,status:"Typed "+(d.read_at||"date not set")+(d.oldManual?" (old)":"")+", "+r.basis+(d.rating?", "+d.rating:"")};
   if(r)return{rate:r.rate,basis:r.basis,status:d.manual?(d.oldManual?"Old read "+(d.read_at||"").slice(0,10)+", ":"Live, ")+r.basis:d.stale?"Old read "+(d.read_at||"").slice(0,10)+", "+r.basis:(d.snap?"Snapshot, ":"Live, ")+r.basis};
-  return{rate:null,status:d.pending?"Reading...":(d.error||"Not read yet")}}
+  return{rate:null,status:d.pending?"Reading...":(d.fin?"No rate typed yet":(d.error||"Not read yet"))}}
 function run(){
   const amt=+$("amt").value||0,risk=$("risk").value,m=$("mon").value;
   const tb=+$("tb").value||0,wf=(+$("wf").value||0)/100,wt=(+$("wt").value||0)/100;
@@ -208,9 +209,9 @@ function run(){
   let h='<tr><th>'+(KIND==="fin"?"Company":"Bank")+'</th><th>Gross</th><th>Net</th><th>Amount (LKR)</th><th>Net interest a year</th></tr>';
   top.forEach(r=>{h+='<tr><td>'+r.n+'</td><td>'+pc(r.rate)+'</td><td>'+pc(r.rate*(1-wf))+'</td><td>'+f0(per)+(per>INSURED?' <span class="warn">over insured limit</span>':'')+'</td><td>'+f0(per*r.rate/100*(1-wf))+'</td></tr>'});
   $("split").innerHTML=h;
-  if(n<need)$("split").insertAdjacentHTML("afterend",'<p class="warn">'+(pass?"More banks are needed to keep every deposit under the insured limit.":"Unlock all banks with a pass to spread this amount and keep every deposit under the insured limit.")+'</p>');}
+  if(n<need)$("split").insertAdjacentHTML("afterend",'<p class="warn">'+(pass?(KIND==="fin"?"More companies are needed":"More banks are needed")+" to keep every deposit under the insured limit.":"Unlock all banks with a pass to spread this amount and keep every deposit under the insured limit.")+'</p>');}
   const ordered=pass?[...rows,...all.filter(x=>x.rate==null)]:rows;
-  $("rates").innerHTML='<tr><th>'+(KIND==="fin"?"Company":"Bank")+'</th><th>Rate (% a year)</th><th>Status</th></tr>'+ordered.map(x=>'<tr><td>'+x.n+'</td><td>'+(x.rate!=null?'<input type="number" step="0.05" value="'+x.rate+'" data-b="'+x.n.replace(/"/g,"")+'" aria-label="'+x.n+' rate">':'-')+'</td><td'+(x.rate==null?' class="warn"':'')+'>'+x.status+'</td></tr>').join("")+(pass?"":'<tr class="locked"><td colspan="3">'+(NAMES.length-FREE_BANKS)+' more banks and live hourly rates are unlocked with a pass.</td></tr>');
+  $("rates").innerHTML='<tr><th>'+(KIND==="fin"?"Company":"Bank")+'</th><th>Rate (% a year)</th><th>Status</th></tr>'+ordered.map(x=>'<tr><td>'+x.n+'</td><td>'+(x.rate!=null?'<input type="number" step="0.05" value="'+x.rate+'" data-b="'+x.n.replace(/"/g,"")+'" aria-label="'+x.n+' rate">':'-')+'</td><td'+(x.rate==null?' class="warn"':'')+'>'+x.status+'</td></tr>').join("")+(pass||NAMES.length<=FREE_BANKS?"":'<tr class="locked"><td colspan="3">'+(NAMES.length-FREE_BANKS)+(KIND==="fin"?' more companies are':' more banks and live hourly rates are')+' unlocked with a pass.</td></tr>');
   document.querySelectorAll("#rates input").forEach(i=>i.onchange=()=>{OVR[m][i.dataset.b]=+i.value||0;run()});
   const aer=rows.filter(x=>x.basis==="AER").length,nom=rows.filter(x=>x.basis==="nominal").length;
   $("jmsg").textContent=pass?lastMsg+" "+rows.length+" of "+NAMES.length+" banks have a "+TL[m]+" rate."+(aer&&nom?" Mixed bases: "+aer+" AER, "+nom+" nominal, so the ranking is not like for like.":""):lastMsg;
@@ -219,7 +220,7 @@ async function loadFin(){
   try{const r=await fetch("finance_rates.json?t="+Date.now());if(r.ok)FIN=await r.json()}catch(e){}
   FIN_NAMES=[];FDATA={};
   if(!FIN||!FIN.finance)return;
-  Object.entries(FIN.finance).forEach(([n,b])=>{FIN_NAMES.push(n);FDATA[n]={rates:b.rates||{},manual:true,read_at:b.as_of,oldManual:(Date.now()-new Date(b.as_of))/864e5>7}});
+  Object.entries(FIN.finance).forEach(([n,b])=>{FIN_NAMES.push(n);FDATA[n]={rates:b.rates||{},manual:true,fin:true,rating:b.rating||"",read_at:b.as_of,oldManual:(Date.now()-new Date(b.as_of))/864e5>7}});
   if(KIND==="fin")NAMES=FIN_NAMES;
 }
 let MANUAL=null;
@@ -262,7 +263,7 @@ $("pout").addEventListener("click",()=>endPass("Code removed from this device.")
   if(c)await tryCode(c,true);
   renderPass();poll(false);
 })();
-if("serviceWorker" in navigator&&location.protocol.indexOf("http")===0)navigator.serviceWorker.register("sw.js").catch(()=>{});
+if("serviceWorker" in navigator&&location.protocol.indexOf("http")===0)navigator.serviceWorker.register("../sw.js").catch(()=>{});
 </script>
 </body>
 </html>
