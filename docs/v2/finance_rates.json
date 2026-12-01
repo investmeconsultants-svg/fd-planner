@@ -1,14 +1,350 @@
 {
- "note": "Finance company FD rates, typed in by hand. For each company fill in the rate numbers and set as_of to the date you checked them (YYYY-MM-DD). Keys are months (1, 3, 6, 9, 12, 24, 36, 48, 60) or 100d / 200d. basis is AER or nominal. A tenure with no entry is skipped. To add a company, copy one block and change the name.",
- "example_do_not_use": {"as_of": "2026-11-30", "rates": {"12": {"rate": 10.5, "basis": "AER"}}},
+ "note": "Finance company FD rates, typed in by hand. For each company fill in the rate numbers and set as_of to the date you checked them (YYYY-MM-DD). Keys are months (1, 3, 6, 9, 12, 24, 36, 48, 60) or 100d / 200d. basis is AER or nominal. A tenure with no entry is skipped. To add a company, copy one block and change the name. Extra fields effective, source, rating and kind are for your own record; only as_of, rating and rates are used by the page.",
+ "example_do_not_use": {
+  "as_of": "2026-11-30",
+  "rates": {
+   "12": {
+    "rate": 10.5,
+    "basis": "AER"
+   }
+  }
+ },
  "finance": {
-  "LB Finance": {"as_of": "", "rates": {}},
-  "LOLC Finance": {"as_of": "", "rates": {}},
-  "Commercial Credit and Finance": {"as_of": "", "rates": {}},
-  "People's Leasing and Finance": {"as_of": "", "rates": {}},
-  "Singer Finance": {"as_of": "", "rates": {}},
-  "Siyapatha Finance": {"as_of": "", "rates": {}},
-  "Central Finance": {"as_of": "", "rates": {}},
-  "Mercantile Investments and Finance": {"as_of": "", "rates": {}}
+  "LB Finance": {
+   "as_of": "2026-12-01",
+   "effective": "2026-10-01",
+   "source": "https://www.lbfinance.com/fixed-deposits/fixed-deposits",
+   "rating": "Fitch A-(lka)",
+   "kind": "Interest paid at maturity, general (non-senior) rates",
+   "rates": {
+    "1": {
+     "rate": 9.38,
+     "basis": "AER"
+    },
+    "3": {
+     "rate": 10.38,
+     "basis": "AER"
+    },
+    "6": {
+     "rate": 10.78,
+     "basis": "AER"
+    },
+    "200d": {
+     "rate": 11.27,
+     "basis": "AER"
+    },
+    "12": {
+     "rate": 11.5,
+     "basis": "AER"
+    },
+    "24": {
+     "rate": 12.03,
+     "basis": "AER"
+    },
+    "36": {
+     "rate": 11.4,
+     "basis": "AER"
+    },
+    "48": {
+     "rate": 10.85,
+     "basis": "AER"
+    },
+    "60": {
+     "rate": 10.37,
+     "basis": "AER"
+    }
+   }
+  },
+  "People's Leasing and Finance": {
+   "as_of": "",
+   "effective": "",
+   "source": "https://www.plc.lk/products/fixed-deposits-savings/fixed-deposits/",
+   "rating": "Fitch A(lka)",
+   "kind": "Waiting for the Current Interest Rates table effective 12 Nov 2026",
+   "rates": {}
+  },
+  "Commercial Credit and Finance": {
+   "as_of": "2026-12-01",
+   "effective": "2026-12-01",
+   "source": "https://www.cclk.lk/products/deposits/fixed-deposit/en",
+   "rating": "LRA BBB+",
+   "kind": "Interest paid at maturity, general (non-senior) rates",
+   "rates": {
+    "1": {
+     "rate": 9.38,
+     "basis": "AER"
+    },
+    "3": {
+     "rate": 9.84,
+     "basis": "AER"
+    },
+    "6": {
+     "rate": 10.25,
+     "basis": "AER"
+    },
+    "12": {
+     "rate": 11.0,
+     "basis": "AER"
+    },
+    "24": {
+     "rate": 12.47,
+     "basis": "AER"
+    },
+    "36": {
+     "rate": 11.88,
+     "basis": "AER"
+    },
+    "48": {
+     "rate": 11.4,
+     "basis": "AER"
+    },
+    "60": {
+     "rate": 10.87,
+     "basis": "AER"
+    }
+   }
+  },
+  "LOLC Finance": {
+   "as_of": "2026-12-01",
+   "effective": "",
+   "source": "https://www.lolcfinance.com/rates-and-returns/interest-rates/",
+   "rating": "LRA A+",
+   "kind": "General fixed deposit table, AER (page shows no effective date)",
+   "rates": {
+    "1": {
+     "rate": 8.0,
+     "basis": "AER"
+    },
+    "3": {
+     "rate": 8.5,
+     "basis": "AER"
+    },
+    "6": {
+     "rate": 8.75,
+     "basis": "AER"
+    },
+    "12": {
+     "rate": 9.0,
+     "basis": "AER"
+    },
+    "24": {
+     "rate": 9.5,
+     "basis": "AER"
+    },
+    "36": {
+     "rate": 10.0,
+     "basis": "AER"
+    },
+    "48": {
+     "rate": 10.5,
+     "basis": "AER"
+    },
+    "60": {
+     "rate": 11.0,
+     "basis": "AER"
+    }
+   }
+  },
+  "Central Finance": {
+   "as_of": "2026-12-01",
+   "effective": "2026-07-17",
+   "source": "https://cf.lk/interest-rates/",
+   "rating": "Fitch A(lka)",
+   "kind": "CF Term table, interest paid at maturity",
+   "rates": {
+    "9": {
+     "rate": 10.12,
+     "basis": "AER"
+    },
+    "12": {
+     "rate": 11.5,
+     "basis": "AER"
+    },
+    "24": {
+     "rate": 11.58,
+     "basis": "AER"
+    },
+    "36": {
+     "rate": 11.6,
+     "basis": "AER"
+    },
+    "48": {
+     "rate": 11.4,
+     "basis": "AER"
+    },
+    "60": {
+     "rate": 11.2,
+     "basis": "AER"
+    }
+   }
+  },
+  "Dialog Finance": {
+   "as_of": "2026-12-01",
+   "effective": "2026-09-08",
+   "source": "https://www.dialogfinance.lk/rates-and-charges.php#fixed-deposit",
+   "rating": "",
+   "kind": "Non-senior citizens, interest paid at maturity",
+   "rates": {
+    "1": {
+     "rate": 6.17,
+     "basis": "AER"
+    },
+    "3": {
+     "rate": 9.31,
+     "basis": "AER"
+    },
+    "6": {
+     "rate": 9.73,
+     "basis": "AER"
+    },
+    "12": {
+     "rate": 11.0,
+     "basis": "AER"
+    },
+    "24": {
+     "rate": 11.36,
+     "basis": "AER"
+    },
+    "36": {
+     "rate": 11.2,
+     "basis": "AER"
+    },
+    "48": {
+     "rate": 11.04,
+     "basis": "AER"
+    },
+    "60": {
+     "rate": 10.53,
+     "basis": "AER"
+    }
+   }
+  },
+  "CDB": {
+   "as_of": "2026-12-01",
+   "effective": "2026-10-28",
+   "source": "https://www.cdb.lk/products/cards/fd/cdb-dsfd",
+   "rating": "Fitch BBB(lka)",
+   "kind": "General tenures table, interest paid at maturity (page updated 2026-10-28)",
+   "rates": {
+    "1": {
+     "rate": 8.3,
+     "basis": "AER"
+    },
+    "3": {
+     "rate": 8.77,
+     "basis": "AER"
+    },
+    "6": {
+     "rate": 9.2,
+     "basis": "AER"
+    },
+    "9": {
+     "rate": 9.1,
+     "basis": "AER"
+    },
+    "12": {
+     "rate": 10.0,
+     "basis": "AER"
+    },
+    "24": {
+     "rate": 10.0,
+     "basis": "AER"
+    },
+    "36": {
+     "rate": 9.97,
+     "basis": "AER"
+    },
+    "48": {
+     "rate": 9.92,
+     "basis": "AER"
+    },
+    "60": {
+     "rate": 11.2,
+     "basis": "AER"
+    }
+   }
+  },
+  "HNB Finance": {
+   "as_of": "2026-12-01",
+   "effective": "2026-10-30",
+   "source": "https://www.hnbfinance.lk/fixed-deposits/",
+   "rating": "Fitch A(lka)",
+   "kind": "Interest Rates table, interest paid at maturity (page modified 2026-10-30; no 48-month rate listed)",
+   "rates": {
+    "1": {
+     "rate": 7.76,
+     "basis": "AER"
+    },
+    "3": {
+     "rate": 10.11,
+     "basis": "AER"
+    },
+    "6": {
+     "rate": 9.73,
+     "basis": "AER"
+    },
+    "9": {
+     "rate": 9.61,
+     "basis": "AER"
+    },
+    "12": {
+     "rate": 11.5,
+     "basis": "AER"
+    },
+    "24": {
+     "rate": 9.54,
+     "basis": "AER"
+    },
+    "36": {
+     "rate": 9.14,
+     "basis": "AER"
+    },
+    "60": {
+     "rate": 11.52,
+     "basis": "AER"
+    }
+   }
+  },
+  "Siyapatha Finance": {
+   "as_of": "2026-12-01",
+   "effective": "2026-08-17",
+   "source": "https://www.siyapatha.lk/fixed-deposits/",
+   "rating": "Fitch A(lka)",
+   "kind": "General public table, interest paid at maturity",
+   "rates": {
+    "1": {
+     "rate": 8.03,
+     "basis": "AER"
+    },
+    "3": {
+     "rate": 9.31,
+     "basis": "AER"
+    },
+    "6": {
+     "rate": 9.73,
+     "basis": "AER"
+    },
+    "12": {
+     "rate": 10.0,
+     "basis": "AER"
+    },
+    "24": {
+     "rate": 10.23,
+     "basis": "AER"
+    },
+    "36": {
+     "rate": 10.18,
+     "basis": "AER"
+    },
+    "48": {
+     "rate": 10.67,
+     "basis": "AER"
+    },
+    "60": {
+     "rate": 10.53,
+     "basis": "AER"
+    }
+   }
+  }
  }
 }
