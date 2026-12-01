@@ -1,5 +1,5 @@
 {
- "fetched_at": "2026-12-01T20:33:56+00:00",
+ "fetched_at": "2026-12-01T22:55:23+00:00",
  "finance": {
   "People's Leasing and Finance": {
    "rates": {},
@@ -48,7 +48,7 @@
      "basis": "AER"
     }
    },
-   "read_at": "2026-12-01T20:33:56+00:00",
+   "read_at": "2026-12-01T22:55:23+00:00",
    "stale": false,
    "error": null,
    "rating": "Fitch A-(lka)",
@@ -89,7 +89,7 @@
      "basis": "AER"
     }
    },
-   "read_at": "2026-12-01T20:33:56+00:00",
+   "read_at": "2026-12-01T22:55:23+00:00",
    "stale": false,
    "error": null,
    "rating": "LRA BBB+",
@@ -130,17 +130,42 @@
      "basis": "AER"
     }
    },
-   "read_at": "2026-12-01T20:33:56+00:00",
+   "read_at": "2026-12-01T22:55:23+00:00",
    "stale": false,
    "error": null,
    "rating": "LRA A+",
    "source": "https://www.lolcfinance.com/rates-and-returns/interest-rates/"
   },
   "Central Finance": {
-   "rates": {},
-   "read_at": null,
+   "rates": {
+    "9": {
+     "rate": 10.12,
+     "basis": "AER"
+    },
+    "12": {
+     "rate": 11.5,
+     "basis": "AER"
+    },
+    "24": {
+     "rate": 11.58,
+     "basis": "AER"
+    },
+    "36": {
+     "rate": 11.6,
+     "basis": "AER"
+    },
+    "48": {
+     "rate": 11.4,
+     "basis": "AER"
+    },
+    "60": {
+     "rate": 11.2,
+     "basis": "AER"
+    }
+   },
+   "read_at": "2026-12-01T22:55:23+00:00",
    "stale": false,
-   "error": "No usable rates table found",
+   "error": null,
    "rating": "Fitch A(lka)",
    "source": "https://cf.lk/interest-rates/"
   },
@@ -224,7 +249,7 @@
      "basis": "AER"
     }
    },
-   "read_at": "2026-12-01T20:33:56+00:00",
+   "read_at": "2026-12-01T22:55:23+00:00",
    "stale": false,
    "error": null,
    "rating": "Fitch BBB(lka)",
@@ -265,17 +290,34 @@
      "basis": "AER"
     }
    },
-   "read_at": "2026-12-01T20:33:56+00:00",
+   "read_at": "2026-12-01T22:55:23+00:00",
    "stale": false,
    "error": null,
    "rating": "Fitch A(lka)",
    "source": "https://www.hnbfinance.lk/fixed-deposits/"
   },
   "Siyapatha Finance": {
-   "rates": {},
-   "read_at": null,
+   "rates": {
+    "1": {
+     "rate": 8.03,
+     "basis": "AER"
+    },
+    "3": {
+     "rate": 9.31,
+     "basis": "AER"
+    },
+    "6": {
+     "rate": 9.73,
+     "basis": "AER"
+    },
+    "12": {
+     "rate": 10.0,
+     "basis": "AER"
+    }
+   },
+   "read_at": "2026-12-01T22:55:23+00:00",
    "stale": false,
-   "error": "No usable rates table found",
+   "error": null,
    "rating": "Fitch A(lka)",
    "source": "https://www.siyapatha.lk/fixed-deposits/"
   }

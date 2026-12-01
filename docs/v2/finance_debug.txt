@@ -1,13 +1,13 @@
 == People's Leasing and Finance == FAILED: No usable rates table found
-   no table matched heading 'current|normal' (0 tables on the page)
+   table 'Current Interest Rates': the chosen column heading does not say AER
 == LB Finance == ok, 9 tenures
 == Commercial Credit and Finance == ok, 8 tenures
 == LOLC Finance == ok, 8 tenures
-== Central Finance == FAILED: No usable rates table found
-   no table matched heading 'cf term' (0 tables on the page)
+== Central Finance == ok, 6 tenures
 == Dialog Finance == FAILED, kept old read: No usable rates table found
+   page title: 403 Forbidden; visible text 13 characters; start: 403 Forbidden
    no table matched heading 'non-senior' (0 tables on the page)
 == CDB == ok, 9 tenures
 == HNB Finance == ok, 8 tenures
-== Siyapatha Finance == FAILED: No usable rates table found
-   no table matched heading 'general public' (0 tables on the page)
+== Siyapatha Finance == ok, 4 tenures
+   read from page text (no table)
