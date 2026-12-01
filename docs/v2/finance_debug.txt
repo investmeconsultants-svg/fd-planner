@@ -1,0 +1,13 @@
+== People's Leasing and Finance == FAILED: No usable rates table found
+   no table matched heading 'current|normal' (0 tables on the page)
+== LB Finance == ok, 9 tenures
+== Commercial Credit and Finance == ok, 8 tenures
+== LOLC Finance == ok, 8 tenures
+== Central Finance == FAILED: No usable rates table found
+   no table matched heading 'cf term' (0 tables on the page)
+== Dialog Finance == FAILED: No usable rates table found
+   no table matched heading 'non-senior' (0 tables on the page)
+== CDB == ok, 9 tenures
+== HNB Finance == ok, 8 tenures
+== Siyapatha Finance == FAILED: No usable rates table found
+   no table matched heading 'general public' (0 tables on the page)

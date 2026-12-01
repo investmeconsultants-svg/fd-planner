@@ -1,0 +1,250 @@
+{
+ "fetched_at": "2026-12-01T03:26:02+00:00",
+ "finance": {
+  "People's Leasing and Finance": {
+   "rates": {},
+   "read_at": null,
+   "stale": false,
+   "error": "No usable rates table found",
+   "rating": "Fitch A(lka)",
+   "source": "https://www.plc.lk/products/fixed-deposits-savings/fixed-deposits/"
+  },
+  "LB Finance": {
+   "rates": {
+    "1": {
+     "rate": 9.38,
+     "basis": "AER"
+    },
+    "3": {
+     "rate": 10.38,
+     "basis": "AER"
+    },
+    "6": {
+     "rate": 10.78,
+     "basis": "AER"
+    },
+    "200d": {
+     "rate": 11.27,
+     "basis": "AER"
+    },
+    "12": {
+     "rate": 11.5,
+     "basis": "AER"
+    },
+    "24": {
+     "rate": 12.03,
+     "basis": "AER"
+    },
+    "36": {
+     "rate": 11.4,
+     "basis": "AER"
+    },
+    "48": {
+     "rate": 10.85,
+     "basis": "AER"
+    },
+    "60": {
+     "rate": 10.37,
+     "basis": "AER"
+    }
+   },
+   "read_at": "2026-12-01T03:26:02+00:00",
+   "stale": false,
+   "error": null,
+   "rating": "Fitch A-(lka)",
+   "source": "https://www.lbfinance.com/fixed-deposits/fixed-deposits"
+  },
+  "Commercial Credit and Finance": {
+   "rates": {
+    "1": {
+     "rate": 9.38,
+     "basis": "AER"
+    },
+    "3": {
+     "rate": 9.84,
+     "basis": "AER"
+    },
+    "6": {
+     "rate": 10.25,
+     "basis": "AER"
+    },
+    "12": {
+     "rate": 11.0,
+     "basis": "AER"
+    },
+    "24": {
+     "rate": 12.47,
+     "basis": "AER"
+    },
+    "36": {
+     "rate": 11.88,
+     "basis": "AER"
+    },
+    "48": {
+     "rate": 11.4,
+     "basis": "AER"
+    },
+    "60": {
+     "rate": 10.87,
+     "basis": "AER"
+    }
+   },
+   "read_at": "2026-12-01T03:26:02+00:00",
+   "stale": false,
+   "error": null,
+   "rating": "LRA BBB+",
+   "source": "https://www.cclk.lk/products/deposits/fixed-deposit/en"
+  },
+  "LOLC Finance": {
+   "rates": {
+    "1": {
+     "rate": 8.0,
+     "basis": "AER"
+    },
+    "3": {
+     "rate": 8.5,
+     "basis": "AER"
+    },
+    "6": {
+     "rate": 8.75,
+     "basis": "AER"
+    },
+    "12": {
+     "rate": 9.0,
+     "basis": "AER"
+    },
+    "24": {
+     "rate": 9.5,
+     "basis": "AER"
+    },
+    "36": {
+     "rate": 10.0,
+     "basis": "AER"
+    },
+    "48": {
+     "rate": 10.5,
+     "basis": "AER"
+    },
+    "60": {
+     "rate": 11.0,
+     "basis": "AER"
+    }
+   },
+   "read_at": "2026-12-01T03:26:02+00:00",
+   "stale": false,
+   "error": null,
+   "rating": "LRA A+",
+   "source": "https://www.lolcfinance.com/rates-and-returns/interest-rates/"
+  },
+  "Central Finance": {
+   "rates": {},
+   "read_at": null,
+   "stale": false,
+   "error": "No usable rates table found",
+   "rating": "Fitch A(lka)",
+   "source": "https://cf.lk/interest-rates/"
+  },
+  "Dialog Finance": {
+   "rates": {},
+   "read_at": null,
+   "stale": false,
+   "error": "No usable rates table found",
+   "rating": "",
+   "source": "https://www.dialogfinance.lk/rates-and-charges.php"
+  },
+  "CDB": {
+   "rates": {
+    "1": {
+     "rate": 8.3,
+     "basis": "AER"
+    },
+    "3": {
+     "rate": 8.77,
+     "basis": "AER"
+    },
+    "6": {
+     "rate": 9.2,
+     "basis": "AER"
+    },
+    "9": {
+     "rate": 9.1,
+     "basis": "AER"
+    },
+    "12": {
+     "rate": 10.0,
+     "basis": "AER"
+    },
+    "24": {
+     "rate": 10.0,
+     "basis": "AER"
+    },
+    "36": {
+     "rate": 9.97,
+     "basis": "AER"
+    },
+    "48": {
+     "rate": 9.92,
+     "basis": "AER"
+    },
+    "60": {
+     "rate": 11.2,
+     "basis": "AER"
+    }
+   },
+   "read_at": "2026-12-01T03:26:02+00:00",
+   "stale": false,
+   "error": null,
+   "rating": "Fitch BBB(lka)",
+   "source": "https://www.cdb.lk/products/cards/fd/cdb-dsfd"
+  },
+  "HNB Finance": {
+   "rates": {
+    "1": {
+     "rate": 7.76,
+     "basis": "AER"
+    },
+    "3": {
+     "rate": 10.11,
+     "basis": "AER"
+    },
+    "6": {
+     "rate": 9.73,
+     "basis": "AER"
+    },
+    "9": {
+     "rate": 9.61,
+     "basis": "AER"
+    },
+    "12": {
+     "rate": 11.5,
+     "basis": "AER"
+    },
+    "24": {
+     "rate": 9.54,
+     "basis": "AER"
+    },
+    "36": {
+     "rate": 9.14,
+     "basis": "AER"
+    },
+    "60": {
+     "rate": 11.52,
+     "basis": "AER"
+    }
+   },
+   "read_at": "2026-12-01T03:26:02+00:00",
+   "stale": false,
+   "error": null,
+   "rating": "Fitch A(lka)",
+   "source": "https://www.hnbfinance.lk/fixed-deposits/"
+  },
+  "Siyapatha Finance": {
+   "rates": {},
+   "read_at": null,
+   "stale": false,
+   "error": "No usable rates table found",
+   "rating": "Fitch A(lka)",
+   "source": "https://www.siyapatha.lk/fixed-deposits/"
+  }
+ }
+}
