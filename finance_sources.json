@@ -1,14 +1,72 @@
 {
  "note": "One block per finance company. ctx = words from the heading above the table to pick it; col = which column holds the AER paid at maturity (-1 is the last column); bare_months = the period column holds plain numbers of months; skip_header_check = do not insist the column heading says AER.",
  "companies": [
-  {"name": "People's Leasing and Finance", "url": "https://www.plc.lk/products/fixed-deposits-savings/fixed-deposits/", "rating": "Fitch A(lka)", "ctx": "current|normal", "col": 2},
-  {"name": "LB Finance", "url": "https://www.lbfinance.com/fixed-deposits/fixed-deposits", "rating": "Fitch A-(lka)", "col": 4, "skip_header_check": true},
-  {"name": "Commercial Credit and Finance", "url": "https://www.cclk.lk/products/deposits/fixed-deposit/en", "rating": "LRA BBB+", "ctx": "fixed deposits? rates", "col": -1, "bare_months": true},
-  {"name": "LOLC Finance", "url": "https://www.lolcfinance.com/rates-and-returns/interest-rates/", "rating": "LRA A+", "col": -1, "bare_months": true},
-  {"name": "Central Finance", "url": "https://cf.lk/interest-rates/", "rating": "Fitch A(lka)", "ctx": "cf term", "col": -1},
-  {"name": "Dialog Finance", "url": "https://www.dialogfinance.lk/rates-and-charges.php", "rating": "", "ctx": "non-senior", "col": -1},
-  {"name": "CDB", "url": "https://www.cdb.lk/products/cards/fd/cdb-dsfd", "rating": "Fitch BBB(lka)", "ctx": "general tenures", "col": -1},
-  {"name": "HNB Finance", "url": "https://www.hnbfinance.lk/fixed-deposits/", "rating": "Fitch A(lka)", "ctx": "^interest rates$", "col": -1},
-  {"name": "Siyapatha Finance", "url": "https://www.siyapatha.lk/fixed-deposits/", "rating": "Fitch A(lka)", "ctx": "general public", "col": 2, "skip_header_check": true}
+  {
+   "name": "People's Leasing and Finance",
+   "url": "https://www.plc.lk/products/fixed-deposits-savings/fixed-deposits/",
+   "rating": "Fitch A(lka)",
+   "ctx": "current|normal",
+   "col": 2
+  },
+  {
+   "name": "LB Finance",
+   "url": "https://www.lbfinance.com/fixed-deposits/fixed-deposits",
+   "rating": "Fitch A-(lka)",
+   "col": 4,
+   "skip_header_check": true
+  },
+  {
+   "name": "Commercial Credit and Finance",
+   "url": "https://www.cclk.lk/products/deposits/fixed-deposit/en",
+   "rating": "LRA BBB+",
+   "ctx": "fixed deposits? rates",
+   "col": -1,
+   "bare_months": true
+  },
+  {
+   "name": "LOLC Finance",
+   "url": "https://www.lolcfinance.com/rates-and-returns/interest-rates/",
+   "rating": "LRA A+",
+   "col": -1,
+   "bare_months": true
+  },
+  {
+   "name": "Central Finance",
+   "url": "https://cf.lk/interest-rates/",
+   "rating": "Fitch A(lka)",
+   "ctx": "cf term",
+   "col": -1,
+   "text_col": -1
+  },
+  {
+   "name": "Dialog Finance",
+   "url": "https://www.dialogfinance.lk/rates-and-charges.php",
+   "rating": "",
+   "ctx": "non-senior",
+   "col": -1
+  },
+  {
+   "name": "CDB",
+   "url": "https://www.cdb.lk/products/cards/fd/cdb-dsfd",
+   "rating": "Fitch BBB(lka)",
+   "ctx": "general tenures",
+   "col": -1
+  },
+  {
+   "name": "HNB Finance",
+   "url": "https://www.hnbfinance.lk/fixed-deposits/",
+   "rating": "Fitch A(lka)",
+   "ctx": "^interest rates$",
+   "col": -1
+  },
+  {
+   "name": "Siyapatha Finance",
+   "url": "https://www.siyapatha.lk/fixed-deposits/",
+   "rating": "Fitch A(lka)",
+   "ctx": "general public",
+   "col": 2,
+   "skip_header_check": true,
+   "text_col": 1
+  }
  ]
 }

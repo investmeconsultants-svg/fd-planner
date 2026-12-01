@@ -81,6 +81,41 @@ def parse_table(rows, cfg):
     return out, None
 
 
+def parse_text(text, cfg):
+    """Fallback for pages that have no <table>: read the visible text line by line.
+    A line that starts a period (e.g. 12 Months) opens a row; the % values after it are its cells."""
+    lines = [clean(x) for x in re.split(r"[\n\r\t]+", text) if clean(x)]
+    start = 0
+    if cfg.get("ctx"):
+        pat = re.compile(cfg["ctx"], re.I)
+        for i, l in enumerate(lines):
+            if pat.search(l):
+                start = i
+                break
+        else:
+            return {}
+    col = cfg.get("text_col", -1)
+    rows, cur = [], None
+    for l in lines[start:]:
+        t = tenure(l, cfg.get("bare_months", False))
+        if t is not None and not re.search(r"%", l.split()[0] if l.split() else ""):
+            cur = [t, []]
+            rows.append(cur)
+            vals = re.findall(r"(\d+(?:\.\d+)?)\s*%", l)
+            cur[1] += [float(v) for v in vals]
+        elif cur is not None and re.search(r"\d\s*%", l):
+            cur[1] += [float(v) for v in re.findall(r"(\d+(?:\.\d+)?)\s*%", l)]
+        elif cur is not None and re.fullmatch(r"[-\u2013\u2014 ]*|[\d,.]+|rs\.?\s*[\d,]+.*", l, re.I):
+            continue
+        elif len(rows) >= 3:
+            break
+    out = {}
+    for t, v in rows:
+        if v and (-len(v) <= col < len(v)) and 0.5 <= v[col] <= 25 and t not in out:
+            out[t] = v[col]
+    return out
+
+
 JS = """() => {
   const heads = [...document.querySelectorAll('h1,h2,h3,h4,h5,h6,button,summary,[role=tab],strong,caption,legend')];
   return [...document.querySelectorAll('table')].map(t => {
@@ -92,7 +127,9 @@ JS = """() => {
 
 
 def read_company(browser, cfg):
-    page = browser.new_page()
+    page = browser.new_page(
+        user_agent="Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/124.0 Safari/537.36",
+        viewport={"width": 1366, "height": 900}, locale="en-GB")
     notes = []
     try:
         page.goto(cfg["url"], wait_until="domcontentloaded", timeout=60000)
@@ -114,6 +151,16 @@ def read_company(browser, cfg):
                 return rates, None, notes
             notes.append("table '%s': %s" % (clean(t["ctx"])[:60], problem or "only %d tenures" % len(rates)))
         if not tried:
+            try:
+                body = page.evaluate("() => document.body.innerText")
+                rates = parse_text(body, cfg)
+                if len(rates) >= 3:
+                    notes.append("read from page text (no table)")
+                    return rates, None, notes
+                notes.append("page title: %s; visible text %d characters; start: %s" % (
+                    clean(page.title())[:80], len(body), clean(body)[:160]))
+            except Exception as e:
+                notes.append("text fallback failed: " + str(e)[:80])
             notes.append("no table matched heading '%s' (%d tables on the page)" % (cfg.get("ctx"), len(tables)))
             for t in tables[:4]:
                 notes.append("  seen table under: " + clean(t["ctx"])[:60])
