@@ -1,5 +1,4 @@
-== People's Leasing and Finance == FAILED: No usable rates table found
-   table 'Current Interest Rates': the chosen column heading does not say AER
+== People's Leasing and Finance == ok, 9 tenures
 == LB Finance == ok, 9 tenures
 == Commercial Credit and Finance == ok, 8 tenures
 == LOLC Finance == ok, 8 tenures
