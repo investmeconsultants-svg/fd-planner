@@ -1,0 +1,162 @@
+"""Read finance company FD rates (AER paid at maturity) and write docs/v2/finance_live.json.
+
+Run by GitHub every hour (.github/workflows/update-finance.yml).  Locally:  python update_finance.py
+If a company cannot be read, its last good rates are kept and marked stale.
+"""
+import datetime
+import json
+import os
+import pathlib
+import re
+import sys
+
+HERE = pathlib.Path(__file__).parent
+SOURCES = pathlib.Path(os.environ.get("FD_SOURCES", HERE / "finance_sources.json"))
+OUT = pathlib.Path(os.environ.get("FD_OUT", HERE / "docs" / "v2" / "finance_live.json"))
+DEBUG = OUT.with_name("finance_debug.txt")
+WANT = {"1", "3", "6", "9", "12", "24", "36", "48", "60", "100d", "200d"}
+AER_HEAD = re.compile(r"a\.?\s?e\.?\s?r|effective", re.I)
+
+
+def clean(s):
+    return " ".join(str(s).split())
+
+
+def tenure(cell, bare_months=False):
+    c = clean(cell).lower()
+    m = re.match(r"^0*(\d+)\s*(months?|mths?|mos?)\b", c)
+    if m:
+        n = int(m.group(1))
+        return str(n) if str(n) in WANT else None
+    m = re.match(r"^0*(\d+)\s*(years?|yrs?)\b", c)
+    if m:
+        n = int(m.group(1)) * 12
+        return str(n) if str(n) in WANT else None
+    m = re.match(r"^0*(\d+)\s*days?\b", c)
+    if m:
+        k = m.group(1) + "d"
+        return k if k in WANT else None
+    if bare_months:
+        m = re.fullmatch(r"0*(\d+)", c)
+        if m and m.group(1) in WANT:
+            return m.group(1)
+    return None
+
+
+def number(cell):
+    m = re.search(r"(\d+(?:\.\d+)?)", clean(cell))
+    if not m:
+        return None
+    v = float(m.group(1))
+    return v if 0.5 <= v <= 25 else None
+
+
+def pick(row, col):
+    i = col if col >= 0 else len(row) + col
+    return row[i] if 0 <= i < len(row) else None
+
+
+def parse_table(rows, cfg):
+    """rows: list of rows (list of cell texts). Returns ({tenure: rate}, problem or None)."""
+    col, bare = cfg.get("col", -1), cfg.get("bare_months", False)
+    header_ok = bool(cfg.get("skip_header_check"))
+    out, seen_data = {}, False
+    for r in rows:
+        if not r:
+            continue
+        t = tenure(r[0], bare)
+        if t is None:
+            if not seen_data and not header_ok:
+                h = pick(r, col)
+                if h and AER_HEAD.search(h):
+                    header_ok = True
+            continue
+        seen_data = True
+        cell = pick(r, col)
+        v = number(cell) if cell is not None else None
+        if v is not None and t not in out:
+            out[t] = v
+    if out and not header_ok:
+        return {}, "the chosen column heading does not say AER"
+    return out, None
+
+
+JS = """() => {
+  const heads = [...document.querySelectorAll('h1,h2,h3,h4,h5,h6,button,summary,[role=tab],strong,caption,legend')];
+  return [...document.querySelectorAll('table')].map(t => {
+    let ctx = '';
+    for (const h of heads) { if (h.compareDocumentPosition(t) & 4) ctx = (h.innerText || h.textContent || '').trim().slice(0, 100); }
+    return {ctx, rows: [...t.querySelectorAll('tr')].map(tr => [...tr.children].map(c => c.innerText || c.textContent || ''))};
+  });
+}"""
+
+
+def read_company(browser, cfg):
+    page = browser.new_page()
+    notes = []
+    try:
+        page.goto(cfg["url"], wait_until="domcontentloaded", timeout=60000)
+        try:
+            page.wait_for_load_state("networkidle", timeout=15000)
+        except Exception:
+            pass
+        try:
+            page.wait_for_selector("table", timeout=15000)
+        except Exception:
+            pass
+        page.wait_for_timeout(2000)
+        tables = page.evaluate(JS)
+        pat = re.compile(cfg["ctx"], re.I) if cfg.get("ctx") else None
+        tried = [t for t in tables if (not pat or pat.search(clean(t["ctx"])))]
+        for t in tried:
+            rates, problem = parse_table(t["rows"], cfg)
+            if len(rates) >= 3:
+                return rates, None, notes
+            notes.append("table '%s': %s" % (clean(t["ctx"])[:60], problem or "only %d tenures" % len(rates)))
+        if not tried:
+            notes.append("no table matched heading '%s' (%d tables on the page)" % (cfg.get("ctx"), len(tables)))
+            for t in tables[:4]:
+                notes.append("  seen table under: " + clean(t["ctx"])[:60])
+        return {}, "No usable rates table found", notes
+    except Exception as e:
+        return {}, "Page failed to load: " + str(e)[:100], notes
+    finally:
+        page.close()
+
+
+def main():
+    from playwright.sync_api import sync_playwright
+    cfgs = json.loads(SOURCES.read_text(encoding="utf-8"))["companies"]
+    try:
+        old = json.loads(OUT.read_text(encoding="utf-8")).get("finance", {})
+    except Exception:
+        old = {}
+    now = datetime.datetime.now(datetime.timezone.utc).isoformat(timespec="seconds")
+    result, dbg = {}, []
+    with sync_playwright() as p:
+        br = p.chromium.launch(headless=True)
+        for cfg in cfgs:
+            rates, err, notes = read_company(br, cfg)
+            prev = old.get(cfg["name"], {})
+            if rates:
+                entry = {"rates": {k: {"rate": v, "basis": "AER"} for k, v in rates.items()},
+                         "read_at": now, "stale": False, "error": None}
+                dbg.append("== %s == ok, %d tenures" % (cfg["name"], len(rates)))
+            elif prev.get("rates"):
+                entry = {"rates": prev["rates"], "read_at": prev.get("read_at", now), "stale": True, "error": err}
+                dbg.append("== %s == FAILED, kept old read: %s" % (cfg["name"], err))
+            else:
+                entry = {"rates": {}, "read_at": None, "stale": False, "error": err}
+                dbg.append("== %s == FAILED: %s" % (cfg["name"], err))
+            dbg += ["   " + n for n in notes]
+            entry.update(rating=cfg.get("rating", ""), source=cfg["url"])
+            result[cfg["name"]] = entry
+            print("%-30s %s" % (cfg["name"], ("%d tenures" % len(entry["rates"])) + (" (old)" if entry["stale"] else "") if entry["rates"] else "-"))
+        br.close()
+    OUT.parent.mkdir(parents=True, exist_ok=True)
+    OUT.write_text(json.dumps({"fetched_at": now, "finance": result}, indent=1), encoding="utf-8")
+    DEBUG.write_text("\n".join(dbg), encoding="utf-8")
+
+
+if __name__ == "__main__":
+    sys.exit(main())
