@@ -145,7 +145,7 @@ h2{font:600 20px/1.2 Newsreader,Georgia,serif;margin:22px 0 8px}
 <div class="scroll"><table id="split"></table></div>
 <h2 id="rh">FD rates live (edit to update)</h2>
 <div class="scroll"><table id="rates"></table></div>
-<p class="note">Where a bank publishes an AER for the tenure, the AER is used; otherwise the nominal rate paid at maturity. The Status column shows which. Rows marked Snapshot are rates read from the bank pages earlier and are replaced as live reads finish. Nominal is the simple yearly rate that pays the same at maturity as the AER. Net interest is for the tenure you pick, paid at maturity, after withholding tax. Check any rate with the bank before depositing. Deposit insurance covers up to Rs. 1,100,000 per depositor per institution. This is an illustration, not financial advice.</p>
+<p class="note">Where a bank publishes an AER for the tenure, the AER is used; otherwise the nominal rate paid at maturity. The Status column shows which. Rows marked Snapshot are rates read from the bank pages earlier and are replaced as live reads finish. Nominal is the simple yearly rate that pays the same at maturity as the AER; for Snapshot and Typed rows it is worked out from the AER, and for Live rows it is the figure the site publishes. Net interest is for the tenure you pick, paid at maturity, after withholding tax. Check any rate with the bank before depositing. Deposit insurance covers up to Rs. 1,100,000 per depositor per institution. This is an illustration, not financial advice.</p>
 </section>
 </div>
 <footer class="foot">© 2026 InvestMe Consultants. All rights reserved. Pass codes are for one person and may not be shared or resold.</footer>
@@ -233,22 +233,24 @@ function get(n,m){const d=(KIND==="fin"?FDATA:DATA)[n],o=OVR[m][n];const r=d.rat
   return{rate:null,status:d.pending?"Reading...":(d.fin?"No rate typed yet":(d.error||"Not read yet"))}}
 function yearsOf(m){return String(m).endsWith("d")?parseInt(m)/365:(+m)/12}
 function periodText(m){if(String(m).endsWith("d"))return parseInt(m)+" days";const n=+m;return n>=24?(n/12)+" years":n+(n===1?" month":" months")}
-function growth(r,t){ /* returns total interest per 1 rupee for the tenure, plus AER and simple yearly (nominal) equivalents */
-  let g;
-  if(r.basis==="nominal")g=r.rate/100*t;else g=Math.pow(1+r.rate/100,t)-1;
-  return{g,aer:(Math.pow(1+g,1/t)-1)*100,nom:g/t*100}
+function growth(r,t){ /* total interest per 1 rupee for the tenure; AER; and the bank's own nominal rate when it was read */
+  if(r.basis==="nominal"){const g=r.rate/100*t;return{g,aer:(Math.pow(1+g,1/t)-1)*100,nom:r.rate}}
+  const g=Math.pow(1+r.rate/100,t)-1;return{g,aer:r.rate,nom:(r.nominal==null?null:r.nominal)}
 }
 function run(){
     if(KIND==="fin"){buildFin();$("finnote").textContent="Finance companies are not banks. Check each company’s credit rating and deposit insurance cover (Rs. 1,100,000 per depositor per company) before depositing. "+finMsg()}
   const amt=+$("amt").value||0,risk=$("risk").value,m=$("mon").value;
   const tb=+$("tb").value||0,wf=(+$("wf").value||0)/100,wt=(+$("wt").value||0)/100;
-  const all=NAMES.map(n=>({n,...get(n,m)}));
-  let rows=all.filter(x=>x.rate!=null).sort((a,b)=>b.rate-a.rate);
+  const t=yearsOf(m),pt=periodText(m);
+  const all=NAMES.map(n=>{const g=get(n,m),d=(KIND==="fin"?FDATA:DATA)[n],rr=d.rates&&d.rates[m];
+    const x={n,...g,nominal:(g.basis==="edited"||!rr||rr.nominal==null)?null:rr.nominal};
+    if(x.rate!=null){Object.assign(x,growth(x,t));if(x.nom==null&&x.basis==="AER"&&/^(Snapshot|Typed)/.test(x.status))x.nom=(Math.pow(1+x.rate/100,t)-1)/t*100}return x});
+  let rows=all.filter(x=>x.rate!=null).sort((a,b)=>b.aer-a.aer);
   if(!pass)rows=rows.slice(0,FREE_BANKS);
   $("split").nextElementSibling&&$("split").nextElementSibling.classList.contains("warn")&&$("split").nextElementSibling.remove();
   if(!rows.length){$("head").textContent="No rates yet";$("bar").innerHTML="";$("stats").innerHTML="";$("split").innerHTML="";}
   else{
-  const fdNet=rows[0].rate*(1-wf),tbNet=tb*(1-wt);
+  const fdNet=rows[0].aer*(1-wf),tbNet=tb*(1-wt);
   let share=BASE[risk],why="Base share for this risk profile.";
   if(fdNet-tbNet>.5){share+=.1;why="Best FD beats the T-bill by more than 0.5 points after tax, so the FD share is raised 10 points."}
   else if(tbNet-fdNet>.5){share-=.1;why="The T-bill beats the best FD by more than 0.5 points after tax, so the FD share is cut 10 points."}
@@ -256,19 +258,17 @@ function run(){
   const fdAmt=amt*share,tbAmt=amt-fdAmt;
   const need=Math.max(3,Math.ceil(fdAmt/INSURED)),n=Math.min(rows.length,need);
   const top=rows.slice(0,n),per=fdAmt/n;
-  const t=yearsOf(m),pt=periodText(m);
-  top.forEach(r=>Object.assign(r,growth(r,t)));
-  const fdInt=top.reduce((s,r)=>s+per*r.g*(1-wf),0),tbInt=tbAmt*tb/100*t*(1-wt);
+    const fdInt=top.reduce((s,r)=>s+per*r.g*(1-wf),0),tbInt=tbAmt*tb/100*t*(1-wt);
   const blend=amt&&t?(fdInt+tbInt)/amt/t*100:0;
   $("head").textContent=Math.round(share*100)+"% in fixed deposits, "+Math.round((1-share)*100)+"% in T-bills";
   $("bar").innerHTML='<div class="f" style="width:'+share*100+'%">FD '+f0(fdAmt)+'</div><div class="t" style="width:'+(1-share)*100+'%">T-bill '+f0(tbAmt)+'</div>';
   $("stats").innerHTML='<div><span>Net interest for '+pt+', FDs</span><b>LKR '+f0(fdInt)+'</b></div><div><span>Net interest for '+pt+', T-bills</span><b>LKR '+f0(tbInt)+'</b></div><div><span>Blended net yield a year</span><b>'+pc(blend)+'</b></div><div style="grid-column:1/-1"><span>'+why+'</span></div>';
   let h='<tr><th>'+(KIND==="fin"?"Company":"Bank")+'</th><th>AER</th><th>Nominal</th><th>Amount (LKR)</th><th>Net interest (LKR)</th></tr>';
-  top.forEach(r=>{h+='<tr><td>'+r.n+(per>INSURED?'<span class="warn" style="display:block;font-size:11px">over insured limit</span>':'')+'</td><td>'+pc(r.aer)+'</td><td>'+pc(r.nom)+'</td><td>'+f0(per)+'</td><td>'+f0(per*r.g*(1-wf))+'</td></tr>'});
+  top.forEach(r=>{h+='<tr><td>'+r.n+(per>INSURED?'<span class="warn" style="display:block;font-size:11px">over insured limit</span>':'')+'</td><td>'+pc(r.aer)+'</td><td>'+(r.nom==null?'–':pc(r.nom))+'</td><td>'+f0(per)+'</td><td>'+f0(per*r.g*(1-wf))+'</td></tr>'});
   $("split").innerHTML=h;
   if(n<need)$("split").insertAdjacentHTML("afterend",'<p class="warn">'+(pass?(KIND==="fin"?"More companies are needed":"More banks are needed")+" to keep every deposit under the insured limit.":"Unlock all banks with a pass to spread this amount and keep every deposit under the insured limit.")+'</p>');}
   const ordered=pass?[...rows,...all.filter(x=>x.rate==null)]:rows;
-  $("rates").innerHTML='<tr><th>'+(KIND==="fin"?"Company":"Bank")+'</th><th>AER (% a year)</th><th>Status</th></tr>'+ordered.map(x=>'<tr><td>'+x.n+'</td><td>'+(x.rate!=null?'<input type="number" step="0.05" value="'+x.rate+'" data-b="'+x.n.replace(/"/g,"")+'" aria-label="'+x.n+' rate">':'-')+'</td><td'+(x.rate==null?' class="warn"':'')+'>'+x.status+'</td></tr>').join("")+(pass||NAMES.length<=FREE_BANKS?"":'<tr class="locked"><td colspan="3">'+(NAMES.length-FREE_BANKS)+(KIND==="fin"?' more companies are':' more banks and live hourly rates are')+' unlocked with a pass.</td></tr>');
+  $("rates").innerHTML='<tr><th>'+(KIND==="fin"?"Company":"Bank")+'</th><th>AER (% a year)</th><th>Status</th></tr>'+ordered.map(x=>'<tr><td>'+x.n+'</td><td>'+(x.rate!=null?'<input type="number" step="0.05" value="'+(x.basis==="nominal"?+x.aer.toFixed(2):x.rate)+'" data-b="'+x.n.replace(/"/g,"")+'" aria-label="'+x.n+' rate">':'-')+'</td><td'+(x.rate==null?' class="warn"':'')+'>'+(x.basis==="nominal"?x.status.replace("nominal","nominal, AER worked out"):x.status)+'</td></tr>').join("")+(pass||NAMES.length<=FREE_BANKS?"":'<tr class="locked"><td colspan="3">'+(NAMES.length-FREE_BANKS)+(KIND==="fin"?' more companies are':' more banks and live hourly rates are')+' unlocked with a pass.</td></tr>');
   document.querySelectorAll("#rates input").forEach(i=>i.onchange=()=>{OVR[m][i.dataset.b]=+i.value||0;run()});
   const aer=rows.filter(x=>x.basis==="AER").length,nom=rows.filter(x=>x.basis==="nominal").length;
   $("jmsg").textContent=pass?lastMsg+" "+rows.length+" of "+NAMES.length+(KIND==="fin"?" companies":" banks")+" have a "+TL[m]+" rate."+(aer&&nom?" Mixed bases: "+aer+" AER, "+nom+" nominal, so the ranking is not like for like.":""):lastMsg;
