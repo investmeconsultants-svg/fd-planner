@@ -74,6 +74,10 @@ h2{font:600 20px/1.2 Newsreader,Georgia,serif;margin:22px 0 8px}
 <input id="pcode" type="text" placeholder="Paste your pass code" autocomplete="off" autocapitalize="off" spellcheck="false" aria-label="Pass code">
 <button class="btn" id="pgo" type="button">Unlock</button>
 </div>
+<div class="buy" id="buy">
+<a class="btn wa" id="buywa" href="#" target="_blank" rel="noopener">Buy a 2-month pass on WhatsApp</a>
+<a class="btn ghost" id="buymail" href="#">Or email us</a>
+</div>
 <p class="hint" id="pmsg" role="status"></p>
 <button class="btn ghost" id="pout" type="button" style="display:none;margin-top:8px">Remove code from this device</button>
 </section>
@@ -116,7 +120,7 @@ h2{font:600 20px/1.2 Newsreader,Georgia,serif;margin:22px 0 8px}
 <script>
 const INSURED=1100000;
 const FREE_BANKS=3;
-const HELP_TEXT="One pass covers both banks and finance companies. A pass bought on the main page works here too. To buy one, go to the main page.";
+const HELP_TEXT="One 2-month pass unlocks live rates for all banks and all finance companies. To buy one, tap the button below to message us on WhatsApp, or email info@investmeconsultants.com. We will send the price and how to pay, then your code.";
 const WA_NUMBER="447835840210",CONTACT_EMAIL="info@investmeconsultants.com";
 const BUY_TEXT="Hello InvestMe Consultants, I would like to buy a 2-month pass for the Sri Lanka FD and T-bill planner. Please send me the price and how to pay.";
 const STORE_KEY="fd_pass_code";
@@ -170,6 +174,9 @@ function renderPass(){
     $("phelp").textContent=HELP_TEXT;
   }
   $("prow").style.display=on?"none":"flex";
+  $("buy").style.display=on?"none":"flex";
+  $("buywa").href="https://wa.me/"+WA_NUMBER+"?text="+encodeURIComponent(BUY_TEXT);
+  $("buymail").href="mailto:"+CONTACT_EMAIL+"?subject="+encodeURIComponent("2-month pass for the FD planner")+"&body="+encodeURIComponent(BUY_TEXT);
   $("pout").style.display=on?"":"none";
   $("rf").style.display=on?"":"none";
 }
