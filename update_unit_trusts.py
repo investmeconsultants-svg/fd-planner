@@ -17,11 +17,11 @@ OUT = pathlib.Path(os.environ.get("UT_OUT", HERE / "docs" / "unit_trusts_live.js
 DEBUG = OUT.with_name("unit_trusts_debug.txt")
 PCT = re.compile(r"(?<![\d.])(\d{1,2}(?:\.\d{1,2})?)\s*%")
 BASIS = [
-    (re.compile(r"non[\s-]*annuali[sz]ed", re.I), "non-annualised year to date"),
-    (re.compile(r"annuali[sz]ed\s+(?:ytd|year)", re.I), "annualised year to date"),
-    (re.compile(r"(?:last|past)\s+30\s+days?|30[\s-]*day", re.I), "30-day annualised"),
+    (re.compile(r"non[\s-]*annuali[sz]ed", re.I), "non-annualized year to date"),
+    (re.compile(r"annuali[sz]ed\s+(?:ytd|year)", re.I), "annualized year to date"),
+    (re.compile(r"(?:last|past)\s+30\s+days?|30[\s-]*day", re.I), "30-day annualized"),
     (re.compile(r"7[\s-]*day", re.I), "7-day current yield"),
-    (re.compile(r"annuali[sz]ed", re.I), "annualised"),
+    (re.compile(r"annuali[sz]ed", re.I), "annualized"),
 ]
 DATE = re.compile(r"(\d{1,2})[/.-](\d{1,2})[/.-](20\d\d)|(\d{1,2})\s+(Jan|Feb|Mar|Apr|May|Jun|Jul|Aug|Sep|Oct|Nov|Dec)[a-z]*\.?\s+(20\d\d)", re.I)
 MONTHS = {m: i + 1 for i, m in enumerate("jan feb mar apr may jun jul aug sep oct nov dec".split())}
@@ -61,7 +61,7 @@ def read_funds(text, funds):
         if not 0 < val < 40:
             continue
         basis = f.get("basis", "")
-        for pat, name in BASIS:
+        for pat, name in ([] if f.get("force_basis") else BASIS):
             if pat.search(seg):
                 basis = name
                 break

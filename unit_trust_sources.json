@@ -11,13 +11,19 @@
      "dealer": "CAL",
      "key": "Investment Grade Fund",
      "match": "Investment\\s+Grade\\s+Fund",
-     "basis": "30-day annualised"
+     "basis": "30-day annualized"
     },
     {
      "dealer": "CAL",
      "key": "Fixed Income Opportunities Fund",
      "match": "Fixed\\s+Income\\s+Opportunities\\s+Fund",
-     "basis": "30-day annualised"
+     "basis": "30-day annualized"
+    },
+    {
+     "dealer": "CAL",
+     "key": "High Yield Fund",
+     "match": "High\\s+Yield\\s+Fund",
+     "basis": "30-day annualized"
     }
    ]
   },
@@ -31,13 +37,13 @@
      "dealer": "First Capital",
      "key": "Fixed Income Fund",
      "match": "Fixed\\s+Income\\s+Fund",
-     "basis": "year to date"
+     "basis": "annualized year to date"
     },
     {
      "dealer": "First Capital",
      "key": "Money Market Fund",
      "match": "Money\\s+Market\\s+Fund",
-     "basis": "year to date"
+     "basis": "annualized year to date"
     }
    ]
   },
@@ -50,7 +56,7 @@
      "dealer": "Asia Securities",
      "key": "Money Market Fund",
      "match": "Money\\s+Market\\s+Fund",
-     "basis": "annualised"
+     "basis": "annualized"
     }
    ]
   },
@@ -63,7 +69,7 @@
      "dealer": "First Capital",
      "key": "Fixed Income Fund",
      "match": "Fixed\\s+Income\\s+Fund",
-     "basis": "annualised year to date"
+     "basis": "annualized year to date"
     }
    ]
   },
@@ -76,7 +82,7 @@
      "dealer": "First Capital",
      "key": "Money Market Fund",
      "match": "Money\\s+Market\\s+Fund",
-     "basis": "annualised year to date"
+     "basis": "annualized year to date"
     }
    ]
   }
