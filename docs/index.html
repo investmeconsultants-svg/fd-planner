@@ -122,7 +122,7 @@ h2{font:600 20px/1.2 Newsreader,Georgia,serif;margin:22px 0 8px}
 <label for="risk">Risk profile</label>
 <select id="risk"><option value="conservative">Conservative</option><option value="balanced" selected>Balanced</option><option value="aggressive">Aggressive</option></select>
 <label for="inst">Deposit with</label>
-<select id="inst"><option value="bank" selected>Banks</option><option value="fin">Finance companies</option></select>
+<select id="inst"><option value="bank" selected>Banks</option><option value="fin">Finance companies</option><option value="ut">Authorised Primary Dealers (unit trusts)</option></select>
 <p class="hint" id="finnote" style="display:none">Finance companies are not banks. Check each company’s credit rating and deposit insurance cover before depositing.</p>
 <label for="mon">Tenure</label>
 <select id="mon"><option value="1">1 month</option><option value="3">3 months</option><option value="100d">100 days</option><option value="6">6 months</option><option value="200d">200 days</option><option value="9">9 months</option><option value="12" selected>12 months</option><option value="24">2 years</option><option value="36">3 years</option><option value="48">4 years</option><option value="60">5 years</option></select>
@@ -136,6 +136,11 @@ h2{font:600 20px/1.2 Newsreader,Georgia,serif;margin:22px 0 8px}
 <p class="hint">Confirm both rates with the Inland Revenue Department.</p>
 <button id="rf" type="button" style="margin-top:14px;width:100%;padding:9px;border:1px solid var(--fd);border-radius:6px;background:var(--fd);color:#fff;font:inherit;font-weight:600;cursor:pointer">Refresh live rates</button>
 <p class="hint" id="jmsg">Starting...</p>
+</section>
+<section class="card" id="utcard" style="display:none" aria-label="Unit trusts">
+<h2>Unit trust returns</h2>
+<div class="scroll"><table id="utt"></table></div>
+<p class="note">Unit trust returns are not fixed and are not guaranteed. They can rise or fall, the money is not covered by deposit insurance, and past returns do not promise future returns. Each dealer states its return on its own basis (for example a 30-day annualised return or a year-to-date return), so the figures are not like for like with an FD AER or with each other. The tax on unit trust income is not worked out here, so check it before investing. Read the fund's fact sheet first. This is not financial advice.</p>
 </section>
 <section class="card" aria-live="polite">
 <div class="big" id="head"></div>
@@ -153,7 +158,7 @@ h2{font:600 20px/1.2 Newsreader,Georgia,serif;margin:22px 0 8px}
 <script>
 const INSURED=1100000;
 const FREE_BANKS=3;
-const HELP_TEXT="One 2-month pass unlocks live rates for all banks and all finance companies. To buy one, tap the button below to message us on WhatsApp, or email info@investmeconsultants.com. We will send the price and how to pay, then your code.";
+const HELP_TEXT="One 2-month pass unlocks live rates for all banks, finance companies and unit trusts. To buy one, tap the button below to message us on WhatsApp, or email info@investmeconsultants.com. We will send the price and how to pay, then your code.";
 const WA_NUMBER="447835840210",CONTACT_EMAIL="info@investmeconsultants.com";
 const BUY_TEXT="Hello InvestMe Consultants, I would like to buy a 2-month pass for the Sri Lanka FD and T-bill planner. Please send me the price and how to pay.";
 const STORE_KEY="fd_pass_code";
@@ -238,6 +243,7 @@ function growth(r,t){ /* total interest per 1 rupee for the tenure; AER; and the
   const g=Math.pow(1+r.rate/100,t)-1;return{g,aer:r.rate,nom:(r.nominal==null?null:r.nominal)}
 }
 function run(){
+  if(KIND==="ut"){renderUT();return}
     if(KIND==="fin"){buildFin();$("finnote").textContent="Finance companies are not banks. Check each company’s credit rating and deposit insurance cover (Rs. 1,100,000 per depositor per company) before depositing. "+finMsg()}
   const amt=+$("amt").value||0,risk=$("risk").value,m=$("mon").value;
   const tb=+$("tb").value||0,wf=(+$("wf").value||0)/100,wt=(+$("wt").value||0)/100;
@@ -291,12 +297,42 @@ function buildFin(){
 async function loadFin(){
   try{const r=await fetch("v2/finance_rates.json?t="+Date.now());if(r.ok)FIN=await r.json()}catch(e){}
   try{const r=await fetch("v2/finance_live.json?t="+Date.now());if(r.ok)FLIVE=await r.json()}catch(e){}
-  buildFin();
+  buildFin();await loadUT();
 }
 function finMsg(){
   if(!pass)return"Free preview: finance company rates are typed snapshots. A pass shows rates read automatically from each company website about every hour.";
   const f=FLIVE&&FLIVE.fetched_at;
   return"Finance company rates are read automatically from their websites"+(f?" (last check "+f.slice(0,16).replace("T"," ")+" UTC)":"")+" and refreshed about every hour.";
+}
+
+let UT=null,UTLIVE=null;
+async function loadUT(){
+  try{const r=await fetch("unit_trusts.json?t="+Date.now());if(r.ok)UT=await r.json()}catch(e){}
+  UTLIVE=null;
+  if(pass){try{const r=await fetch("unit_trusts_live.json?t="+Date.now());if(r.ok)UTLIVE=await r.json()}catch(e){}}
+}
+function utDate(s){if(!s)return"";const d=new Date(s);return isNaN(d)?s:d.toLocaleDateString("en-GB",{day:"numeric",month:"short",year:"numeric"})}
+function renderUT(){
+  const fl=(UT&&UT.funds)||[];
+  const rows=fl.map(f=>{
+    const l=pass&&UTLIVE&&UTLIVE.funds&&UTLIVE.funds[f.dealer+"|"+f.name];
+    if(l&&l.return!=null)return{f,ret:l.return,basis:l.basis||f.basis,asat:l.as_at||(l.read_at||"").slice(0,10),st:l.stale?"Old read":"Live"};
+    if(f.return!=null){const old=f.as_at&&(Date.now()-new Date(f.as_at))/864e5>45;return{f,ret:f.return,basis:f.basis,asat:f.as_at,st:"Saved"+(old?" (old)":"")}}
+    return{f,ret:null,st:"Not read yet"}});
+  rows.sort((a,b)=>(b.ret==null?-1:b.ret)-(a.ret==null?-1:a.ret));
+  $("utt").innerHTML='<tr><th>Fund</th><th>Return (% a year)</th><th>Basis and date</th></tr>'+rows.map(x=>'<tr><td>'+x.f.name+'<br><span class="hint" style="margin:0">'+x.f.dealer+'</span></td><td>'+(x.ret!=null?x.ret.toFixed(2)+'%':'-')+'</td><td'+(x.ret==null?' class="warn"':'')+'>'+(x.ret!=null?x.st+', '+x.basis+(x.asat?', as at '+utDate(x.asat):''):x.st)+'</td></tr>').join("");
+  const f=UTLIVE&&UTLIVE.fetched_at;
+  $("jmsg").textContent=pass?("Unit trust returns are read from the dealer websites"+(f?" (last check "+f.slice(0,16).replace("T"," ")+" UTC)":"")+" and refreshed about every hour."):"Free preview: saved unit trust returns. A pass shows returns read automatically about every hour.";
+}
+function setMode(){
+  const ut=KIND==="ut",card=$("inst").closest("section");
+  [...card.children].forEach(el=>{
+    const keep=el.id==="inst"||el.id==="jmsg"||el.id==="rf"||el.id==="finnote"||(el.tagName==="LABEL"&&el.htmlFor==="inst");
+    if(!keep)el.style.display=ut?"none":"";
+  });
+  $("utcard").style.display=ut?"":"none";
+  document.querySelector("section[aria-live]").style.display=ut?"none":"";
+  $("finnote").style.display=KIND==="fin"?"":"none";
 }
 let MANUAL=null;
 async function loadManual(){try{const r=await fetch("manual_rates.json?t="+Date.now());if(r.ok)MANUAL=await r.json()}catch(e){}}
@@ -322,7 +358,7 @@ async function poll(force){
   if(mode==="live"&&s.running)polling=setTimeout(()=>poll(false),2500);
 }
 ["amt","risk","mon","tb","wf","wt"].forEach(id=>$(id).addEventListener("input",run));
-$("inst").addEventListener("change",()=>{KIND=$("inst").value;NAMES=KIND==="fin"?FIN_NAMES:BANK_NAMES;$("finnote").style.display=KIND==="fin"?"":"none";run()});
+$("inst").addEventListener("change",()=>{KIND=$("inst").value;NAMES=KIND==="fin"?FIN_NAMES:BANK_NAMES;setMode();run()});
 $("rf").addEventListener("click",()=>poll(true));
 $("pgo").addEventListener("click",async()=>{
   $("pmsg").textContent="Checking...";
