@@ -51,6 +51,27 @@ def number(cell):
     return v if 0.5 <= v <= 25 else None
 
 
+def tenor_years(k):
+    return int(k[:-1]) / 365 if k.endswith("d") else int(k) / 12
+
+
+def consistent(aer, nom, k, tol=0.12):
+    """True if the nominal rate (simple, paid at maturity) gives this AER for this tenure."""
+    try:
+        t = tenor_years(k)
+        return abs(((1 + nom / 100 * t) ** (1 / t) - 1) * 100 - aer) <= tol
+    except Exception:
+        return False
+
+
+def nominal_col(cfg):
+    """Column holding the nominal rate paid at maturity: normally the one just left of the AER column."""
+    if "nom_col" in cfg:
+        return cfg["nom_col"]
+    col = cfg.get("col", -1)
+    return col - 1
+
+
 def pick(row, col):
     i = col if col >= 0 else len(row) + col
     return row[i] if 0 <= i < len(row) else None
@@ -58,7 +79,21 @@ def pick(row, col):
 
 def parse_table(rows, cfg):
     """rows: list of rows (list of cell texts). Returns ({tenure: rate}, problem or None)."""
-    col, bare = cfg.get("col", -1), cfg.get("bare_months", False)
+    out, problem = parse_table_col(rows, cfg, cfg.get("col", -1))
+    return out, problem
+
+
+def parse_nominal(rows, cfg, aer):
+    """The company's own nominal rate for each tenure, kept only where it agrees with the AER."""
+    ncol = nominal_col(cfg)
+    if ncol == cfg.get("col", -1):
+        return {}
+    nom, _ = parse_table_col(rows, dict(cfg, skip_header_check=True), ncol)
+    return {k: v for k, v in nom.items() if k in aer and consistent(aer[k], v, k)}
+
+
+def parse_table_col(rows, cfg, col):
+    bare = cfg.get("bare_months", False)
     header_ok = bool(cfg.get("skip_header_check"))
     out, seen_data = {}, False
     for r in rows:
@@ -96,6 +131,7 @@ def parse_text(text, cfg):
             return {}
     col = cfg.get("text_col", -1)
     rows, cur = [], None
+    parse_text.last_nominal = {}
     for l in lines[start:]:
         t = tenure(l, cfg.get("bare_months", False))
         if t is not None and not re.search(r"%", l.split()[0] if l.split() else ""):
@@ -109,10 +145,14 @@ def parse_text(text, cfg):
             continue
         elif len(rows) >= 3:
             break
-    out = {}
+    out, nom = {}, {}
     for t, v in rows:
         if v and (-len(v) <= col < len(v)) and 0.5 <= v[col] <= 25 and t not in out:
             out[t] = v[col]
+            j = col - 1
+            if -len(v) <= j < len(v) and 0.5 <= v[j] <= 25 and consistent(v[col], v[j], t):
+                nom[t] = v[j]
+    parse_text.last_nominal = nom
     return out
 
 
@@ -124,6 +164,9 @@ JS = """() => {
     return {ctx, rows: [...t.querySelectorAll('tr')].map(tr => [...tr.children].map(c => c.innerText || c.textContent || ''))};
   });
 }"""
+
+
+READ_NOMINAL = {}
 
 
 def read_company(browser, cfg):
@@ -148,6 +191,10 @@ def read_company(browser, cfg):
         for t in tried:
             rates, problem = parse_table(t["rows"], cfg)
             if len(rates) >= 3:
+                notes.append("nominal read for %d of %d tenures" % (len(parse_nominal(t["rows"], cfg, rates)), len(rates)))
+                READ_NOMINAL[cfg["name"]] = parse_nominal(t["rows"], cfg, rates)
+                for r in t["rows"][:3]:
+                    notes.append("    row: " + " | ".join(clean(c)[:22] for c in r))
                 return rates, None, notes
             notes.append("table '%s': %s" % (clean(t["ctx"])[:60], problem or "only %d tenures" % len(rates)))
         if not tried:
@@ -156,6 +203,7 @@ def read_company(browser, cfg):
                 rates = parse_text(body, cfg)
                 if len(rates) >= 3:
                     notes.append("read from page text (no table)")
+                    READ_NOMINAL[cfg["name"]] = dict(parse_text.last_nominal)
                     return rates, None, notes
                 notes.append("page title: %s; visible text %d characters; start: %s" % (
                     clean(page.title())[:80], len(body), clean(body)[:160]))
@@ -186,7 +234,8 @@ def main():
             rates, err, notes = read_company(br, cfg)
             prev = old.get(cfg["name"], {})
             if rates:
-                entry = {"rates": {k: {"rate": v, "basis": "AER"} for k, v in rates.items()},
+                nom = READ_NOMINAL.get(cfg["name"], {})
+                entry = {"rates": {k: dict({"rate": v, "basis": "AER"}, **({"nominal": nom[k]} if k in nom else {})) for k, v in rates.items()},
                          "read_at": now, "stale": False, "error": None}
                 dbg.append("== %s == ok, %d tenures" % (cfg["name"], len(rates)))
             elif prev.get("rates"):
