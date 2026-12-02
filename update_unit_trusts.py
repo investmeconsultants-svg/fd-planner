@@ -74,9 +74,9 @@ def page_text(browser, url, notes):
         user_agent="Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/124.0 Safari/537.36",
         viewport={"width": 1366, "height": 900}, locale="en-GB")
     try:
-        page.goto(url, wait_until="domcontentloaded", timeout=60000)
+        page.goto(url, wait_until="domcontentloaded", timeout=30000)
         try:
-            page.wait_for_load_state("networkidle", timeout=15000)
+            page.wait_for_load_state("networkidle", timeout=8000)
         except Exception:
             pass
         page.wait_for_timeout(3000)
@@ -102,15 +102,21 @@ def main():
     result, dbg = {}, []
     with sync_playwright() as p:
         br = p.chromium.launch(headless=True)
+        started = datetime.datetime.now()
         for pg in pages:
+            over = (datetime.datetime.now() - started).total_seconds() > 420
             want = {f["dealer"] + "|" + f["key"]: f for f in pg["funds"]}
             want = {k: f for k, f in want.items() if not (k in result and result[k].get("return") is not None and not result[k].get("stale"))}
             if not want:
                 continue
             got, notes = {}, []
-            for url in pg["urls"]:
-                text = page_text(br, url, notes)
-                found = read_funds(text, list(want.values()))
+            for url in ([] if over else pg["urls"]):
+                try:
+                    text = page_text(br, url, notes)
+                    found = read_funds(text, list(want.values()))
+                except Exception as e:
+                    notes.append("  %s error: %s" % (url, str(e)[:100]))
+                    continue
                 notes.append("  %s: %d characters, read %s" % (url, len(text), ", ".join(found) or "nothing"))
                 if not found:
                     notes.append("    start: " + re.sub(r"\s+", " ", text)[:200])
@@ -118,6 +124,8 @@ def main():
                     got[pg["funds"][0]["dealer"] + "|" + key] = v
                 if all(k in got for k in want):
                     break
+            if over:
+                notes.append("  skipped: time limit reached, old reads kept")
             dbg.append("== " + ", ".join(want) + " ==")
             dbg += notes
             for k, f in want.items():
