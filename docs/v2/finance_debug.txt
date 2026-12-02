@@ -1,12 +1,40 @@
 == People's Leasing and Finance == ok, 9 tenures
+   nominal read for 9 of 9 tenures
+       row: TENOR / PERIOD | MATURITY INTEREST | MONTHLY INTEREST
+       row: RATE | A.E.R | RATE | A.E.R
+       row: 1 Month | 8.50% | 8.83% | — | —
 == LB Finance == ok, 9 tenures
+   nominal read for 9 of 9 tenures
+       row: Period |  | Normal |  |  | Senior | 
+       row: Monthly | A.E.R | Maturity | A.E.R | Monthly | A.E.R | Maturity | A.E.R
+       row: 1 Month | N/A | N/A | 9.00% | 9.38% | N/A | N/A | 9.00% | 9.38%
 == Commercial Credit and Finance == ok, 8 tenures
+   nominal read for 8 of 8 tenures
+       row: Period (Months) | Term | AER | Maturity | AER
+       row: 1 | 0.00% | 0.00% | 9.00% | 9.38%
+       row: 3 | 9.00% | 9.38% | 9.50% | 9.84%
 == LOLC Finance == ok, 8 tenures
+   nominal read for 8 of 8 tenures
+       row: Period | Monthly | Annually | Maturity
+       row: Months | Simple | AER | Simple | AER | Simple | AER
+       row: 1 | 7.72% | 8.00% | - | - | 7.72% | 8.00%
 == Central Finance == ok, 6 tenures
+   nominal read for 6 of 6 tenures
+       row: Period | Amount | Monthly | A.E.R. | Maturity | A.E.R.
+       row: 9 MONTHS | RS.5,000 & OVER | 8.00% | 8.30% | 10.00% | 10.12%
+       row: 12 MONTHS | RS.5,000 & OVER | 10.75% | 11.30% | 11.50% | 11.50%
 == Dialog Finance == FAILED, kept old read: No usable rates table found
    page title: 403 Forbidden; visible text 13 characters; start: 403 Forbidden
    no table matched heading 'non-senior' (0 tables on the page)
 == CDB == ok, 9 tenures
+   nominal read for 1 of 9 tenures
+       row: Period | Monthly Interest | Maturity Interest | AER Monthly | AER Maturity
+       row: 1 Month | - | 8.00% | - | 8.30%
+       row: 3 Months | 8.00% | 8.50% | 8.30% | 8.77%
 == HNB Finance == ok, 8 tenures
+   nominal read for 8 of 8 tenures
+       row: Interest Rate
+       row: Tenure | Monthly (p.a.) | A.E.R | Maturity (p.a.) | A.E.R
+       row: 1 Month | – | – | 7.50% | 7.76%
 == Siyapatha Finance == ok, 4 tenures
    read from page text (no table)

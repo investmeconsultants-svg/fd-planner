@@ -1,46 +1,55 @@
 {
- "fetched_at": "2026-12-02T12:36:02+00:00",
+ "fetched_at": "2026-12-02T14:49:14+00:00",
  "finance": {
   "People's Leasing and Finance": {
    "rates": {
     "1": {
      "rate": 8.83,
-     "basis": "AER"
+     "basis": "AER",
+     "nominal": 8.5
     },
     "3": {
      "rate": 10.47,
-     "basis": "AER"
+     "basis": "AER",
+     "nominal": 10.09
     },
     "100d": {
      "rate": 10.46,
-     "basis": "AER"
+     "basis": "AER",
+     "nominal": 10.09
     },
     "6": {
      "rate": 11.17,
-     "basis": "AER"
+     "basis": "AER",
+     "nominal": 10.88
     },
     "12": {
      "rate": 11.5,
-     "basis": "AER"
+     "basis": "AER",
+     "nominal": 11.5
     },
     "24": {
      "rate": 11.57,
-     "basis": "AER"
+     "basis": "AER",
+     "nominal": 12.25
     },
     "36": {
      "rate": 11.19,
-     "basis": "AER"
+     "basis": "AER",
+     "nominal": 12.5
     },
     "48": {
      "rate": 10.74,
-     "basis": "AER"
+     "basis": "AER",
+     "nominal": 12.6
     },
     "60": {
      "rate": 10.53,
-     "basis": "AER"
+     "basis": "AER",
+     "nominal": 13.0
     }
    },
-   "read_at": "2026-12-02T12:36:02+00:00",
+   "read_at": "2026-12-02T14:49:14+00:00",
    "stale": false,
    "error": null,
    "rating": "Fitch A(lka)",
@@ -50,42 +59,51 @@
    "rates": {
     "1": {
      "rate": 9.38,
-     "basis": "AER"
+     "basis": "AER",
+     "nominal": 9.0
     },
     "3": {
      "rate": 10.38,
-     "basis": "AER"
+     "basis": "AER",
+     "nominal": 10.0
     },
     "6": {
      "rate": 10.78,
-     "basis": "AER"
+     "basis": "AER",
+     "nominal": 10.5
     },
     "200d": {
      "rate": 11.27,
-     "basis": "AER"
+     "basis": "AER",
+     "nominal": 11.0
     },
     "12": {
      "rate": 11.5,
-     "basis": "AER"
+     "basis": "AER",
+     "nominal": 11.5
     },
     "24": {
      "rate": 12.03,
-     "basis": "AER"
+     "basis": "AER",
+     "nominal": 12.75
     },
     "36": {
      "rate": 11.4,
-     "basis": "AER"
+     "basis": "AER",
+     "nominal": 12.75
     },
     "48": {
      "rate": 10.85,
-     "basis": "AER"
+     "basis": "AER",
+     "nominal": 12.75
     },
     "60": {
      "rate": 10.37,
-     "basis": "AER"
+     "basis": "AER",
+     "nominal": 12.75
     }
    },
-   "read_at": "2026-12-02T12:36:02+00:00",
+   "read_at": "2026-12-02T14:49:14+00:00",
    "stale": false,
    "error": null,
    "rating": "Fitch A-(lka)",
@@ -95,38 +113,46 @@
    "rates": {
     "1": {
      "rate": 9.38,
-     "basis": "AER"
+     "basis": "AER",
+     "nominal": 9.0
     },
     "3": {
      "rate": 9.84,
-     "basis": "AER"
+     "basis": "AER",
+     "nominal": 9.5
     },
     "6": {
      "rate": 10.25,
-     "basis": "AER"
+     "basis": "AER",
+     "nominal": 10.0
     },
     "12": {
      "rate": 11.0,
-     "basis": "AER"
+     "basis": "AER",
+     "nominal": 11.0
     },
     "24": {
      "rate": 12.47,
-     "basis": "AER"
+     "basis": "AER",
+     "nominal": 13.25
     },
     "36": {
      "rate": 11.88,
-     "basis": "AER"
+     "basis": "AER",
+     "nominal": 13.35
     },
     "48": {
      "rate": 11.4,
-     "basis": "AER"
+     "basis": "AER",
+     "nominal": 13.5
     },
     "60": {
      "rate": 10.87,
-     "basis": "AER"
+     "basis": "AER",
+     "nominal": 13.5
     }
    },
-   "read_at": "2026-12-02T12:36:02+00:00",
+   "read_at": "2026-12-02T14:49:14+00:00",
    "stale": false,
    "error": null,
    "rating": "LRA BBB+",
@@ -136,38 +162,46 @@
    "rates": {
     "1": {
      "rate": 8.0,
-     "basis": "AER"
+     "basis": "AER",
+     "nominal": 7.72
     },
     "3": {
      "rate": 8.5,
-     "basis": "AER"
+     "basis": "AER",
+     "nominal": 8.24
     },
     "6": {
      "rate": 8.75,
-     "basis": "AER"
+     "basis": "AER",
+     "nominal": 8.57
     },
     "12": {
      "rate": 9.0,
-     "basis": "AER"
+     "basis": "AER",
+     "nominal": 9.0
     },
     "24": {
      "rate": 9.5,
-     "basis": "AER"
+     "basis": "AER",
+     "nominal": 9.95
     },
     "36": {
      "rate": 10.0,
-     "basis": "AER"
+     "basis": "AER",
+     "nominal": 11.03
     },
     "48": {
      "rate": 10.5,
-     "basis": "AER"
+     "basis": "AER",
+     "nominal": 12.27
     },
     "60": {
      "rate": 11.0,
-     "basis": "AER"
+     "basis": "AER",
+     "nominal": 13.7
     }
    },
-   "read_at": "2026-12-02T12:36:02+00:00",
+   "read_at": "2026-12-02T14:49:14+00:00",
    "stale": false,
    "error": null,
    "rating": "LRA A+",
@@ -177,30 +211,36 @@
    "rates": {
     "9": {
      "rate": 10.12,
-     "basis": "AER"
+     "basis": "AER",
+     "nominal": 10.0
     },
     "12": {
      "rate": 11.5,
-     "basis": "AER"
+     "basis": "AER",
+     "nominal": 11.5
     },
     "24": {
      "rate": 11.58,
-     "basis": "AER"
+     "basis": "AER",
+     "nominal": 12.25
     },
     "36": {
      "rate": 11.6,
-     "basis": "AER"
+     "basis": "AER",
+     "nominal": 13.0
     },
     "48": {
      "rate": 11.4,
-     "basis": "AER"
+     "basis": "AER",
+     "nominal": 13.5
     },
     "60": {
      "rate": 11.2,
-     "basis": "AER"
+     "basis": "AER",
+     "nominal": 14.0
     }
    },
-   "read_at": "2026-12-02T12:36:02+00:00",
+   "read_at": "2026-12-02T14:49:14+00:00",
    "stale": false,
    "error": null,
    "rating": "Fitch A(lka)",
@@ -267,7 +307,8 @@
     },
     "12": {
      "rate": 10.0,
-     "basis": "AER"
+     "basis": "AER",
+     "nominal": 9.92
     },
     "24": {
      "rate": 10.0,
@@ -286,7 +327,7 @@
      "basis": "AER"
     }
    },
-   "read_at": "2026-12-02T12:36:02+00:00",
+   "read_at": "2026-12-02T14:49:14+00:00",
    "stale": false,
    "error": null,
    "rating": "Fitch BBB(lka)",
@@ -296,38 +337,46 @@
    "rates": {
     "1": {
      "rate": 7.76,
-     "basis": "AER"
+     "basis": "AER",
+     "nominal": 7.5
     },
     "3": {
      "rate": 10.11,
-     "basis": "AER"
+     "basis": "AER",
+     "nominal": 9.75
     },
     "6": {
      "rate": 9.73,
-     "basis": "AER"
+     "basis": "AER",
+     "nominal": 9.5
     },
     "9": {
      "rate": 9.61,
-     "basis": "AER"
+     "basis": "AER",
+     "nominal": 9.5
     },
     "12": {
      "rate": 11.5,
-     "basis": "AER"
+     "basis": "AER",
+     "nominal": 11.5
     },
     "24": {
      "rate": 9.54,
-     "basis": "AER"
+     "basis": "AER",
+     "nominal": 10.0
     },
     "36": {
      "rate": 9.14,
-     "basis": "AER"
+     "basis": "AER",
+     "nominal": 10.0
     },
     "60": {
      "rate": 11.52,
-     "basis": "AER"
+     "basis": "AER",
+     "nominal": 14.5
     }
    },
-   "read_at": "2026-12-02T12:36:02+00:00",
+   "read_at": "2026-12-02T14:49:14+00:00",
    "stale": false,
    "error": null,
    "rating": "Fitch A(lka)",
@@ -337,22 +386,26 @@
    "rates": {
     "1": {
      "rate": 8.03,
-     "basis": "AER"
+     "basis": "AER",
+     "nominal": 7.75
     },
     "3": {
      "rate": 9.31,
-     "basis": "AER"
+     "basis": "AER",
+     "nominal": 9.0
     },
     "6": {
      "rate": 9.73,
-     "basis": "AER"
+     "basis": "AER",
+     "nominal": 9.5
     },
     "12": {
      "rate": 10.0,
-     "basis": "AER"
+     "basis": "AER",
+     "nominal": 10.0
     }
    },
-   "read_at": "2026-12-02T12:36:02+00:00",
+   "read_at": "2026-12-02T14:49:14+00:00",
    "stale": false,
    "error": null,
    "rating": "Fitch A(lka)",
