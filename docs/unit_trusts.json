@@ -5,7 +5,7 @@
    "dealer": "CAL",
    "name": "Investment Grade Fund",
    "return": 10.94,
-   "basis": "AER",
+   "basis": "30-day annualized",
    "as_at": "2026-07-07",
    "source": "https://cal.lk/unittrust/calculator/"
   },
@@ -13,7 +13,7 @@
    "dealer": "CAL",
    "name": "Fixed Income Opportunities Fund",
    "return": 10.66,
-   "basis": "AER",
+   "basis": "30-day annualized",
    "as_at": "2026-06-30",
    "source": "https://cal.lk/unittrust/calculator/"
   },
@@ -21,7 +21,7 @@
    "dealer": "CAL",
    "name": "High Yield Fund",
    "return": 11.02,
-   "basis": "AER",
+   "basis": "30-day annualized",
    "as_at": "2026-12-02",
    "source": "https://cal.lk/unittrust/calculator/"
   },
@@ -29,7 +29,7 @@
    "dealer": "First Capital",
    "name": "Fixed Income Fund",
    "return": 9.61,
-   "basis": "annualised year to date",
+   "basis": "annualized year to date",
    "as_at": "2026-04-26",
    "source": "https://firstcapital.lk/products/unit-trusts/fixed-income-fund/"
   },
