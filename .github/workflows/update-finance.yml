@@ -34,5 +34,9 @@ jobs:
           git add docs/v2/finance_live.json docs/v2/finance_debug.txt
           git diff --cached --quiet && exit 0
           git commit -m "Update finance rates"
-          git pull --rebase
-          git push
+          for i in 1 2 3 4 5; do
+            git pull --rebase --autostash && git push && exit 0
+            echo "Push attempt $i failed, trying again"
+            sleep $((i * 10))
+          done
+          exit 1
