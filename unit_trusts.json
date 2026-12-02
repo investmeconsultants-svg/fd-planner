@@ -1,0 +1,45 @@
+{
+ "note": "Saved unit trust returns shown in the free preview and used when a live read is not available. Edit return, basis and as_at by hand when you check the dealer sites.",
+ "funds": [
+  {
+   "dealer": "CAL",
+   "name": "Investment Grade Fund",
+   "return": 10.94,
+   "basis": "30-day annualised",
+   "as_at": "2026-07-07",
+   "source": "https://cal.lk/unittrust/calculator/"
+  },
+  {
+   "dealer": "CAL",
+   "name": "Fixed Income Opportunities Fund",
+   "return": 10.66,
+   "basis": "30-day annualised",
+   "as_at": "2026-06-30",
+   "source": "https://cal.lk/unittrust/calculator/"
+  },
+  {
+   "dealer": "First Capital",
+   "name": "Fixed Income Fund",
+   "return": 9.61,
+   "basis": "annualised year to date",
+   "as_at": "2026-04-26",
+   "source": "https://firstcapital.lk/products/unit-trusts/fixed-income-fund/"
+  },
+  {
+   "dealer": "First Capital",
+   "name": "Money Market Fund",
+   "return": null,
+   "basis": "",
+   "as_at": "",
+   "source": "https://firstcapital.lk/products/unit-trusts/money-market-fund/"
+  },
+  {
+   "dealer": "Asia Securities",
+   "name": "Money Market Fund",
+   "return": null,
+   "basis": "",
+   "as_at": "",
+   "source": "https://www.asiasecurities.lk/main-service/wealth-management/money-market-fund"
+  }
+ ]
+}

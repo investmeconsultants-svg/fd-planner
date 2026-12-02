@@ -1,0 +1,84 @@
+{
+ "note": "One block per page. funds: name = fund name as shown on the page (regex words), key = name used on the planner, dealer, basis = default basis if the page does not say. urls are tried in order until every fund on that page is read.",
+ "pages": [
+  {
+   "urls": [
+    "https://cal.lk/unittrust/calculator/",
+    "https://cal.lk/?p=31770"
+   ],
+   "funds": [
+    {
+     "dealer": "CAL",
+     "key": "Investment Grade Fund",
+     "match": "Investment\\s+Grade\\s+Fund",
+     "basis": "30-day annualised"
+    },
+    {
+     "dealer": "CAL",
+     "key": "Fixed Income Opportunities Fund",
+     "match": "Fixed\\s+Income\\s+Opportunities\\s+Fund",
+     "basis": "30-day annualised"
+    }
+   ]
+  },
+  {
+   "urls": [
+    "https://firstcapital.lk/products/unit-trusts/",
+    "https://firstcapital.lk/unit-trusts/"
+   ],
+   "funds": [
+    {
+     "dealer": "First Capital",
+     "key": "Fixed Income Fund",
+     "match": "Fixed\\s+Income\\s+Fund",
+     "basis": "year to date"
+    },
+    {
+     "dealer": "First Capital",
+     "key": "Money Market Fund",
+     "match": "Money\\s+Market\\s+Fund",
+     "basis": "year to date"
+    }
+   ]
+  },
+  {
+   "urls": [
+    "https://www.asiasecurities.lk/main-service/wealth-management/money-market-fund"
+   ],
+   "funds": [
+    {
+     "dealer": "Asia Securities",
+     "key": "Money Market Fund",
+     "match": "Money\\s+Market\\s+Fund",
+     "basis": "annualised"
+    }
+   ]
+  },
+  {
+   "urls": [
+    "https://firstcapital.lk/products/unit-trusts/fixed-income-fund/"
+   ],
+   "funds": [
+    {
+     "dealer": "First Capital",
+     "key": "Fixed Income Fund",
+     "match": "Fixed\\s+Income\\s+Fund",
+     "basis": "annualised year to date"
+    }
+   ]
+  },
+  {
+   "urls": [
+    "https://firstcapital.lk/products/unit-trusts/money-market-fund/"
+   ],
+   "funds": [
+    {
+     "dealer": "First Capital",
+     "key": "Money Market Fund",
+     "match": "Money\\s+Market\\s+Fund",
+     "basis": "annualised year to date"
+    }
+   ]
+  }
+ ]
+}
