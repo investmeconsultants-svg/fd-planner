@@ -3,10 +3,10 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<link rel="icon" type="image/png" href="favicon.png">
-<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" type="image/png" href="../favicon.png">
+<link rel="manifest" href="../manifest.webmanifest">
 <meta name="theme-color" content="#0f5e73">
-<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<link rel="apple-touch-icon" href="../apple-touch-icon.png">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="FD planner">
@@ -56,12 +56,15 @@ h2{font:600 20px/1.2 Newsreader,Georgia,serif;margin:22px 0 8px}
 .btn.ghost{background:transparent;color:var(--fd)}
 .pstat{font-weight:500}
 .pstat.on{color:var(--ok)}
+.buy{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}
+.buy a{text-decoration:none;display:inline-block}
+.btn.wa{background:#1f9d55;border-color:#1f9d55}
 .locked td{text-align:left!important;white-space:normal;color:var(--warn);font-size:13px}
 </style>
 </head>
 <body>
 <main>
-<div class="brand"><img src="logo.jpg" alt="InvestMe Consultants" width="103" height="72"><h1>Sri Lanka FD and T-bill planner</h1></div>
+<div class="brand"><img src="../logo.jpg" alt="InvestMe Consultants" width="103" height="72"><h1>Sri Lanka FD and T-bill planner</h1></div>
 <p class="sub">Enter an amount, risk profile and tenure. The planner splits the money between fixed deposits and Treasury bills, and spreads the FD slice across banks.</p>
 
 <section class="card pass" id="passbox" aria-label="Pass">
@@ -70,6 +73,10 @@ h2{font:600 20px/1.2 Newsreader,Georgia,serif;margin:22px 0 8px}
 <div class="row" id="prow">
 <input id="pcode" type="text" placeholder="Paste your pass code" autocomplete="off" autocapitalize="off" spellcheck="false" aria-label="Pass code">
 <button class="btn" id="pgo" type="button">Unlock</button>
+</div>
+<div class="buy" id="buy">
+<a class="btn wa" id="buywa" href="#" target="_blank" rel="noopener">Buy a 2-month pass on WhatsApp</a>
+<a class="btn ghost" id="buymail" href="#">Or email us</a>
 </div>
 <p class="hint" id="pmsg" role="status"></p>
 <button class="btn ghost" id="pout" type="button" style="display:none;margin-top:8px">Remove code from this device</button>
@@ -81,6 +88,9 @@ h2{font:600 20px/1.2 Newsreader,Georgia,serif;margin:22px 0 8px}
 <input id="amt" type="number" min="100000" step="100000" value="10000000">
 <label for="risk">Risk profile</label>
 <select id="risk"><option value="conservative">Conservative</option><option value="balanced" selected>Balanced</option><option value="aggressive">Aggressive</option></select>
+<label for="inst">Deposit with</label>
+<select id="inst"><option value="bank" selected>Banks</option><option value="fin">Finance companies</option></select>
+<p class="hint" id="finnote" style="display:none">Finance companies are not banks. Check each company’s credit rating and deposit insurance cover before depositing.</p>
 <label for="mon">Tenure</label>
 <select id="mon"><option value="1">1 month</option><option value="3">3 months</option><option value="100d">100 days</option><option value="6">6 months</option><option value="200d">200 days</option><option value="9">9 months</option><option value="12" selected>12 months</option><option value="24">2 years</option><option value="36">3 years</option><option value="48">4 years</option><option value="60">5 years</option></select>
 <label for="tb">T-bill yield (% a year)</label>
@@ -110,12 +120,15 @@ h2{font:600 20px/1.2 Newsreader,Georgia,serif;margin:22px 0 8px}
 <script>
 const INSURED=1100000;
 const FREE_BANKS=3;
-const HELP_TEXT="A 3-month pass unlocks live rates for all banks. To buy one, contact InvestMe Consultants.";
+const HELP_TEXT="A 2-month pass unlocks live rates for all banks. To buy one, tap the button below to message us on WhatsApp, or email info@investmeconsultants.com. We will send the price and how to pay, then your code.";
+const WA_NUMBER="447835840210",CONTACT_EMAIL="info@investmeconsultants.com";
+const BUY_TEXT="Hello InvestMe Consultants, I would like to buy a 2-month pass for the Sri Lanka FD and T-bill planner. Please send me the price and how to pay.";
 const STORE_KEY="fd_pass_code";
-const NAMES=["People's Bank", "NSB", "Commercial Bank", "HNB", "Sampath", "NDB", "DFCC", "Seylan", "Nations Trust", "Pan Asia", "Union Bank", "Cargills Bank", "SDB", "RDB"];
+const BANK_NAMES=["People's Bank", "NSB", "Commercial Bank", "HNB", "Sampath", "NDB", "DFCC", "Seylan", "Nations Trust", "Pan Asia", "Union Bank", "Cargills Bank", "SDB", "RDB"];
+let NAMES=BANK_NAMES,KIND="bank",FIN=null,FLIVE=null,FIN_NAMES=[],FDATA={};
 const SNAP={"People's Bank": [7.71, 7.9, 8.75], "Seylan": [9.31, 9.99, 10.0], "Nations Trust": [9.31, 9.99, 10.0], "Union Bank": [9.31, 9.99, 10.5], "Cargills Bank": [10.11, 10.25, 10.25], "SDB": [9.58, 8.94, 11.0], "RDB": [9.31, 9.73, 10.0], "Pan Asia": [9.31, 9.73, 9.0], "NSB": [6.92, 7.12, 7.25], "NDB": [9.84, 9.99, 10.0]};
 let DATA={};
-function initData(){DATA={};NAMES.forEach(n=>{DATA[n]=SNAP[n]?{snap:true,rates:{3:{rate:SNAP[n][0],basis:"AER"},6:{rate:SNAP[n][1],basis:"AER"},12:{rate:SNAP[n][2],basis:"AER"}}}:{rates:{}}});}
+function initData(){DATA={};BANK_NAMES.forEach(n=>{DATA[n]=SNAP[n]?{snap:true,rates:{3:{rate:SNAP[n][0],basis:"AER"},6:{rate:SNAP[n][1],basis:"AER"},12:{rate:SNAP[n][2],basis:"AER"}}}:{rates:{}}});}
 initData();
 const TL={"1":"1-month","3":"3-month","100d":"100-day","6":"6-month","200d":"200-day","9":"9-month","12":"12-month","24":"2-year","36":"3-year","48":"4-year","60":"5-year"};
 const OVR={};Object.keys(TL).forEach(k=>OVR[k]={});
@@ -161,6 +174,9 @@ function renderPass(){
     $("phelp").textContent=HELP_TEXT;
   }
   $("prow").style.display=on?"none":"flex";
+  $("buy").style.display=on?"none":"flex";
+  $("buywa").href="https://wa.me/"+WA_NUMBER+"?text="+encodeURIComponent(BUY_TEXT);
+  $("buymail").href="mailto:"+CONTACT_EMAIL+"?subject="+encodeURIComponent("2-month pass for the FD planner")+"&body="+encodeURIComponent(BUY_TEXT);
   $("pout").style.display=on?"":"none";
   $("rf").style.display=on?"":"none";
 }
@@ -175,11 +191,15 @@ async function tryCode(code,quiet){
 }
 
 /* ---------- planner ---------- */
-function get(n,m){const d=DATA[n],o=OVR[m][n];const r=d.rates&&d.rates[m];
+function get(n,m){const d=(KIND==="fin"?FDATA:DATA)[n],o=OVR[m][n];const r=d.rates&&d.rates[m];
   if(o!=null)return{rate:o,basis:"edited",status:"Edited by you"};
+  if(r&&d.fin&&d.kind==="live")return{rate:r.rate,basis:r.basis,status:"Live, "+r.basis+(d.rating?", "+d.rating:"")};
+  if(r&&d.fin&&d.kind==="stale")return{rate:r.rate,basis:r.basis,status:"Old read "+(d.read_at||"").slice(0,10)+", "+r.basis+(d.rating?", "+d.rating:"")};
+  if(r&&d.fin)return{rate:r.rate,basis:r.basis,status:"Typed "+(d.read_at||"date not set")+(d.oldManual?" (old)":"")+", "+r.basis+(d.rating?", "+d.rating:"")};
   if(r)return{rate:r.rate,basis:r.basis,status:d.manual?(d.oldManual?"Old read "+(d.read_at||"").slice(0,10)+", ":"Live, ")+r.basis:d.stale?"Old read "+(d.read_at||"").slice(0,10)+", "+r.basis:(d.snap?"Snapshot, ":"Live, ")+r.basis};
-  return{rate:null,status:d.pending?"Reading...":(d.error||"Not read yet")}}
+  return{rate:null,status:d.pending?"Reading...":(d.fin?"No rate typed yet":(d.error||"Not read yet"))}}
 function run(){
+  if(KIND==="fin"){buildFin();$("finnote").textContent="Finance companies are not banks. Check each company’s credit rating and deposit insurance cover (Rs. 1,100,000 per depositor per company) before depositing. "+finMsg()}
   const amt=+$("amt").value||0,risk=$("risk").value,m=$("mon").value;
   const tb=+$("tb").value||0,wf=(+$("wf").value||0)/100,wt=(+$("wt").value||0)/100;
   const all=NAMES.map(n=>({n,...get(n,m)}));
@@ -201,18 +221,43 @@ function run(){
   $("head").textContent=Math.round(share*100)+"% in fixed deposits, "+Math.round((1-share)*100)+"% in T-bills";
   $("bar").innerHTML='<div class="f" style="width:'+share*100+'%">FD '+f0(fdAmt)+'</div><div class="t" style="width:'+(1-share)*100+'%">T-bill '+f0(tbAmt)+'</div>';
   $("stats").innerHTML='<div><span>Net interest a year, FDs</span><b>LKR '+f0(fdInt)+'</b></div><div><span>Net interest a year, T-bills</span><b>LKR '+f0(tbInt)+'</b></div><div><span>Blended net yield</span><b>'+pc(blend)+'</b></div><div style="grid-column:1/-1"><span>'+why+'</span></div>';
-  let h='<tr><th>Bank</th><th>Gross</th><th>Net</th><th>Amount (LKR)</th><th>Net interest a year</th></tr>';
+  let h='<tr><th>'+(KIND==="fin"?"Company":"Bank")+'</th><th>Gross</th><th>Net</th><th>Amount (LKR)</th><th>Net interest a year</th></tr>';
   top.forEach(r=>{h+='<tr><td>'+r.n+'</td><td>'+pc(r.rate)+'</td><td>'+pc(r.rate*(1-wf))+'</td><td>'+f0(per)+(per>INSURED?' <span class="warn">over insured limit</span>':'')+'</td><td>'+f0(per*r.rate/100*(1-wf))+'</td></tr>'});
   $("split").innerHTML=h;
-  if(n<need)$("split").insertAdjacentHTML("afterend",'<p class="warn">'+(pass?"More banks are needed to keep every deposit under the insured limit.":"Unlock all banks with a pass to spread this amount and keep every deposit under the insured limit.")+'</p>');}
+  if(n<need)$("split").insertAdjacentHTML("afterend",'<p class="warn">'+(pass?(KIND==="fin"?"More companies are needed":"More banks are needed")+" to keep every deposit under the insured limit.":"Unlock all banks with a pass to spread this amount and keep every deposit under the insured limit.")+'</p>');}
   const ordered=pass?[...rows,...all.filter(x=>x.rate==null)]:rows;
-  $("rates").innerHTML='<tr><th>Bank</th><th>Rate (% a year)</th><th>Status</th></tr>'+ordered.map(x=>'<tr><td>'+x.n+'</td><td>'+(x.rate!=null?'<input type="number" step="0.05" value="'+x.rate+'" data-b="'+x.n.replace(/"/g,"")+'" aria-label="'+x.n+' rate">':'-')+'</td><td'+(x.rate==null?' class="warn"':'')+'>'+x.status+'</td></tr>').join("")+(pass?"":'<tr class="locked"><td colspan="3">'+(NAMES.length-FREE_BANKS)+' more banks and live hourly rates are unlocked with a pass.</td></tr>');
+  $("rates").innerHTML='<tr><th>'+(KIND==="fin"?"Company":"Bank")+'</th><th>Rate (% a year)</th><th>Status</th></tr>'+ordered.map(x=>'<tr><td>'+x.n+'</td><td>'+(x.rate!=null?'<input type="number" step="0.05" value="'+x.rate+'" data-b="'+x.n.replace(/"/g,"")+'" aria-label="'+x.n+' rate">':'-')+'</td><td'+(x.rate==null?' class="warn"':'')+'>'+x.status+'</td></tr>').join("")+(pass||NAMES.length<=FREE_BANKS?"":'<tr class="locked"><td colspan="3">'+(NAMES.length-FREE_BANKS)+(KIND==="fin"?' more companies are':' more banks and live hourly rates are')+' unlocked with a pass.</td></tr>');
   document.querySelectorAll("#rates input").forEach(i=>i.onchange=()=>{OVR[m][i.dataset.b]=+i.value||0;run()});
   const aer=rows.filter(x=>x.basis==="AER").length,nom=rows.filter(x=>x.basis==="nominal").length;
-  $("jmsg").textContent=pass?lastMsg+" "+rows.length+" of "+NAMES.length+" banks have a "+TL[m]+" rate."+(aer&&nom?" Mixed bases: "+aer+" AER, "+nom+" nominal, so the ranking is not like for like.":""):lastMsg;
+  $("jmsg").textContent=pass?lastMsg+" "+rows.length+" of "+NAMES.length+(KIND==="fin"?" companies":" banks")+" have a "+TL[m]+" rate."+(aer&&nom?" Mixed bases: "+aer+" AER, "+nom+" nominal, so the ranking is not like for like.":""):lastMsg;
+}
+function buildFin(){
+  FIN_NAMES=[];FDATA={};
+  const typed=(FIN&&FIN.finance)||{},live=(FLIVE&&FLIVE.finance)||{};
+  const names=[...new Set([...Object.keys(typed),...Object.keys(live)])];
+  names.forEach(n=>{
+    const t=typed[n]||{},l=live[n]||{};FIN_NAMES.push(n);
+    if(pass&&l.rates&&Object.keys(l.rates).length){
+      FDATA[n]={rates:l.rates,fin:true,kind:l.stale?"stale":"live",rating:l.rating||t.rating||"",read_at:l.read_at,oldManual:false};
+    }else{
+      const a=t.as_of||"";
+      FDATA[n]={rates:t.rates||{},fin:true,kind:"typed",rating:t.rating||l.rating||"",read_at:a,oldManual:a?(Date.now()-new Date(a))/864e5>7:false};
+    }
+  });
+  if(KIND==="fin")NAMES=FIN_NAMES;
+}
+async function loadFin(){
+  try{const r=await fetch("finance_rates.json?t="+Date.now());if(r.ok)FIN=await r.json()}catch(e){}
+  try{const r=await fetch("finance_live.json?t="+Date.now());if(r.ok)FLIVE=await r.json()}catch(e){}
+  buildFin();
+}
+function finMsg(){
+  if(!pass)return"Free preview: finance company rates are typed snapshots. A pass shows rates read automatically from each company website about every hour.";
+  const f=FLIVE&&FLIVE.fetched_at;
+  return"Finance company rates are read automatically from their websites"+(f?" (last check "+f.slice(0,16).replace("T"," ")+" UTC)":"")+" and refreshed about every hour.";
 }
 let MANUAL=null;
-async function loadManual(){try{const r=await fetch("manual_rates.json?t="+Date.now());if(r.ok)MANUAL=await r.json()}catch(e){}}
+async function loadManual(){try{const r=await fetch("../manual_rates.json?t="+Date.now());if(r.ok)MANUAL=await r.json()}catch(e){}}
 function mergeManual(){if(!MANUAL||!MANUAL.banks)return;Object.entries(MANUAL.banks).forEach(([n,b])=>{if(!DATA[n])return;const live=DATA[n].rates&&Object.values(DATA[n].rates).some(x=>x)&&!DATA[n].stale;if(!live)DATA[n]={rates:b.rates||{},manual:true,read_at:b.as_of,oldManual:(Date.now()-new Date(b.as_of))/864e5>7}})}
 function apply(s,mode){
   Object.entries(s.banks||{}).forEach(([n,b])=>{if(!DATA[n])return;DATA[n]={rates:b.rates||{},error:b.error,stale:b.stale,read_at:b.read_at};});
@@ -221,20 +266,21 @@ function apply(s,mode){
     if(!isNaN(t))latest=Math.max(latest,t.getTime());
     lastMsg="Rates read automatically on "+t.toLocaleString()+" (updated about every hour)."+(hrs>6?" These rates are more than 6 hours old, so check the update job.":"");
     return}
-  if(s.running){NAMES.forEach(n=>{if(!(s.banks||{})[n])DATA[n].pending=true});lastMsg="Reading banks: "+s.done+" of "+s.total+" done.";}
+  if(s.running){BANK_NAMES.forEach(n=>{if(!(s.banks||{})[n])DATA[n].pending=true});lastMsg="Reading banks: "+s.done+" of "+s.total+" done.";}
   else lastMsg=s.fetched_at?"Live rates read "+s.fetched_at.replace("T"," ")+".":"Waiting for the first read.";
 }
 async function poll(force){
   if(!pass){lastMsg="Free preview. These are saved snapshot rates, not live.";run();return}
   let s=null,mode="";
-  try{const r=await fetch("rates.json?t="+Date.now());if(r.ok){s=await r.json();mode="static"}}catch(e){}
+  try{const r=await fetch("../rates.json?t="+Date.now());if(r.ok){s=await r.json();mode="static"}}catch(e){}
   if(!s){try{const r=await fetch("/api/state"+(force?"?refresh=1":""));if(r.ok){s=await r.json();mode="live"}}catch(e){}}
   if(!s){lastMsg="Live data is not available yet, so the saved snapshot is shown.";run();return}
-  apply(s,mode);await loadManual();mergeManual();recheck();renderPass();run();
+  await loadFin();apply(s,mode);await loadManual();mergeManual();recheck();renderPass();run();
   clearTimeout(polling);
   if(mode==="live"&&s.running)polling=setTimeout(()=>poll(false),2500);
 }
 ["amt","risk","mon","tb","wf","wt"].forEach(id=>$(id).addEventListener("input",run));
+$("inst").addEventListener("change",()=>{KIND=$("inst").value;NAMES=KIND==="fin"?FIN_NAMES:BANK_NAMES;$("finnote").style.display=KIND==="fin"?"":"none";run()});
 $("rf").addEventListener("click",()=>poll(true));
 $("pgo").addEventListener("click",async()=>{
   $("pmsg").textContent="Checking...";
@@ -244,12 +290,13 @@ $("pcode").addEventListener("keydown",e=>{if(e.key==="Enter")$("pgo").click()});
 $("pout").addEventListener("click",()=>endPass("Code removed from this device."));
 (async function start(){
   renderPass();run();
-  try{const r=await fetch("pass_public.json?t="+Date.now());if(r.ok)pubKey=await r.json()}catch(e){}
+  await loadFin();setInterval(()=>{if(pass)loadFin().then(run)},36e5);
+  try{const r=await fetch("../pass_public.json?t="+Date.now());if(r.ok)pubKey=await r.json()}catch(e){}
   const c=stored();
   if(c)await tryCode(c,true);
   renderPass();poll(false);
 })();
-if("serviceWorker" in navigator&&location.protocol.indexOf("http")===0)navigator.serviceWorker.register("sw.js").catch(()=>{});
+if("serviceWorker" in navigator&&location.protocol.indexOf("http")===0)navigator.serviceWorker.register("../sw.js").catch(()=>{});
 </script>
 </body>
 </html>
