@@ -36,6 +36,20 @@ def clean(s):
     return " ".join(str(s).split())
 
 
+def tenor_years(k):
+    return int(k[:-1]) / 365 if k.endswith("d") else int(k) / 12
+
+
+def consistent(aer, nom, k, tol=0.12):
+    """True if the published nominal rate (simple, paid at maturity) gives the published AER for this tenure.
+    Guards against picking the wrong column (for example a monthly-payout rate)."""
+    try:
+        t = tenor_years(k)
+        return abs(((1 + nom / 100 * t) ** (1 / t) - 1) * 100 - aer) <= tol
+    except Exception:
+        return False
+
+
 def tenure_of(cell, bare_ok=False):
     """Return (tenor key, end_index) for cells like '3 Months', '100 Days', '2 Years', '03'; else (None, 0)."""
     c = clean(cell)
@@ -358,7 +372,25 @@ def read_bank(browser, bank):
         if not found:  # say what the page looked like, so a block or an empty page is easy to spot
             debug.append("-- page title: " + page.title()[:100])
             debug += ["-- first text: " + clean(l)[:120] for l in res["text"].splitlines() if clean(l)][:8]
-        rates = {m: ({"rate": found[m][0], "basis": found[m][1]} if m in found else None) for m in TENORS}
+        nominal = {}
+        if any(v[1] == "AER" for v in found.values()):
+            # second pass, never picking AER columns: the bank's own nominal rate, paid at maturity
+            try:
+                nominal = parse_page([t["rows"] for t in tabs_], res["text"].splitlines(),
+                                     dict(bank, nominal_only=True, prefer=None))
+            except Exception:
+                nominal = {}
+        rates = {}
+        for m in TENORS:
+            if m not in found:
+                rates[m] = None
+                continue
+            e = {"rate": found[m][0], "basis": found[m][1]}
+            if found[m][1] == "nominal":
+                e["nominal"] = found[m][0]
+            elif m in nominal and nominal[m][1] == "nominal" and consistent(found[m][0], nominal[m][0], m):
+                e["nominal"] = nominal[m][0]
+            rates[m] = e
         err = None if found else "No FD rates found on the page"
         return {"rates": rates, "error": err, "debug": debug}
     except Exception as e:
