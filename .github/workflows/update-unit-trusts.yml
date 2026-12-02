@@ -1,0 +1,42 @@
+name: Update unit trust rates
+
+on:
+  schedule:
+    - cron: "40 * * * *"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: update-unit-trusts
+  cancel-in-progress: false
+
+jobs:
+  update:
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Install the browser reader
+        run: |
+          pip install playwright
+          python -m playwright install --with-deps chromium
+      - name: Read unit trust returns
+        run: python update_unit_trusts.py
+      - name: Save the rates
+        run: |
+          git config user.name "rates-bot"
+          git config user.email "rates-bot@users.noreply.github.com"
+          git add docs/unit_trusts_live.json docs/unit_trusts_debug.txt
+          git diff --cached --quiet && exit 0
+          git commit -m "Update unit trust rates"
+          for i in 1 2 3 4 5; do
+            git pull --rebase --autostash && git push && exit 0
+            echo "Push attempt $i failed, trying again"
+            sleep $((i * 10))
+          done
+          exit 1
