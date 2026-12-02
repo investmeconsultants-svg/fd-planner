@@ -1,5 +1,5 @@
 {
- "fetched_at": "2026-12-02T00:50:02+00:00",
+ "fetched_at": "2026-12-02T01:03:15+00:00",
  "finance": {
   "People's Leasing and Finance": {
    "rates": {
@@ -40,7 +40,7 @@
      "basis": "AER"
     }
    },
-   "read_at": "2026-12-02T00:50:02+00:00",
+   "read_at": "2026-12-02T01:03:15+00:00",
    "stale": false,
    "error": null,
    "rating": "Fitch A(lka)",
@@ -85,7 +85,7 @@
      "basis": "AER"
     }
    },
-   "read_at": "2026-12-02T00:50:02+00:00",
+   "read_at": "2026-12-02T01:03:15+00:00",
    "stale": false,
    "error": null,
    "rating": "Fitch A-(lka)",
@@ -126,7 +126,7 @@
      "basis": "AER"
     }
    },
-   "read_at": "2026-12-02T00:50:02+00:00",
+   "read_at": "2026-12-02T01:03:15+00:00",
    "stale": false,
    "error": null,
    "rating": "LRA BBB+",
@@ -167,7 +167,7 @@
      "basis": "AER"
     }
    },
-   "read_at": "2026-12-02T00:50:02+00:00",
+   "read_at": "2026-12-02T01:03:15+00:00",
    "stale": false,
    "error": null,
    "rating": "LRA A+",
@@ -200,7 +200,7 @@
      "basis": "AER"
     }
    },
-   "read_at": "2026-12-02T00:50:02+00:00",
+   "read_at": "2026-12-02T01:03:15+00:00",
    "stale": false,
    "error": null,
    "rating": "Fitch A(lka)",
@@ -241,9 +241,9 @@
      "basis": "AER"
     }
    },
-   "read_at": "2026-12-01T15:37:49+00:00",
-   "stale": true,
-   "error": "No usable rates table found",
+   "read_at": "2026-12-02T01:03:15+00:00",
+   "stale": false,
+   "error": null,
    "rating": "",
    "source": "https://www.dialogfinance.lk/rates-and-charges.php"
   },
@@ -286,7 +286,7 @@
      "basis": "AER"
     }
    },
-   "read_at": "2026-12-02T00:50:02+00:00",
+   "read_at": "2026-12-02T01:03:15+00:00",
    "stale": false,
    "error": null,
    "rating": "Fitch BBB(lka)",
@@ -327,7 +327,7 @@
      "basis": "AER"
     }
    },
-   "read_at": "2026-12-02T00:50:02+00:00",
+   "read_at": "2026-12-02T01:03:15+00:00",
    "stale": false,
    "error": null,
    "rating": "Fitch A(lka)",
@@ -352,7 +352,7 @@
      "basis": "AER"
     }
    },
-   "read_at": "2026-12-02T00:50:02+00:00",
+   "read_at": "2026-12-02T01:03:15+00:00",
    "stale": false,
    "error": null,
    "rating": "Fitch A(lka)",
