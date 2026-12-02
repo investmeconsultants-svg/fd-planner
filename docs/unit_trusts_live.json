@@ -1,39 +1,39 @@
 {
- "fetched_at": "2026-12-02T20:16:42+00:00",
+ "fetched_at": "2026-12-02T20:23:04+00:00",
  "funds": {
   "CAL|Investment Grade Fund": {
    "return": 9.37,
    "basis": "30-day annualised",
    "as_at": "",
-   "read_at": "2026-12-02T20:16:42+00:00",
+   "read_at": "2026-12-02T20:23:04+00:00",
    "stale": false
   },
   "CAL|Fixed Income Opportunities Fund": {
    "return": 10.29,
    "basis": "30-day annualised",
    "as_at": "",
-   "read_at": "2026-12-02T20:16:42+00:00",
+   "read_at": "2026-12-02T20:23:04+00:00",
    "stale": false
   },
   "First Capital|Fixed Income Fund": {
    "return": 10.54,
    "basis": "annualised",
    "as_at": "2026-12-01",
-   "read_at": "2026-12-02T20:16:42+00:00",
+   "read_at": "2026-12-02T20:23:04+00:00",
    "stale": false
   },
   "First Capital|Money Market Fund": {
    "return": 8.51,
    "basis": "annualised year to date",
    "as_at": "2026-11-24",
-   "read_at": "2026-12-02T20:16:42+00:00",
+   "read_at": "2026-12-02T20:23:04+00:00",
    "stale": false
   },
   "Asia Securities|Money Market Fund": {
    "return": 10.07,
    "basis": "30-day annualised",
    "as_at": "2026-11-19",
-   "read_at": "2026-12-02T20:16:42+00:00",
+   "read_at": "2026-12-02T20:23:04+00:00",
    "stale": false
   }
  }
