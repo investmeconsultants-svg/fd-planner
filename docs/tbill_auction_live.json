@@ -1,0 +1,60 @@
+{
+ "fetched_at": "2026-12-03T22:58:50+00:00",
+ "history": [
+  {
+   "date": "2026-12-02",
+   "yields": {
+    "91": 9.35,
+    "182": 9.43,
+    "364": 9.95
+   },
+   "source": "https://www.treasury.gov.lk/api/file/107bf192-2a30-4023-ac69-32a2e369d3c6"
+  },
+  {
+   "date": "2026-11-18",
+   "yields": {
+    "91": 9.35,
+    "182": 9.43,
+    "364": 9.95
+   },
+   "source": "https://www.treasury.gov.lk/api/file/76c09c0a-7e80-4242-b048-c3606af78a44"
+  },
+  {
+   "date": "2026-11-11",
+   "yields": {
+    "91": 9.35,
+    "182": 9.43,
+    "364": 9.95
+   },
+   "source": "https://www.treasury.gov.lk/api/file/0a596069-ce22-4df5-93c0-0a1912636494"
+  },
+  {
+   "date": "2026-11-04",
+   "yields": {
+    "91": 9.35,
+    "182": 9.44,
+    "364": 9.95
+   },
+   "source": "https://www.treasury.gov.lk/api/file/0683f97e-f5bf-49c4-9677-6691baa85ee8"
+  },
+  {
+   "date": "2026-10-28",
+   "yields": {
+    "91": 9.34,
+    "182": 9.44,
+    "364": 9.95
+   },
+   "source": "https://www.treasury.gov.lk/api/file/db456f8f-1ead-45ee-9b18-350b25548ee6"
+  }
+ ],
+ "latest": {
+  "date": "2026-12-02",
+  "yields": {
+   "91": 9.35,
+   "182": 9.43,
+   "364": 9.95
+  },
+  "source": "https://www.treasury.gov.lk/api/file/107bf192-2a30-4023-ac69-32a2e369d3c6"
+ },
+ "stale": false
+}
