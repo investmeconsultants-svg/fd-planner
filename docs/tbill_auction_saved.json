@@ -1,0 +1,9 @@
+{
+ "note": "Saved T-bill auction yields, shown in the free preview. Source: Treasury (PDMO) press release, T-bill auction held on 02 December 2026. Edit yield and as_at by hand after each auction if you want the free preview to stay current.",
+ "source": "https://www.treasury.gov.lk/web/result-treasury-bills/section/2026",
+ "yields": {
+  "91":  {"yield": 9.35, "as_at": "2026-12-02"},
+  "182": {"yield": 9.43, "as_at": "2026-12-02"},
+  "364": {"yield": 9.95, "as_at": "2026-12-02"}
+ }
+}
