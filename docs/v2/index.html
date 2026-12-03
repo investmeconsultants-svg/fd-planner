@@ -128,12 +128,12 @@ h2{font:600 20px/1.2 Newsreader,Georgia,serif;margin:22px 0 8px}
 <select id="mon"><option value="1">1 month</option><option value="3">3 months</option><option value="100d">100 days</option><option value="6">6 months</option><option value="200d">200 days</option><option value="9">9 months</option><option value="12" selected>12 months</option><option value="24">2 years</option><option value="36">3 years</option><option value="48">4 years</option><option value="60">5 years</option></select>
 <label for="tb">T-bill yield (% a year)</label>
 <input id="tb" type="number" step="0.01" value="9.95">
-<p class="hint">Enter the yield for the same tenure (91, 182 or 364 days). One source shows 9.95% for 364 days (18 Nov 2026), another about 8.23%, so check the Central Bank auction result.</p>
+<p class="hint" id="tbhint">Enter the yield for the same tenure (91, 182 or 364 days) from the Central Bank auction result.</p>
 <label for="wf">FD withholding tax (%)</label>
 <input id="wf" type="number" step="0.5" value="10">
 <label for="wt">T-bill withholding tax (%)</label>
-<input id="wt" type="number" step="0.5" value="5">
-<p class="hint">Confirm both rates with the Inland Revenue Department.</p>
+<input id="wt" type="number" step="0.5" value="0">
+<p class="hint">No tax is withheld at source on Treasury bill interest, so this starts at 0. The interest can still count as taxable income, so enter your own rate if you want it included. Confirm both rates with the Inland Revenue Department.</p>
 <button id="rf" type="button" style="margin-top:14px;width:100%;padding:9px;border:1px solid var(--fd);border-radius:6px;background:var(--fd);color:#fff;font:inherit;font-weight:600;cursor:pointer">Refresh live rates</button>
 <p class="hint" id="jmsg">Starting...</p>
 </section>
@@ -243,6 +243,7 @@ function growth(r,t){ /* total interest per 1 rupee for the tenure; AER; and the
   const g=Math.pow(1+r.rate/100,t)-1;return{g,aer:r.rate,nom:(r.nominal==null?null:r.nominal)}
 }
 function run(){
+  applyTB();
   if(KIND==="ut"){renderUT();return}
     if(KIND==="fin"){buildFin();$("finnote").textContent="Finance companies are not banks. Check each company’s credit rating and deposit insurance cover (Rs. 1,100,000 per depositor per company) before depositing. "+finMsg()}
   const amt=+$("amt").value||0,risk=$("risk").value,m=$("mon").value;
@@ -297,7 +298,7 @@ function buildFin(){
 async function loadFin(){
   try{const r=await fetch("finance_rates.json?t="+Date.now());if(r.ok)FIN=await r.json()}catch(e){}
   try{const r=await fetch("finance_live.json?t="+Date.now());if(r.ok)FLIVE=await r.json()}catch(e){}
-  buildFin();await loadUT();
+  buildFin();await loadUT();await loadTB();
 }
 function finMsg(){
   if(!pass)return"Free preview: finance company rates are typed snapshots. A pass shows rates read automatically from each company website about every hour.";
@@ -305,6 +306,30 @@ function finMsg(){
   return"Finance company rates are read automatically from their websites"+(f?" (last check "+f.slice(0,16).replace("T"," ")+" UTC)":"")+" and refreshed about every hour.";
 }
 
+
+let TBSAVED=null,TBLIVE=null,TBEDIT=false;
+async function loadTB(){
+  try{const r=await fetch("../tbill_auction_saved.json?t="+Date.now());if(r.ok)TBSAVED=await r.json()}catch(e){}
+  TBLIVE=null;
+  if(pass){try{const r=await fetch("../tbill_auction_live.json?t="+Date.now());if(r.ok)TBLIVE=await r.json()}catch(e){}}
+}
+function tbData(){
+  const l=pass&&TBLIVE&&TBLIVE.latest;
+  if(l&&l.yields&&l.yields["364"]!=null)return{y:{91:l.yields["91"],182:l.yields["182"],364:l.yields["364"]},live:true,date:l.date,old:!!TBLIVE.stale};
+  const s=TBSAVED&&TBSAVED.yields;if(!s)return null;
+  return{y:{91:s["91"]&&s["91"].yield,182:s["182"]&&s["182"].yield,364:s["364"]&&s["364"].yield},live:false,dates:{91:s["91"]&&s["91"].as_at,182:s["182"]&&s["182"].as_at,364:s["364"]&&s["364"].as_at}};
+}
+function tbTenor(){const m=$("mon").value,d=/d$/.test(m)?parseInt(m):(+m)*30.4;return d<=95?91:d<=190?182:364}
+function applyTB(){
+  const d=tbData();if(!d)return;
+  const t=tbTenor(),v=d.y[t];
+  if(!TBEDIT&&v!=null)$("tb").value=v;
+  const dt=x=>x?new Date(x).toLocaleDateString("en-GB",{day:"numeric",month:"short",year:"numeric"}):"";
+  const f=k=>k+" days "+(d.y[k]!=null?(+d.y[k]).toFixed(2)+"%":"-");
+  $("tbhint").textContent=d.live
+    ?"Central Bank auction, "+dt(d.date)+(d.old?" (old)":"")+": "+f(91)+", "+f(182)+", "+f(364)+". Filled in for your tenure ("+t+" days); you can change it."
+    :"Saved auction yields (may be old): "+[91,182,364].map(k=>f(k)+(d.dates[k]?" ("+dt(d.dates[k])+")":"")).join(", ")+". A pass shows the latest weekly auction. You can change the yield.";
+}
 let UT=null,UTLIVE=null;
 async function loadUT(){
   try{const r=await fetch("../unit_trusts.json?t="+Date.now());if(r.ok)UT=await r.json()}catch(e){}
@@ -357,6 +382,8 @@ async function poll(force){
   clearTimeout(polling);
   if(mode==="live"&&s.running)polling=setTimeout(()=>poll(false),2500);
 }
+$("mon").addEventListener("input",()=>{TBEDIT=false});
+$("tb").addEventListener("input",()=>{TBEDIT=true});
 ["amt","risk","mon","tb","wf","wt"].forEach(id=>$(id).addEventListener("input",run));
 $("inst").addEventListener("change",()=>{KIND=$("inst").value;NAMES=KIND==="fin"?FIN_NAMES:BANK_NAMES;setMode();run()});
 $("rf").addEventListener("click",()=>poll(true));
