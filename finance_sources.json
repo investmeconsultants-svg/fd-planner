@@ -1,5 +1,5 @@
 {
- "note": "One block per finance company. ctx = words from the heading above the table to pick it; col = which column holds the AER paid at maturity (-1 is the last column); bare_months = the period column holds plain numbers of months; skip_header_check = do not insist the column heading says AER.",
+ "note": "One block per finance company. ctx = words from the heading above the table to pick it; col = which column holds the AER paid at maturity (-1 is the last column); bare_months = the period column holds plain numbers of months; skip_header_check = do not insist the column heading says AER. extra_ctx = heading of a second table (for example special tenures) whose extra tenures are added.",
  "companies": [
   {
    "name": "People's Leasing and Finance",
@@ -51,7 +51,8 @@
    "url": "https://www.cdb.lk/products/cards/fd/cdb-dsfd",
    "rating": "Fitch BBB(lka)",
    "ctx": "general tenures",
-   "col": -1
+   "col": -1,
+   "extra_ctx": "special tenures"
   },
   {
    "name": "HNB Finance",
@@ -68,6 +69,19 @@
    "col": 2,
    "skip_header_check": true,
    "text_col": 1
+  },
+  {
+   "name": "PMF",
+   "url": "https://pmf.lk/en/fixed-deposit/",
+   "rating": "",
+   "ctx": "^interest rates for fixed deposits$",
+   "col": 4
+  },
+  {
+   "name": "Softlogic Finance",
+   "url": "https://softlogicfinance.lk/fixed-deposit-rates/",
+   "rating": "",
+   "col": 2
   }
  ]
 }

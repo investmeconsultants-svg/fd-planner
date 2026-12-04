@@ -14,7 +14,7 @@ HERE = pathlib.Path(__file__).parent
 SOURCES = pathlib.Path(os.environ.get("FD_SOURCES", HERE / "finance_sources.json"))
 OUT = pathlib.Path(os.environ.get("FD_OUT", HERE / "docs" / "v2" / "finance_live.json"))
 DEBUG = OUT.with_name("finance_debug.txt")
-WANT = {"1", "3", "6", "9", "12", "24", "36", "48", "60", "100d", "200d"}
+WANT = {"1", "3", "6", "9", "12", "13", "15", "18", "24", "25", "30", "36", "48", "60", "100d", "200d"}
 AER_HEAD = re.compile(r"a\.?\s?e\.?\s?r|effective", re.I)
 
 
@@ -191,8 +191,23 @@ def read_company(browser, cfg):
         for t in tried:
             rates, problem = parse_table(t["rows"], cfg)
             if len(rates) >= 3:
-                notes.append("nominal read for %d of %d tenures" % (len(parse_nominal(t["rows"], cfg, rates)), len(rates)))
-                READ_NOMINAL[cfg["name"]] = parse_nominal(t["rows"], cfg, rates)
+                nom = parse_nominal(t["rows"], cfg, rates)
+                if cfg.get("extra_ctx"):
+                    xp = re.compile(cfg["extra_ctx"], re.I)
+                    xcfg = dict(cfg, skip_header_check=True, col=cfg.get("extra_col", cfg.get("col", -1)))
+                    for x in tables:
+                        if x is t or not xp.search(clean(x["ctx"])):
+                            continue
+                        xr, _ = parse_table(x["rows"], xcfg)
+                        xn = parse_nominal(x["rows"], xcfg, xr)
+                        added = [k for k in xr if k not in rates]
+                        for k in added:
+                            rates[k] = xr[k]
+                            if k in xn:
+                                nom[k] = xn[k]
+                        notes.append("extra table '%s': added tenures %s" % (clean(x["ctx"])[:40], ", ".join(added) or "none"))
+                notes.append("nominal read for %d of %d tenures" % (len(nom), len(rates)))
+                READ_NOMINAL[cfg["name"]] = nom
                 for r in t["rows"][:3]:
                     notes.append("    row: " + " | ".join(clean(c)[:22] for c in r))
                 return rates, None, notes

@@ -11,7 +11,7 @@ import sys
 
 HERE = pathlib.Path(__file__).parent
 PCT = re.compile(r"(\d+(?:\.\d+)?)\s*%")
-TENORS = ["1", "3", "6", "9", "12", "24", "36", "48", "60", "100d", "200d"]
+TENORS = ["1", "3", "6", "9", "12", "13", "15", "18", "24", "25", "30", "36", "48", "60", "100d", "200d"]
 LABEL = re.compile(
     r"^\W*(?:fd|f\.d\.|fixed deposits?|term deposits?|term|rdb\s*max\s*fd)?\W*(?<![\d.])(\d{1,3})\s*(days?|months?|mths?|mos?|years?|yrs?)\b", re.I)
 BARE = re.compile(r"^\W*(03|06|09|12|24|36|48|60|3|6|9)\W*$")
@@ -26,7 +26,7 @@ def tenor_key(n, unit):
         return {100: "100d", 200: "200d"}.get(n)
     if u.startswith("y"):
         return str(n * 12) if 1 <= n <= 5 else None
-    return str(n) if n in (1, 3, 6, 9, 12, 24, 36, 48, 60) else None
+    return str(n) if n in (1, 3, 6, 9, 12, 13, 15, 18, 24, 25, 30, 36, 48, 60) else None
 
 
 OPT = {"prefer": None, "nominal_only": False}
