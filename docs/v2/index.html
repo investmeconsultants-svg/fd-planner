@@ -125,7 +125,7 @@ h2{font:600 20px/1.2 Newsreader,Georgia,serif;margin:22px 0 8px}
 <select id="inst"><option value="bank" selected>Banks</option><option value="fin">Finance companies</option><option value="ut">Authorised Primary Dealers (unit trusts)</option></select>
 <p class="hint" id="finnote" style="display:none">Finance companies are not banks. Check each company’s credit rating and deposit insurance cover before depositing.</p>
 <label for="mon">Tenure</label>
-<select id="mon"><option value="1">1 month</option><option value="3">3 months</option><option value="100d">100 days</option><option value="6">6 months</option><option value="200d">200 days</option><option value="9">9 months</option><option value="12" selected>12 months</option><option value="24">2 years</option><option value="36">3 years</option><option value="48">4 years</option><option value="60">5 years</option></select>
+<select id="mon"><option value="1">1 month</option><option value="3">3 months</option><option value="100d">100 days</option><option value="6">6 months</option><option value="200d">200 days</option><option value="9">9 months</option><option value="12" selected>12 months</option><option value="13">13 months</option><option value="15">15 months</option><option value="18">18 months</option><option value="24">24 months</option><option value="25">25 months</option><option value="30">30 months</option><option value="36">36 months</option><option value="48">48 months</option><option value="60">60 months</option></select>
 <label for="tb">T-bill yield (% a year)</label>
 <input id="tb" type="number" step="0.01" value="9.95">
 <p class="hint" id="tbhint">Enter the yield for the same tenure (91, 182 or 364 days) from the Central Bank auction result.</p>
@@ -146,6 +146,7 @@ h2{font:600 20px/1.2 Newsreader,Georgia,serif;margin:22px 0 8px}
 <div class="stats" id="stats"></div>
 <h2>FD split by bank</h2>
 <div class="scroll"><table id="split"></table></div>
+<p class="hint" id="longnote"></p>
 <h2 id="rh">FD rates live (edit to update)</h2>
 <div class="scroll"><table id="rates"></table></div>
 <p class="note">Where a bank publishes an AER for the tenure, the AER is used; where only a nominal rate is published, the AER is worked out from it. Rows marked Snapshot are rates read from the bank pages earlier and are replaced as live reads finish. Nominal is the simple yearly rate that pays the same at maturity as the AER; it is the figure the bank or company publishes where one was read, otherwise it is worked out from the AER. Net interest is for the tenure you pick, paid at maturity, after withholding tax. Check any rate with the bank before depositing. Deposit insurance covers up to Rs. 1,100,000 per depositor per institution. This is an illustration, not financial advice.</p>
@@ -166,13 +167,21 @@ const SNAP={"People's Bank": [7.71, 7.9, 8.75], "Seylan": [9.31, 9.99, 10.0], "N
 let DATA={};
 function initData(){DATA={};BANK_NAMES.forEach(n=>{DATA[n]=SNAP[n]?{snap:true,rates:{3:{rate:SNAP[n][0],basis:"AER"},6:{rate:SNAP[n][1],basis:"AER"},12:{rate:SNAP[n][2],basis:"AER"}}}:{rates:{}}});}
 initData();
-const TL={"1":"1-month","3":"3-month","100d":"100-day","6":"6-month","200d":"200-day","9":"9-month","12":"12-month","24":"2-year","36":"3-year","48":"4-year","60":"5-year"};
+const TL={"1":"1-month","3":"3-month","100d":"100-day","6":"6-month","200d":"200-day","9":"9-month","12":"12-month","13":"13-month","15":"15-month","18":"18-month","24":"24-month","25":"25-month","30":"30-month","36":"36-month","48":"48-month","60":"60-month"};
 const OVR={};Object.keys(TL).forEach(k=>OVR[k]={});
 const BASE={conservative:.4,balanced:.5,aggressive:.6};
 const $=id=>document.getElementById(id);
 const f0=n=>Math.round(n).toLocaleString("en-LK");
 const pc=n=>n.toFixed(2)+"%";
-let polling=null,lastMsg="Starting...",pass=null,pubKey=null,latest=0;
+let SPECIAL=null,polling=null,lastMsg="Starting...",pass=null,pubKey=null,latest=0,PASS_API="";
+function devId(){try{let d=localStorage.getItem("fd_device");if(!d||d.length<16){d=(crypto.randomUUID?crypto.randomUUID():String(Math.random()).slice(2)+String(Date.now())+"0000000000000000");localStorage.setItem("fd_device",d)}return d}catch(e){return "nostorage-"+navigator.userAgent.length+"-0000000000"}}
+async function claim(code){
+  if(!PASS_API)return{ok:true};
+  try{
+    const r=await fetch(PASS_API.replace(/\/$/,"")+"/claim",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({code:String(code).replace(/\s+/g,""),device:devId()})});
+    const j=await r.json();return{ok:!!j.ok,msg:j.msg||"That code could not be used."};
+  }catch(e){return{ok:null}}
+}
 
 /* ---------- pass codes ---------- */
 function nowMs(){return Math.max(Date.now(),latest)}
@@ -222,6 +231,9 @@ async function tryCode(code,quiet){
   const r=await checkCode(code);
   if(!r.ok){if(!quiet)$("pmsg").textContent=r.msg;else if(!r.keep)save("");return false}
   if(r.end<nowMs()){if(!quiet)$("pmsg").textContent="That pass expired on "+r.exp+".";else save("");return false}
+  const c=await claim(code);
+  if(c.ok===false){if(!quiet)$("pmsg").textContent=c.msg;else{save("");$("pmsg").textContent=c.msg}return false}
+  if(c.ok===null&&!quiet){$("pmsg").textContent="Could not reach the pass server. Check your connection and try again.";return false}
   pass={name:r.name,exp:r.exp,end:r.end};save(code.replace(/\s+/g,""));
   $("pmsg").textContent="";$("pcode").value="";renderPass();return true;
 }
@@ -235,7 +247,17 @@ function get(n,m){const d=(KIND==="fin"?FDATA:DATA)[n],o=OVR[m][n];const r=d.rat
   if(r)return{rate:r.rate,basis:r.basis,status:d.manual?(d.oldManual?"Old read "+(d.read_at||"").slice(0,10)+", ":"Live, ")+r.basis:d.stale?"Old read "+(d.read_at||"").slice(0,10)+", "+r.basis:(d.snap?"Snapshot, ":"Live, ")+r.basis};
   return{rate:null,status:d.pending?"Reading...":(d.fin?"No rate typed yet":(d.error||"Not read yet"))}}
 function yearsOf(m){return String(m).endsWith("d")?parseInt(m)/365:(+m)/12}
-function periodText(m){if(String(m).endsWith("d"))return parseInt(m)+" days";const n=+m;return n>=24?(n/12)+" years":n+(n===1?" month":" months")}
+function periodText(m){if(String(m).endsWith("d"))return parseInt(m)+" days";const n=+m;return n+(n===1?" month":" months")}
+function longNote(m,base){
+  const el=$("longnote");el.textContent="";el.innerHTML="";
+  if(KIND==="ut"||String(m).endsWith("d"))return;
+  const cur=yearsOf(m);let best=null;
+  Object.keys(TL).forEach(k=>{if(String(k).endsWith("d")||yearsOf(k)<=cur)return;
+    NAMES.forEach(n=>{const g=get(n,k);if(g.rate==null||g.basis==="edited")return;const a=growth(g,yearsOf(k)).aer;if(!best||a>best.a)best={n,k,a}})});
+  if(!best||best.a<base+.3)return;
+  const extra=+best.k-+m;
+  el.innerHTML="A longer deposit pays more: <b>"+best.n+"</b> pays <b>"+pc(best.a)+" AER</b> for <b>"+periodText(best.k)+"</b>, against "+(base?pc(base):"no rate")+" for your "+periodText(m)+". Your money would be locked in "+extra+" months longer, and a shorter deposit would have to be renewed at a rate nobody knows yet."
+}
 function growth(r,t){ /* total interest per 1 rupee for the tenure; AER; and the bank's own nominal rate when it was read */
   if(r.basis==="nominal"){const g=r.rate/100*t;return{g,aer:(Math.pow(1+g,1/t)-1)*100,nom:r.rate}}
   const g=Math.pow(1+r.rate/100,t)-1;return{g,aer:r.rate,nom:(r.nominal==null?null:r.nominal)}
@@ -276,12 +298,14 @@ function run(){
   const ordered=pass?[...rows,...all.filter(x=>x.rate==null)]:rows;
   $("rates").innerHTML='<tr><th>'+(KIND==="fin"?"Company":"Bank")+'</th><th>AER (% a year)</th><th>Status</th></tr>'+ordered.map(x=>'<tr><td>'+x.n+'</td><td>'+(x.rate!=null?'<input type="number" step="0.05" value="'+(x.basis==="nominal"?+x.aer.toFixed(2):x.rate)+'" data-b="'+x.n.replace(/"/g,"")+'" aria-label="'+x.n+' rate">':'-')+'</td><td'+(x.rate==null?' class="warn"':'')+'>'+(x.basis==="nominal"?x.status.replace("nominal","AER"):x.status)+'</td></tr>').join("")+(pass||NAMES.length<=FREE_BANKS?"":'<tr class="locked"><td colspan="3">'+(NAMES.length-FREE_BANKS)+(KIND==="fin"?' more companies are':' more banks and live hourly rates are')+' unlocked with a pass.</td></tr>');
   document.querySelectorAll("#rates input").forEach(i=>i.onchange=()=>{OVR[m][i.dataset.b]=+i.value||0;run()});
+  longNote(m,rows.length?rows[0].aer:0);
   const aer=rows.filter(x=>x.basis==="AER").length,nom=rows.filter(x=>x.basis==="nominal").length;
   $("jmsg").textContent=pass?lastMsg+" "+rows.length+" of "+NAMES.length+(KIND==="fin"?" companies":" banks")+" have a "+TL[m]+" rate.":lastMsg;
 }
 function buildFin(){
   FIN_NAMES=[];FDATA={};
-  const typed=(FIN&&FIN.finance)||{},live=(FLIVE&&FLIVE.finance)||{};
+  const typed=JSON.parse(JSON.stringify((FIN&&FIN.finance)||{})),live=(FLIVE&&FLIVE.finance)||{};
+  Object.entries((SPECIAL&&SPECIAL.finance)||{}).forEach(([n,s])=>{const t=typed[n]=typed[n]||{};t.rates=Object.assign({},s.rates,t.rates||{});t.rating=t.rating||s.rating||"";t.as_of=[t.as_of,s.as_of].filter(Boolean).sort()[0]||""});
   const names=[...new Set([...Object.keys(typed),...Object.keys(live)])];
   names.forEach(n=>{
     const t=typed[n]||{},l=live[n]||{};FIN_NAMES.push(n);
@@ -297,6 +321,7 @@ function buildFin(){
 async function loadFin(){
   try{const r=await fetch("finance_rates.json?t="+Date.now());if(r.ok)FIN=await r.json()}catch(e){}
   try{const r=await fetch("finance_live.json?t="+Date.now());if(r.ok)FLIVE=await r.json()}catch(e){}
+  try{const r=await fetch("finance_special.json?t="+Date.now());if(r.ok)SPECIAL=await r.json()}catch(e){}
   buildFin();await loadUT();await loadTB();
 }
 function finMsg(){
@@ -398,8 +423,9 @@ $("pcode").addEventListener("keydown",e=>{if(e.key==="Enter")$("pgo").click()});
 $("pout").addEventListener("click",()=>endPass("Code removed from this device."));
 (async function start(){
   renderPass();run();
-  await loadFin();setInterval(()=>{if(pass)loadFin().then(run)},36e5);
+  await loadFin();setInterval(()=>{if(pass){loadFin().then(run);const c=stored();if(c)claim(c).then(x=>{if(x.ok===false)endPass(x.msg)})}},36e5);
   try{const r=await fetch("../pass_public.json?t="+Date.now());if(r.ok)pubKey=await r.json()}catch(e){}
+  try{const r=await fetch("../pass_server.json?t="+Date.now());if(r.ok){const j=await r.json();PASS_API=String(j.url||"")}}catch(e){}
   const c=stored();
   if(c)await tryCode(c,true);
   renderPass();poll(false);

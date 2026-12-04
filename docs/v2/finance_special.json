@@ -1,0 +1,17 @@
+{
+ "note": "Saved snapshot of special-tenure finance company rates for the free preview. Typed values in finance_rates.json win over these. Read from each company's website.",
+ "finance": {
+  "CDB": {"rating": "Fitch BBB(lka)", "as_of": "2026-10-06", "rates": {
+    "13": {"rate": 11.94, "basis": "AER", "nominal": 12.00},
+    "25": {"rate": 12.19, "basis": "AER", "nominal": 13.00}}},
+  "Softlogic Finance": {"rating": "", "as_of": "2026-11-04", "rates": {
+    "15": {"rate": 12.68, "basis": "AER", "nominal": 12.88},
+    "18": {"rate": 12.50, "basis": "AER", "nominal": 12.88},
+    "30": {"rate": 13.59, "basis": "AER", "nominal": 15.00}}},
+  "People's Leasing and Finance": {"rating": "Fitch A(lka)", "as_of": "2026-11-12", "rates": {
+    "13": {"rate": 10.20, "basis": "AER", "nominal": 10.25},
+    "15": {"rate": 10.12, "basis": "AER", "nominal": 10.25},
+    "18": {"rate": 10.24, "basis": "AER", "nominal": 10.50},
+    "30": {"rate": 11.44, "basis": "AER", "nominal": 12.45}}}
+ }
+}
