@@ -1,5 +1,5 @@
 {
- "fetched_at": "2026-12-04T21:03:35+00:00",
+ "fetched_at": "2026-12-04T22:03:57+00:00",
  "banks": {
   "People's Bank": {
    "rates": {
@@ -24,11 +24,24 @@
      "basis": "AER",
      "nominal": 8.75
     },
+    "13": {
+     "rate": 4.25,
+     "basis": "nominal",
+     "nominal": 4.25
+    },
+    "15": {
+     "rate": 4.25,
+     "basis": "nominal",
+     "nominal": 4.25
+    },
+    "18": null,
     "24": {
      "rate": 9.09,
      "basis": "AER",
      "nominal": 9.5
     },
+    "25": null,
+    "30": null,
     "36": {
      "rate": 9.14,
      "basis": "AER",
@@ -49,7 +62,7 @@
    },
    "error": null,
    "url": "https://www.peoplesbank.lk/interest-rates/",
-   "read_at": "2026-12-04T21:03:35+00:00"
+   "read_at": "2026-12-04T22:03:57+00:00"
   },
   "NSB": {
    "rates": {
@@ -74,10 +87,15 @@
      "basis": "AER",
      "nominal": 7.25
     },
+    "13": null,
+    "15": null,
+    "18": null,
     "24": {
      "rate": 7.5,
      "basis": "AER"
     },
+    "25": null,
+    "30": null,
     "36": null,
     "48": null,
     "60": {
@@ -89,7 +107,7 @@
    },
    "error": null,
    "url": "https://www.nsb.lk/rates-tarriffs/rupee-deposit-rates/",
-   "read_at": "2026-12-04T21:03:35+00:00"
+   "read_at": "2026-12-04T22:03:57+00:00"
   },
   "Commercial Bank": {
    "rates": {
@@ -137,9 +155,10 @@
     "100d": null,
     "200d": null
    },
-   "error": null,
+   "error": "No FD rates found on the page",
    "url": "https://www.combank.lk/business-banking/domestic-banking/fixed-deposits",
-   "read_at": "2026-12-04T21:03:35+00:00"
+   "read_at": "2026-12-04T21:03:35+00:00",
+   "stale": true
   },
   "HNB": {
    "rates": {
@@ -168,10 +187,23 @@
      "basis": "AER",
      "nominal": 10.0
     },
+    "13": null,
+    "15": {
+     "rate": 11.83,
+     "basis": "AER",
+     "nominal": 12.0
+    },
+    "18": {
+     "rate": 11.67,
+     "basis": "AER",
+     "nominal": 12.0
+    },
     "24": {
      "rate": 11.35,
      "basis": "AER"
     },
+    "25": null,
+    "30": null,
     "36": {
      "rate": 9.95,
      "basis": "AER"
@@ -189,7 +221,7 @@
    },
    "error": null,
    "url": "https://www.hnb.lk/interest-rates/fixed-deposits",
-   "read_at": "2026-12-04T21:03:35+00:00"
+   "read_at": "2026-12-04T22:03:57+00:00"
   },
   "Sampath": {
    "rates": {
@@ -214,11 +246,24 @@
      "basis": "nominal",
      "nominal": 10.0
     },
+    "13": {
+     "rate": 10.5,
+     "basis": "nominal",
+     "nominal": 10.5
+    },
+    "15": {
+     "rate": 11.25,
+     "basis": "nominal",
+     "nominal": 11.25
+    },
+    "18": null,
     "24": {
      "rate": 11.25,
      "basis": "nominal",
      "nominal": 11.25
     },
+    "25": null,
+    "30": null,
     "36": {
      "rate": 11.0,
      "basis": "nominal",
@@ -247,7 +292,7 @@
    },
    "error": null,
    "url": "https://www.sampath.lk/personal-banking/term-deposit-accounts/regular-deposits/Fixed-Deposits?category=personal_banking",
-   "read_at": "2026-12-04T21:03:35+00:00"
+   "read_at": "2026-12-04T22:03:57+00:00"
   },
   "NDB": {
    "rates": {
@@ -271,10 +316,15 @@
      "rate": 10.0,
      "basis": "AER"
     },
+    "13": null,
+    "15": null,
+    "18": null,
     "24": {
      "rate": 10.45,
      "basis": "AER"
     },
+    "25": null,
+    "30": null,
     "36": {
      "rate": 10.38,
      "basis": "AER"
@@ -298,7 +348,7 @@
    },
    "error": null,
    "url": "https://www.ndbbank.com/rates/interest-rates-on-deposits#fixeddeposits",
-   "read_at": "2026-12-04T21:03:35+00:00"
+   "read_at": "2026-12-04T22:03:57+00:00"
   },
   "DFCC": {
    "rates": {
@@ -323,11 +373,16 @@
      "basis": "nominal",
      "nominal": 10.0
     },
+    "13": null,
+    "15": null,
+    "18": null,
     "24": {
      "rate": 11.0,
      "basis": "nominal",
      "nominal": 11.0
     },
+    "25": null,
+    "30": null,
     "36": {
      "rate": 11.25,
      "basis": "nominal",
@@ -356,7 +411,7 @@
    },
    "error": null,
    "url": "https://www.dfcc.lk/rates-and-tariff?tab=fixed_deposits",
-   "read_at": "2026-12-04T21:03:35+00:00"
+   "read_at": "2026-12-04T22:03:57+00:00"
   },
   "Seylan": {
    "rates": {
@@ -380,11 +435,16 @@
      "basis": "AER",
      "nominal": 10.0
     },
+    "13": null,
+    "15": null,
+    "18": null,
     "24": {
      "rate": 10.45,
      "basis": "AER",
      "nominal": 11.0
     },
+    "25": null,
+    "30": null,
     "36": {
      "rate": 9.97,
      "basis": "AER",
@@ -405,7 +465,7 @@
    },
    "error": null,
    "url": "https://www.seylan.lk/interest-rates",
-   "read_at": "2026-12-04T21:03:35+00:00"
+   "read_at": "2026-12-04T22:03:57+00:00"
   },
   "Nations Trust": {
    "rates": {
@@ -453,9 +513,10 @@
     "100d": null,
     "200d": null
    },
-   "error": null,
+   "error": "No FD rates found on the page",
    "url": "https://www.nationstrust.com/deposit-interest-rates",
-   "read_at": "2026-12-04T21:03:35+00:00"
+   "read_at": "2026-12-04T21:03:35+00:00",
+   "stale": true
   },
   "Pan Asia": {
    "rates": {
@@ -480,10 +541,23 @@
      "basis": "AER",
      "nominal": 9.0
     },
+    "13": {
+     "rate": 10.95,
+     "basis": "AER",
+     "nominal": 11.0
+    },
+    "15": null,
+    "18": null,
     "24": {
      "rate": 10.45,
      "basis": "AER",
      "nominal": 11.0
+    },
+    "25": null,
+    "30": {
+     "rate": 11.49,
+     "basis": "AER",
+     "nominal": 12.5
     },
     "36": {
      "rate": 9.56,
@@ -505,7 +579,7 @@
    },
    "error": null,
    "url": "https://www.pabcbank.com/corporate-banking/fixed-deposits/fixed-deposits-3/#cRate",
-   "read_at": "2026-12-04T21:03:35+00:00"
+   "read_at": "2026-12-04T22:03:57+00:00"
   },
   "Union Bank": {
    "rates": {
@@ -526,11 +600,16 @@
      "basis": "AER",
      "nominal": 10.5
     },
+    "13": null,
+    "15": null,
+    "18": null,
     "24": {
      "rate": 11.36,
      "basis": "AER",
      "nominal": 12.0
     },
+    "25": null,
+    "30": null,
     "36": {
      "rate": 10.78,
      "basis": "AER",
@@ -551,7 +630,7 @@
    },
    "error": null,
    "url": "https://www.unionb.com/interest-rates/fixed-deposits/",
-   "read_at": "2026-12-04T21:03:35+00:00"
+   "read_at": "2026-12-04T22:03:57+00:00"
   },
   "Cargills Bank": {
    "rates": {
@@ -580,10 +659,27 @@
      "basis": "AER",
      "nominal": 10.25
     },
+    "13": {
+     "rate": 11.94,
+     "basis": "AER",
+     "nominal": 12.0
+    },
+    "15": null,
+    "18": {
+     "rate": 8.09,
+     "basis": "AER",
+     "nominal": 8.25
+    },
     "24": {
      "rate": 10.45,
      "basis": "AER",
      "nominal": 11.0
+    },
+    "25": null,
+    "30": {
+     "rate": 12.55,
+     "basis": "AER",
+     "nominal": 13.75
     },
     "36": {
      "rate": 10.47,
@@ -613,7 +709,7 @@
    },
    "error": null,
    "url": "https://www.cargillsbank.com/deposit-interest-rates",
-   "read_at": "2026-12-04T21:03:35+00:00"
+   "read_at": "2026-12-04T22:03:57+00:00"
   },
   "SDB": {
    "rates": {
@@ -638,11 +734,20 @@
      "basis": "AER",
      "nominal": 11.0
     },
+    "13": {
+     "rate": 11.2,
+     "basis": "AER",
+     "nominal": 11.25
+    },
+    "15": null,
+    "18": null,
     "24": {
      "rate": 10.45,
      "basis": "AER",
      "nominal": 11.0
     },
+    "25": null,
+    "30": null,
     "36": {
      "rate": 10.18,
      "basis": "AER",
@@ -671,7 +776,7 @@
    },
    "error": null,
    "url": "https://www.sdb.lk/en/rates",
-   "read_at": "2026-12-04T21:03:35+00:00"
+   "read_at": "2026-12-04T22:03:57+00:00"
   },
   "RDB": {
    "rates": {
@@ -700,11 +805,20 @@
      "basis": "AER",
      "nominal": 10.0
     },
+    "13": null,
+    "15": null,
+    "18": {
+     "rate": 10.5,
+     "basis": "nominal",
+     "nominal": 10.5
+    },
     "24": {
      "rate": 10.23,
      "basis": "AER",
      "nominal": 10.75
     },
+    "25": null,
+    "30": null,
     "36": {
      "rate": 10.18,
      "basis": "AER",
@@ -729,7 +843,7 @@
    },
    "error": null,
    "url": "https://www.rdb.lk/interest-rates/",
-   "read_at": "2026-12-04T21:03:35+00:00"
+   "read_at": "2026-12-04T22:03:57+00:00"
   }
  }
 }
