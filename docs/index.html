@@ -179,7 +179,7 @@ async function claim(code){
   if(!PASS_API)return{ok:true};
   try{
     const r=await fetch(PASS_API.replace(/\/$/,"")+"/claim",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({code:String(code).replace(/\s+/g,""),device:devId()})});
-    const j=await r.json();return{ok:!!j.ok,msg:j.msg||"That code could not be used."};
+    const j=await r.json();return{ok:!!j.ok,msg:j.msg||"That code could not be used.",exp:j.exp||"",name:j.name||""};
   }catch(e){return{ok:null}}
 }
 
@@ -203,7 +203,7 @@ async function checkCode(code){
   const f=new TextDecoder().decode(payload).split("|");
   const end=new Date(f[1]+"T23:59:59");
   if(!f[1]||isNaN(end))return bad("That code is not valid.");
-  return{ok:true,name:f[0],exp:f[1],end:end.getTime()};
+  return{ok:true,name:f[0],exp:f[1],end:end.getTime(),m:f[3]?parseInt(f[3],10):0};
 }
 function save(code){try{if(code)localStorage.setItem(STORE_KEY,code);else localStorage.removeItem(STORE_KEY)}catch(e){}}
 function stored(){try{return localStorage.getItem(STORE_KEY)||""}catch(e){return ""}}
@@ -230,11 +230,20 @@ function recheck(){if(pass&&pass.end<nowMs())endPass("Your pass expired on "+pas
 async function tryCode(code,quiet){
   const r=await checkCode(code);
   if(!r.ok){if(!quiet)$("pmsg").textContent=r.msg;else if(!r.keep)save("");return false}
-  if(r.end<nowMs()){if(!quiet)$("pmsg").textContent="That pass expired on "+r.exp+".";else save("");return false}
+  if(!r.m&&r.end<nowMs()){if(!quiet)$("pmsg").textContent="That pass expired on "+r.exp+".";else save("");return false}
   const c=await claim(code);
   if(c.ok===false){if(!quiet)$("pmsg").textContent=c.msg;else{save("");$("pmsg").textContent=c.msg}return false}
   if(c.ok===null&&!quiet){$("pmsg").textContent="Could not reach the pass server. Check your connection and try again.";return false}
-  pass={name:r.name,exp:r.exp,end:r.end};save(code.replace(/\s+/g,""));
+  let exp=r.exp,end=r.end;
+  if(r.m){ /* runs for its months from first use: the pass server says when it ends */
+    if(c.ok===true&&c.exp)try{localStorage.setItem("fd_pass_exp",c.exp)}catch(e){}
+    exp=c.ok===true?c.exp:"";
+    if(!exp)try{exp=localStorage.getItem("fd_pass_exp")||""}catch(e){}
+    if(!exp){if(!quiet)$("pmsg").textContent="The pass server is not set up for this code yet. Please contact InvestMe Consultants.";return false}
+    end=new Date(exp+"T23:59:59").getTime();
+    if(end<nowMs()){if(!quiet)$("pmsg").textContent="That pass expired on "+exp+".";else save("");return false}
+  }
+  pass={name:r.name,exp:exp,end:end};save(code.replace(/\s+/g,""));
   $("pmsg").textContent="";$("pcode").value="";renderPass();return true;
 }
 
