@@ -131,9 +131,7 @@ h2{font:600 20px/1.2 Newsreader,Georgia,serif;margin:22px 0 8px}
 <p class="hint" id="tbhint">Enter the yield for the same tenure (91, 182 or 364 days) from the Central Bank auction result.</p>
 <label for="wf">FD withholding tax (%)</label>
 <input id="wf" type="number" step="0.5" value="10">
-<label for="wt">T-bill withholding tax (%)</label>
-<input id="wt" type="number" step="0.5" value="0">
-<p class="hint">No tax is withheld at source on Treasury bill interest, so this starts at 0. The interest can still count as taxable income, so enter your own rate if you want it included. Confirm both rates with the Inland Revenue Department.</p>
+<p class="hint">T-bill interest is shown before tax, because no tax is withheld at source on Treasury bills. Confirm the FD tax rate with the Inland Revenue Department.</p>
 <button id="rf" type="button" style="margin-top:14px;width:100%;padding:9px;border:1px solid var(--fd);border-radius:6px;background:var(--fd);color:#fff;font:inherit;font-weight:600;cursor:pointer">Refresh live rates</button>
 <p class="hint" id="jmsg">Starting...</p>
 </section>
@@ -247,7 +245,7 @@ function run(){
   if(KIND==="ut"){renderUT();return}
     if(KIND==="fin"){buildFin();$("finnote").textContent="Finance companies are not banks. Check each company’s credit rating and deposit insurance cover (Rs. 1,100,000 per depositor per company) before depositing. "+finMsg()}
   const amt=+$("amt").value||0,risk=$("risk").value,m=$("mon").value;
-  const tb=+$("tb").value||0,wf=(+$("wf").value||0)/100,wt=(+$("wt").value||0)/100;
+  const tb=+$("tb").value||0,wf=(+$("wf").value||0)/100,wt=0;
   const t=yearsOf(m),pt=periodText(m);
   const all=NAMES.map(n=>{const g=get(n,m),d=(KIND==="fin"?FDATA:DATA)[n],rr=d.rates&&d.rates[m];
     const x={n,...g,nominal:(g.basis==="edited"||!rr||rr.nominal==null)?null:rr.nominal};
@@ -261,15 +259,16 @@ function run(){
   let share=BASE[risk],why="Base share for this risk profile.";
   if(fdNet-tbNet>.5){share+=.1;why="Best FD beats the T-bill by more than 0.5 points after tax, so the FD share is raised 10 points."}
   else if(tbNet-fdNet>.5){share-=.1;why="The T-bill beats the best FD by more than 0.5 points after tax, so the FD share is cut 10 points."}
-  if(+m>12){share=1;why="T-bills run only up to 364 days, so for this tenure everything goes to fixed deposits."}
+  if(!tbTenor()){share=1;why="T-bills are offered here for 3, 6 and 12 months only, so for this tenure everything goes to fixed deposits."}
+  else if(!tb){share=1;why="Enter a T-bill yield to include T-bills. Until then everything goes to fixed deposits."}
   const fdAmt=amt*share,tbAmt=amt-fdAmt;
   const need=Math.max(3,Math.ceil(fdAmt/INSURED)),n=Math.min(rows.length,need);
   const top=rows.slice(0,n),per=fdAmt/n;
     const fdInt=top.reduce((s,r)=>s+per*r.g*(1-wf),0),tbInt=tbAmt*tb/100*t*(1-wt);
   const blend=amt&&t?(fdInt+tbInt)/amt/t*100:0;
   $("head").textContent=Math.round(share*100)+"% in fixed deposits, "+Math.round((1-share)*100)+"% in T-bills";
-  $("bar").innerHTML='<div class="f" style="width:'+share*100+'%">FD '+f0(fdAmt)+'</div><div class="t" style="width:'+(1-share)*100+'%">T-bill '+f0(tbAmt)+'</div>';
-  $("stats").innerHTML='<div><span>Net interest for '+pt+', FDs</span><b>LKR '+f0(fdInt)+'</b></div><div><span>Net interest for '+pt+', T-bills</span><b>LKR '+f0(tbInt)+'</b></div><div><span>Blended net yield a year</span><b>'+pc(blend)+'</b></div><div style="grid-column:1/-1"><span>'+why+'</span></div>';
+  $("bar").innerHTML='<div class="f" style="width:'+share*100+'%">FD '+f0(fdAmt)+'</div>'+(share<1?'<div class="t" style="width:'+(1-share)*100+'%">T-bill '+f0(tbAmt)+'</div>':'');
+  $("stats").innerHTML='<div><span>Net interest for '+pt+', FDs</span><b>LKR '+f0(fdInt)+'</b></div>'+(share<1?'<div><span>Interest for '+pt+', T-bills</span><b>LKR '+f0(tbInt)+'</b></div>':'')+'<div><span>Blended net yield a year</span><b>'+pc(blend)+'</b></div><div style="grid-column:1/-1"><span>'+why+'</span></div>';
   let h='<tr><th>'+(KIND==="fin"?"Company":"Bank")+'</th><th>AER</th><th>Nominal</th><th>Amount (LKR)</th><th>Net interest (LKR)</th></tr>';
   top.forEach(r=>{h+='<tr><td>'+r.n+(per>INSURED?'<span class="warn" style="display:block;font-size:11px">over insured limit</span>':'')+'</td><td>'+pc(r.aer)+'</td><td>'+(r.nom==null?'–':pc(r.nom))+'</td><td>'+f0(per)+'</td><td>'+f0(per*r.g*(1-wf))+'</td></tr>'});
   $("split").innerHTML=h;
@@ -319,11 +318,15 @@ function tbData(){
   const s=TBSAVED&&TBSAVED.yields;if(!s)return null;
   return{y:{91:s["91"]&&s["91"].yield,182:s["182"]&&s["182"].yield,364:s["364"]&&s["364"].yield},live:false,dates:{91:s["91"]&&s["91"].as_at,182:s["182"]&&s["182"].as_at,364:s["364"]&&s["364"].as_at}};
 }
-function tbTenor(){const m=$("mon").value,d=/d$/.test(m)?parseInt(m):(+m)*30.4;return d<=95?91:d<=190?182:364}
+const TB_TENOR={"3":91,"6":182,"12":364};
+function tbTenor(){return TB_TENOR[$("mon").value]||0}
 function applyTB(){
+  const t=tbTenor(),box=$("tb");
+  if(!t){box.value="";box.disabled=true;box.placeholder="Not offered";$("tbhint").textContent="T-bills are offered here for 3, 6 and 12 month tenures only. For other tenures the whole amount goes to fixed deposits.";return}
+  box.disabled=false;box.placeholder="";
   const d=tbData();if(!d)return;
-  const t=tbTenor(),v=d.y[t];
-  if(!TBEDIT&&v!=null)$("tb").value=v;
+  const v=d.y[t];
+  if(!TBEDIT&&v!=null)box.value=v;
   const dt=x=>x?new Date(x).toLocaleDateString("en-GB",{day:"numeric",month:"short",year:"numeric"}):"";
   const f=k=>k+" days "+(d.y[k]!=null?(+d.y[k]).toFixed(2)+"%":"-");
   $("tbhint").textContent=d.live
@@ -384,7 +387,7 @@ async function poll(force){
 }
 $("mon").addEventListener("input",()=>{TBEDIT=false});
 $("tb").addEventListener("input",()=>{TBEDIT=true});
-["amt","risk","mon","tb","wf","wt"].forEach(id=>$(id).addEventListener("input",run));
+["amt","risk","mon","tb","wf"].forEach(id=>$(id).addEventListener("input",run));
 $("inst").addEventListener("change",()=>{KIND=$("inst").value;NAMES=KIND==="fin"?FIN_NAMES:BANK_NAMES;setMode();run()});
 $("rf").addEventListener("click",()=>poll(true));
 $("pgo").addEventListener("click",async()=>{
