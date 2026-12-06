@@ -1,4 +1,5 @@
 {
   "url": "https://fd-pass.flat-unit-b925.workers.dev",
-  "subscribe": "PASTE-YOUR-STRIPE-LINK-HERE"
+  "subscribe": "https://buy.stripe.com/00w14gaPw0AX3PAfPO2Fa01",
+  "manage": "https://billing.stripe.com/p/login/7sY8wI3n40AX85QfPO2Fa00"
 }
