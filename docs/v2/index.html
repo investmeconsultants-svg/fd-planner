@@ -108,6 +108,7 @@ h2{font:600 20px/1.2 Newsreader,Georgia,serif;margin:22px 0 8px}
 <button class="btn" id="pgo" type="button">Unlock</button>
 </div>
 <div class="buy" id="buy">
+<a class="btn" id="buysub" href="#" style="display:none">Subscribe by card (renews every 2 months)</a>
 <a class="btn wa" id="buywa" href="#" target="_blank" rel="noopener">Buy a 2-month pass on WhatsApp</a>
 <a class="btn ghost" id="buymail" href="#">Or email us</a>
 </div>
@@ -157,7 +158,7 @@ h2{font:600 20px/1.2 Newsreader,Georgia,serif;margin:22px 0 8px}
 <script>
 const INSURED=1100000;
 const FREE_BANKS=3;
-const HELP_TEXT="One 2-month pass unlocks live rates for all banks, finance companies and unit trusts. To buy one, tap the button below to message us on WhatsApp, or email info@investmeconsultants.com. We will send the price and how to pay, then your code.";
+const HELP_TEXT="One 2-month pass unlocks live rates for all banks, finance companies and unit trusts. To buy one, subscribe by card below, or message us on WhatsApp or email info@investmeconsultants.com and we will send the price and how to pay.";
 const WA_NUMBER="447835840210",CONTACT_EMAIL="info@investmeconsultants.com";
 const BUY_TEXT="Hello InvestMe Consultants, I would like to buy a 2-month pass for the Sri Lanka FD and T-bill planner. Please send me the price and how to pay.";
 const STORE_KEY="fd_pass_code";
@@ -173,7 +174,7 @@ const BASE={conservative:.4,balanced:.5,aggressive:.6};
 const $=id=>document.getElementById(id);
 const f0=n=>Math.round(n).toLocaleString("en-LK");
 const pc=n=>n.toFixed(2)+"%";
-let SPECIAL=null,polling=null,lastMsg="Starting...",pass=null,pubKey=null,latest=0,PASS_API="";
+let SUBSCRIBE_URL="",SPECIAL=null,polling=null,lastMsg="Starting...",pass=null,pubKey=null,latest=0,PASS_API="";
 function devId(){try{let d=localStorage.getItem("fd_device");if(!d||d.length<16){d=(crypto.randomUUID?crypto.randomUUID():String(Math.random()).slice(2)+String(Date.now())+"0000000000000000");localStorage.setItem("fd_device",d)}return d}catch(e){return "nostorage-"+navigator.userAgent.length+"-0000000000"}}
 async function claim(code){
   if(!PASS_API)return{ok:true};
@@ -220,6 +221,7 @@ function renderPass(){
   }
   $("prow").style.display=on?"none":"flex";
   $("buy").style.display=on?"none":"flex";
+  $("buysub").style.display=(!on&&SUBSCRIBE_URL)?"":"none";if(SUBSCRIBE_URL)$("buysub").href=SUBSCRIBE_URL;
   $("buywa").href="https://wa.me/"+WA_NUMBER+"?text="+encodeURIComponent(BUY_TEXT);
   $("buymail").href="mailto:"+CONTACT_EMAIL+"?subject="+encodeURIComponent("2-month pass for the FD planner")+"&body="+encodeURIComponent(BUY_TEXT);
   $("pout").style.display=on?"":"none";
@@ -227,7 +229,19 @@ function renderPass(){
 }
 function endPass(msg){pass=null;save("");initData();lastMsg="Free preview. These are saved snapshot rates, not live.";renderPass();$("pmsg").textContent=msg||"";run()}
 function recheck(){if(pass&&pass.end<nowMs())endPass("Your pass expired on "+pass.exp+". Enter a new code to unlock live rates.")}
+const SUB_RE=/^S-[A-Z0-9]{4}-[A-Z0-9]{4}-[A-Z0-9]{4}$/i;
+async function trySubCode(code,quiet){
+  const clean=String(code).replace(/\s+/g,"").toUpperCase();
+  if(!PASS_API){if(!quiet)$("pmsg").textContent="Subscriptions are not switched on yet. Please contact InvestMe Consultants.";return false}
+  const c=await claim(clean);
+  if(c.ok===false){if(!quiet)$("pmsg").textContent=c.msg;else{save("");$("pmsg").textContent=c.msg}return false}
+  if(c.ok===null){if(!quiet)$("pmsg").textContent="Could not reach the pass server. Check your connection and try again.";return false}
+  try{localStorage.setItem("fd_pass_exp",c.exp)}catch(e){}
+  pass={name:c.name||"Subscriber",exp:c.exp,end:new Date(c.exp+"T23:59:59").getTime()};save(clean);
+  $("pmsg").textContent="";$("pcode").value="";renderPass();return true;
+}
 async function tryCode(code,quiet){
+  if(SUB_RE.test(String(code).replace(/\s+/g,"")))return trySubCode(code,quiet);
   const r=await checkCode(code);
   if(!r.ok){if(!quiet)$("pmsg").textContent=r.msg;else if(!r.keep)save("");return false}
   if(!r.m&&r.end<nowMs()){if(!quiet)$("pmsg").textContent="That pass expired on "+r.exp+".";else save("");return false}
@@ -434,9 +448,13 @@ $("pout").addEventListener("click",()=>endPass("Code removed from this device.")
   renderPass();run();
   await loadFin();setInterval(()=>{if(pass){loadFin().then(run);const c=stored();if(c)claim(c).then(x=>{if(x.ok===false)endPass(x.msg)})}},36e5);
   try{const r=await fetch("../pass_public.json?t="+Date.now());if(r.ok)pubKey=await r.json()}catch(e){}
-  try{const r=await fetch("../pass_server.json?t="+Date.now());if(r.ok){const j=await r.json();PASS_API=String(j.url||"")}}catch(e){}
+  try{const r=await fetch("../pass_server.json?t="+Date.now());if(r.ok){const j=await r.json();PASS_API=String(j.url||"");SUBSCRIBE_URL=String(j.subscribe||"")}}catch(e){}
   const c=stored();
   if(c)await tryCode(c,true);
+  try{ /* the thank-you page links here with the new code in the address */
+    const h=new URLSearchParams(location.hash.replace(/^#/,"")).get("code");
+    if(h){history.replaceState(null,"",location.pathname+location.search);if(!pass)await tryCode(h,false)}
+  }catch(e){}
   renderPass();poll(false);
 })();
 if("serviceWorker" in navigator&&location.protocol.indexOf("http")===0)navigator.serviceWorker.register("../sw.js").catch(()=>{});

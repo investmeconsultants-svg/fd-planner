@@ -1,0 +1,49 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Thank you | InvestMe planner</title>
+<meta name="robots" content="noindex">
+<style>
+body{font:17px/1.55 system-ui,-apple-system,Segoe UI,Roboto,sans-serif;margin:0;color:#1c1c1c;background:#f4f8f8}
+main{max-width:560px;margin:0 auto;padding:36px 20px}
+h1{font-size:28px;margin:0 0 6px;color:#0e8f86}
+.card{background:#fff;border:1px solid #dde6e6;border-radius:12px;padding:22px;margin-top:20px}
+.code{font:700 30px/1.2 ui-monospace,Menlo,Consolas,monospace;letter-spacing:1px;word-break:break-all;margin:10px 0 14px}
+button,.btn{display:inline-block;background:#0e8f86;color:#fff;border:0;border-radius:8px;padding:12px 18px;font:inherit;font-weight:600;text-decoration:none;cursor:pointer;margin:4px 8px 4px 0}
+.btn.alt{background:#fff;color:#0e8f86;border:2px solid #0e8f86}
+.small{font-size:14px;color:#555}
+</style></head><body><main>
+<h1>Thank you</h1>
+<p id="lead">We are confirming your payment. This usually takes a few seconds.</p>
+<div class="card" id="card" style="display:none">
+ <div>Your pass code</div>
+ <div class="code" id="code"></div>
+ <button id="copy" type="button">Copy code</button>
+ <a class="btn alt" id="open" href="#">Open the planner</a>
+ <p class="small" style="margin-top:14px">Save this code now: take a screenshot or copy it. It works on one device only and stays valid for as long as your subscription is paid. It renews every 2 months until you cancel.</p>
+</div>
+<p class="small" id="manage" style="display:none"><a id="managelink" href="#">Manage or cancel your subscription</a></p>
+<p class="small" id="help" style="display:none">Taking longer than expected? Message us on WhatsApp <a href="https://wa.me/447835840210">+44 7835 840210</a> or email <a href="mailto:info@investmeconsultants.com">info@investmeconsultants.com</a> and mention the email you paid with. We will send your code.</p>
+<script>
+(async()=>{
+  const q=new URLSearchParams(location.search),sid=q.get("session_id")||"";
+  const $=id=>document.getElementById(id);
+  let api="",manage="";
+  try{const r=await fetch("pass_server.json?t="+Date.now());if(r.ok){const j=await r.json();api=String(j.url||"").replace(/\/$/,"");manage=String(j.manage||"")}}catch(e){}
+  if(manage){$("managelink").href=manage;$("manage").style.display=""}
+  if(!sid||!api){$("lead").textContent="We could not find your payment details on this page.";$("help").style.display="";return}
+  for(let i=0;i<40;i++){
+    try{
+      const r=await fetch(api+"/code?session="+encodeURIComponent(sid));const j=await r.json();
+      if(j.ok){
+        $("lead").textContent="Payment received. Your live rates pass is ready.";
+        $("code").textContent=j.code;$("card").style.display="";
+        $("open").href="./#code="+encodeURIComponent(j.code);
+        $("copy").onclick=async()=>{try{await navigator.clipboard.writeText(j.code);$("copy").textContent="Copied"}catch(e){$("copy").textContent="Select the code and copy it"}};
+        return;
+      }
+    }catch(e){}
+    await new Promise(r=>setTimeout(r,2000));
+  }
+  $("lead").textContent="Your payment is taking longer to confirm than usual.";$("help").style.display="";
+})();
+</script></main></body></html>
