@@ -448,7 +448,7 @@ $("pout").addEventListener("click",()=>endPass("Code removed from this device.")
   renderPass();run();
   await loadFin();setInterval(()=>{if(pass){loadFin().then(run);const c=stored();if(c)claim(c).then(x=>{if(x.ok===false)endPass(x.msg)})}},36e5);
   try{const r=await fetch("../pass_public.json?t="+Date.now());if(r.ok)pubKey=await r.json()}catch(e){}
-  try{const r=await fetch("../pass_server.json?t="+Date.now());if(r.ok){const j=await r.json();PASS_API=String(j.url||"");SUBSCRIBE_URL=String(j.subscribe||"")}}catch(e){}
+  try{const r=await fetch("pass_server.json?t="+Date.now());if(r.ok){const j=await r.json();PASS_API=String(j.url||"");SUBSCRIBE_URL=String(j.subscribe||"")}}catch(e){}
   const c=stored();
   if(c)await tryCode(c,true);
   try{ /* the thank-you page links here with the new code in the address */
