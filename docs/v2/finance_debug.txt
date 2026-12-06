@@ -23,9 +23,11 @@
        row: Period | Amount | Monthly | A.E.R. | Maturity | A.E.R.
        row: 9 MONTHS | RS.5,000 & OVER | 8.00% | 8.30% | 10.00% | 10.12%
        row: 12 MONTHS | RS.5,000 & OVER | 10.75% | 11.30% | 11.50% | 11.50%
-== Dialog Finance == FAILED, kept old read: No usable rates table found
-   page title: 403 Forbidden; visible text 13 characters; start: 403 Forbidden
-   no table matched heading 'non-senior' (0 tables on the page)
+== Dialog Finance == ok, 9 tenures
+   nominal read for 9 of 9 tenures
+       row: Period | Monthly | Maturity
+       row: Nominal | A.E.R | Nominal | A.E.R
+       row: 1 MONTH | - | - | 6.00% | 6.17%
 == CDB == ok, 13 tenures
    extra table 'Special Tenures': added tenures 13, 25
    nominal read for 5 of 13 tenures
@@ -44,8 +46,5 @@
        row: Period | Monthly | AER | Maturity | AER
        row: 1 Month |  |  | 10.00% | 10.47%
        row: 3 Months | 10.00% | 10.47% | 10.25% | 10.65%
-== Softlogic Finance == ok, 12 tenures
-   nominal read for 12 of 12 tenures
-       row: Period | Normal | AER | Senior Citizens | AER
-       row: 1 month | 10.26% | 10.76% | 10.26% | 10.76%
-       row: 3 months | 10.59% | 11.02% | 10.59% | 11.02%
+== Softlogic Finance == FAILED, kept old read: Page failed to load: Page.goto: net::ERR_ADDRESS_UNREACHABLE at https://softlogicfinance.lk/fixed-deposit-rates/
+Call log
