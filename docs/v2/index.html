@@ -41,12 +41,9 @@ button.i:hover,button.i:focus-visible{background:var(--fd);color:#fff;outline:no
 #tipbox{position:fixed;z-index:50;max-width:290px;background:#16323b;color:#fff;font-size:13px;line-height:1.45;padding:10px 12px;border-radius:8px;box-shadow:0 6px 20px rgba(0,0,0,.25);display:none;pointer-events:none}
 #chatfab{position:fixed;right:18px;bottom:18px;z-index:60;display:inline-flex;align-items:center;gap:8px;padding:12px 18px;border:0;border-radius:28px;background:var(--fd);color:#fff;font:inherit;font-weight:600;font-size:15px;box-shadow:0 6px 18px rgba(0,0,0,.28);cursor:pointer}
 #chatfab:hover{filter:brightness(1.1)}
-#chatfab:focus-visible,#cclose:focus-visible,#cform button:focus-visible,#cin:focus-visible{outline:2px solid #fff;outline-offset:2px;box-shadow:0 0 0 4px var(--fd)}
+#chatfab:focus-visible,#cclose:focus-visible{outline:2px solid #fff;outline-offset:2px;box-shadow:0 0 0 4px var(--fd)}
 #chatpanel{position:fixed;right:18px;bottom:78px;z-index:60;width:min(380px,calc(100vw - 24px));max-height:min(560px,calc(100vh - 100px));display:flex;flex-direction:column;background:#fff;border:1px solid var(--line);border-radius:14px;box-shadow:0 12px 36px rgba(0,0,0,.28);overflow:hidden}
 #chatpanel[hidden]{display:none}
-#cform{flex:none;display:flex;gap:8px;padding:8px 12px;border-top:1px solid var(--line)}
-#cform input{flex:1;min-width:0}
-#cform button{padding:8px 14px;border:0;border-radius:6px;background:var(--fd);color:#fff;font:inherit;font-weight:600;cursor:pointer}
 .cnote{flex:none;font-size:11.5px;color:var(--mute);margin:0;padding:0 12px 10px}
 @media(max-width:640px){#chatfab span{display:none}#chatfab{padding:14px}}
 .chead{flex:none;display:flex;align-items:center;gap:10px;background:var(--fd);color:#fff;padding:12px 14px}
@@ -74,11 +71,11 @@ button.i:hover,button.i:focus-visible{background:var(--fd);color:#fff;outline:no
 @keyframes pIn{from{opacity:0;transform:translateY(10px) scale(.98)}to{opacity:1;transform:none}}
 #chatpanel:not([hidden]){animation:pIn .2s ease-out}
 @media(prefers-reduced-motion:reduce){.mrow,#chatpanel:not([hidden]){animation:none}.typing i{animation:none}}
-#cq{flex:none;display:flex;flex-wrap:nowrap;gap:6px;overflow-x:auto;padding:10px 12px;border-top:1px solid var(--line);scrollbar-width:thin}
+#cq{flex:none;display:flex;flex-wrap:wrap;gap:6px;max-height:150px;overflow-y:auto;padding:10px 12px;border-top:1px solid var(--line);scrollbar-width:thin}
 #cq button{flex:none;padding:7px 12px;border:1px solid var(--fd);border-radius:16px;background:#fff;color:var(--fd);font:inherit;font-size:13px;cursor:pointer;white-space:nowrap}
 #cq button.act{background:var(--fd);color:#fff}
 #cq button:hover{filter:brightness(.95)}
-#cq button:disabled,#cform button:disabled,#cform input:disabled{opacity:.55;cursor:default}
+#cq button:disabled{opacity:.55;cursor:default}
 h2.top{margin-top:0;font-size:22px}
 .hero{background:var(--fd);color:#fff;border-radius:10px;padding:18px 20px;margin:6px 0 16px}
 .hero span{display:block;font-size:14px;opacity:.9}
@@ -255,8 +252,7 @@ h2{font:600 20px/1.2 Newsreader,Georgia,serif;margin:22px 0 8px}
 <div class="chead"><span class="cav big" aria-hidden="true">IM</span><div class="ct"><b>InvestMe Assistant</b><small><i class="dot"></i>Automated. Answers from your plan</small></div><button type="button" id="cclose" aria-label="Close chat">×</button></div>
 <div id="cmsg" role="log" aria-live="polite"></div>
 <div id="cq"></div>
-<form id="cform" autocomplete="off"><input id="cin" type="text" placeholder="Type a question" aria-label="Type your question"><button type="submit">Send</button></form>
-<p class="cnote">Ready-made answers from the planner. Not personal advice.</p>
+<p class="cnote">Tap a question to get an answer. Not personal advice.</p>
 </div>
 <script>
 const INSURED=1100000;
@@ -392,7 +388,7 @@ function run(){
   applyTB();
   if(KIND==="ut"){renderUT();return}
     if(KIND==="fin"){buildFin();$("finnote").textContent="Finance companies are not banks. Check each company’s credit rating and deposit insurance cover (Rs. 1,100,000 per depositor per company) before depositing. "+finMsg()}
-  solveGoal();
+  try{solveGoal()}catch(e){window._goal=null;try{$("amt").readOnly=false}catch(_){}}
   const amt=+$("amt").value||0,risk=$("risk").value,m=$("mon").value;
   const tb=Math.max(0,(+$("tb").value||0)-tbMargin()),wf=(+$("wf").value||0)/100,wt=0;
   const t=yearsOf(m),pt=periodText(m);
@@ -423,7 +419,7 @@ function run(){
   $("split").innerHTML=h;
   if(n<need)$("split").insertAdjacentHTML("afterend",'<p class="warn">'+(pass?(KIND==="fin"?"More companies are needed":"More banks are needed")+" to keep every deposit under the insured limit.":"Unlock all banks with a pass to spread this amount and keep every deposit under the insured limit.")+'</p>');}
   if(rows.length)renderRank(amt,t,pt,wf,tb,rows,risk);
-  renderAlloc(amt,m,wf,KIND==="bank"?(window._std||0):0);
+  try{renderAlloc(amt,m,wf,KIND==="bank"?(window._std||0):0)}catch(e){window._A=null;$("aout").innerHTML='<p class="warn">The plan could not be worked out just now. Please refresh the rates or change the amount and try again.</p>';if(window.console)console.error(e)}
   const ordered=pass?[...rows,...all.filter(x=>x.rate==null)]:rows;
   $("rates").innerHTML='<tr><th>'+(KIND==="fin"?"Company":"Bank")+'</th><th>AER (% a year)</th><th>Status</th></tr>'+ordered.map(x=>'<tr><td>'+x.n+'</td><td>'+(x.rate!=null?'<input type="number" step="0.05" value="'+(x.basis==="nominal"?+x.aer.toFixed(2):x.rate)+'" data-b="'+x.n.replace(/"/g,"")+'" aria-label="'+x.n+' rate">':'-')+'</td><td'+(x.rate==null?' class="warn"':'')+'>'+(x.basis==="nominal"?x.status.replace("nominal","AER"):x.status)+'</td></tr>').join("")+(pass||NAMES.length<=FREE_BANKS?"":'<tr class="locked"><td colspan="3">'+(NAMES.length-FREE_BANKS)+(KIND==="fin"?' more companies are':' more banks and live hourly rates are')+' unlocked with a pass.</td></tr>');
   document.querySelectorAll("#rates input").forEach(i=>i.onchange=()=>{OVR[m][i.dataset.b]=+i.value||0;run()});
@@ -678,8 +674,8 @@ function chatRow(kind,text){
   const box=$("cmsg");while(box.children.length>16)box.removeChild(box.children[1]);
   box.scrollTop=box.scrollHeight;return r;
 }
-function chatLock(on){chatBusy=on;document.querySelectorAll("#cq button,#cform button,#cin").forEach(x=>x.disabled=on)}
-const HELP_TEXT_CHAT="I can help with questions about your plan, such as why it is split this way, what happens if you need money early, insurance, tax, finance companies, unit trusts and how fresh the rates are. You can also say “banks only”, “lower the risk” or “keep 20% short”. Tap a question below, or ask in your own words.";
+function chatLock(on){chatBusy=on;document.querySelectorAll("#cq button").forEach(x=>x.disabled=on)}
+const HELP_TEXT_CHAT="I can help with questions about your plan, such as why it is split this way, what happens if you need money early, insurance, tax, finance companies, unit trusts and how fresh the rates are. You can also say “banks only”, “lower the risk” or “keep 20% short”. Tap a question below.";
 function chatReply(label,k){
   if(chatBusy)return;
   chatLock(true);
@@ -694,7 +690,6 @@ function chatReply(label,k){
     const text=pre!=null?pre:chatAct(k);
     typing.remove();chatRow("bot",text);
     chatLock(false);
-    if(!$("chatpanel").hidden&&!matchMedia("(pointer:coarse)").matches)$("cin").focus();
   },delay);
 }
 function chatAsk(k){chatReply(CHAT_Q.find(x=>x.k===k).q,k)}
@@ -716,14 +711,13 @@ function chatMatch(t){
   if(has("why","split","explain","how","allocat","what is this"))return"why";
   return null;
 }
-function openChat(){$("chatpanel").hidden=false;$("chatfab").setAttribute("aria-expanded","true");$("cin").focus()}
+function openChat(){$("chatpanel").hidden=false;$("chatfab").setAttribute("aria-expanded","true");const f=document.querySelector("#cq button");if(f)f.focus()}
 function closeChat(){$("chatpanel").hidden=true;$("chatfab").setAttribute("aria-expanded","false")}
 $("chatfab").onclick=()=>{$("chatpanel").hidden?openChat():closeChat()};
 $("cclose").onclick=()=>{closeChat();$("chatfab").focus()};
 document.addEventListener("keydown",e=>{if(e.key==="Escape"&&!$("chatpanel").hidden){closeChat();$("chatfab").focus()}});
-$("cform").addEventListener("submit",e=>{e.preventDefault();const t=$("cin").value.trim();if(!t)return;$("cin").value="";chatReply(t,chatMatch(t))});
 function buildChat(){
-  chatRow("bot","Hi! I can explain your plan. Tap a question below or type your own.");
+  chatRow("bot","Hi! I can explain your plan. Tap a question below.");
   const c=$("cq");c.innerHTML="";
   CHAT_Q.forEach(x=>{const b=document.createElement("button");b.type="button";b.textContent=x.q;if(x.act)b.className="act";b.onclick=()=>chatAsk(x.k);c.appendChild(b)});
 }
