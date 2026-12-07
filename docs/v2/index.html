@@ -139,7 +139,7 @@ h2{font:600 20px/1.2 Newsreader,Georgia,serif;margin:22px 0 8px}
 <body>
 <main>
 <div class="brand"><img src="../logo.jpg" alt="InvestMe Consultants" width="103" height="72"><h1>Sri Lanka FD and T-bill planner</h1></div>
-<p class="sub">Enter an amount, risk profile and tenure. The planner splits the money between fixed deposits and Treasury bills, and spreads the FD slice across banks.</p>
+<p class="sub">Enter an amount and a tenure. See the best way to spread it across banks, Treasury bills and more.</p>
 
 <section class="card pass" id="passbox" aria-label="Pass">
 <div class="pstat" id="pstat">Free preview</div>
@@ -163,11 +163,9 @@ h2{font:600 20px/1.2 Newsreader,Georgia,serif;margin:22px 0 8px}
 <input id="amt" type="number" min="100000" step="100000" value="10000000">
 <label for="risk">Risk profile</label>
 <select id="risk"><option value="conservative">Conservative</option><option value="balanced" selected>Balanced</option><option value="aggressive">Aggressive</option></select>
-<label for="inst">Deposit with</label>
-<select id="inst"><option value="bank" selected>Banks</option><option value="fin">Finance companies</option><option value="ut">Authorised Primary Dealers (unit trusts)</option></select>
-<p class="hint" id="finnote" style="display:none">Finance companies are not banks. Check each company’s credit rating and deposit insurance cover before depositing.</p>
 <label for="mon">Tenure</label>
 <select id="mon"><option value="1">1 month</option><option value="3">3 months</option><option value="100d">100 days</option><option value="6">6 months</option><option value="200d">200 days</option><option value="9">9 months</option><option value="12" selected>12 months</option><option value="13">13 months</option><option value="15">15 months</option><option value="18">18 months</option><option value="24">24 months</option><option value="25">25 months</option><option value="30">30 months</option><option value="36">36 months</option><option value="48">48 months</option><option value="60">60 months</option></select>
+<details class="mini adv"><summary>Advanced settings</summary>
 <label for="tb">T-bill auction yield (% a year)<button class="i" type="button" aria-label="More information" data-src="tbhint">i</button></label>
 <input id="tb" type="number" step="0.01" value="9.95">
 <p class="hint tiptext" id="tbhint">Enter the yield for the same tenure (91, 182 or 364 days) from the Central Bank auction result.</p>
@@ -175,8 +173,13 @@ h2{font:600 20px/1.2 Newsreader,Georgia,serif;margin:22px 0 8px}
 <input id="tbm" type="number" step="0.05" min="0" value="0">
 <label for="wf">FD withholding tax (%)<button class="i" type="button" aria-label="More information" data-tip="T-bill interest is shown before tax, because no tax is withheld at source on Treasury bills. Confirm the FD tax rate with the Inland Revenue Department.">i</button></label>
 <input id="wf" type="number" step="0.5" value="10">
+</details>
 <button id="rf" type="button" style="margin-top:14px;width:100%;padding:9px;border:1px solid var(--fd);border-radius:6px;background:var(--fd);color:#fff;font:inherit;font-weight:600;cursor:pointer">Refresh live rates</button>
 <p class="hint" id="jmsg">Starting...</p>
+
+<label for="inst">View rates for</label>
+<select id="inst"><option value="bank" selected>Banks</option><option value="fin">Finance companies</option><option value="ut">Authorised Primary Dealers (unit trusts)</option></select>
+<p class="hint" id="finnote" style="display:none">Finance companies are not banks. Check each company’s credit rating and deposit insurance cover before depositing.</p>
 </section>
 <section class="card" id="utcard" style="display:none" aria-label="Unit trusts">
 <h2>Unit trust returns</h2>
@@ -202,7 +205,8 @@ h2{font:600 20px/1.2 Newsreader,Georgia,serif;margin:22px 0 8px}
 <div id="cmsg" role="log" aria-live="polite"></div>
 <div id="cq"></div>
 </div>
-<details class="more"><summary>Detailed breakdown and live rate table</summary>
+<details class="more"><summary>See the rates used</summary>
+<div id="legacy" hidden>
 <div class="big" id="head"></div>
 <div class="bar" id="bar"></div>
 <div class="stats" id="stats"></div>
@@ -211,10 +215,11 @@ h2{font:600 20px/1.2 Newsreader,Georgia,serif;margin:22px 0 8px}
 <p class="note" id="ranknote"></p>
 <h2>FD split by bank</h2>
 <div class="scroll"><table id="split"></table></div>
+</div>
 <p class="hint" id="longnote"></p>
-<h2 id="rh">FD rates live (edit to update)</h2>
+<h2 id="rh">Rates used (edit to update)</h2>
 <div class="scroll"><table id="rates"></table></div>
-<p class="note">Where a bank publishes an AER for the tenure, the AER is used; where only a nominal rate is published, the AER is worked out from it. Rows marked Snapshot are rates read from the bank pages earlier and are replaced as live reads finish. Nominal is the simple yearly rate that pays the same at maturity as the AER; it is the figure the bank or company publishes where one was read, otherwise it is worked out from the AER. Net interest is for the tenure you pick, paid at maturity, after withholding tax. Check any rate with the bank before depositing. Deposit insurance covers up to Rs. 1,100,000 per depositor per institution. This is an illustration, not financial advice.</p>
+<p class="hint">Rates are shown as AER, the yearly rate after compounding.<button class="i" type="button" aria-label="More information" data-tip="Where a bank publishes an AER for the tenure, the AER is used; where only a nominal rate is published, the AER is worked out from it. Rows marked Snapshot are rates read from the bank pages earlier and are replaced as live reads finish. Nominal is the simple yearly rate that pays the same at maturity as the AER; it is the figure the bank or company publishes where one was read, otherwise it is worked out from the AER. Net interest is for the tenure you pick, paid at maturity, after withholding tax. Check any rate with the bank before depositing. Deposit insurance covers up to Rs. 1,100,000 per depositor per institution. This is an illustration, not financial advice.">i</button></p>
 </details>
 </section>
 </div>
@@ -557,7 +562,7 @@ function renderAlloc(amt,m,wf,stdBlend){
     h+='<div class="ar"><div class="an"><b>'+l.it.name+'</b><small>'+l.it.label+', '+l.it.term+(l.it.sleeve==="liq"?' · ready in 1 to 3 months':'')+(l.over?' · <span class="warn">over insured limit</span>':'')+'</small><i style="width:'+sh+'%"></i></div><div class="av"><b>'+f0(l.amt)+'</b><small>'+pc(l.it.y)+' a year</small></div></div>';
   });
   h+='</div>';
-  if(stdBlend>0){const d=blend-stdBlend;if(d>0.005)h+='<p class="hint">That is '+d.toFixed(2)+' points a year more than the standard bank and T-bill split in the detailed breakdown below.</p>'}
+  if(stdBlend>0){const d=blend-stdBlend;if(d>0.005)h+='<p class="hint">That is '+d.toFixed(2)+' points a year more than a simple bank and T-bill split.</p>'}
   const quiet=/not used|left out/;
   p.notes.filter(n=>!quiet.test(n)).forEach(n=>{h+='<p class="hint">'+n+'</p>'});
   const r=p.rule;let rules=r.name+" profile: banks";
