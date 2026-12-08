@@ -1,46 +1,46 @@
 {
- "fetched_at": "2026-12-08T04:44:31+00:00",
+ "fetched_at": "2026-12-08T06:35:32+00:00",
  "funds": {
   "CAL|Investment Grade Fund": {
-   "return": 9.32,
+   "return": 9.33,
    "basis": "30-day annualized",
    "as_at": "",
-   "read_at": "2026-12-08T04:44:31+00:00",
+   "read_at": "2026-12-08T06:35:32+00:00",
    "stale": false
   },
   "CAL|Fixed Income Opportunities Fund": {
    "return": 10.37,
    "basis": "30-day annualized",
    "as_at": "",
-   "read_at": "2026-12-08T04:44:31+00:00",
+   "read_at": "2026-12-08T06:35:32+00:00",
    "stale": false
   },
   "CAL|High Yield Fund": {
    "return": 10.97,
    "basis": "30-day annualized",
    "as_at": "",
-   "read_at": "2026-12-08T04:44:31+00:00",
+   "read_at": "2026-12-08T06:35:32+00:00",
    "stale": false
   },
   "First Capital|Fixed Income Fund": {
    "return": 10.5,
    "basis": "annualized",
    "as_at": "2026-12-07",
-   "read_at": "2026-12-08T04:44:31+00:00",
+   "read_at": "2026-12-08T06:35:32+00:00",
    "stale": false
   },
   "First Capital|Money Market Fund": {
    "return": 8.5,
    "basis": "annualized year to date",
    "as_at": "2026-11-30",
-   "read_at": "2026-12-08T04:44:31+00:00",
+   "read_at": "2026-12-08T06:35:32+00:00",
    "stale": false
   },
   "Asia Securities|Money Market Fund": {
    "return": 10.04,
    "basis": "30-day annualized",
    "as_at": "2026-11-30",
-   "read_at": "2026-12-08T04:44:31+00:00",
+   "read_at": "2026-12-08T06:35:32+00:00",
    "stale": false
   }
  }
