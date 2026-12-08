@@ -45,7 +45,7 @@ Period | At Maturity p.a. | Monthly p.a.
 12 Months | 9.00% 9.00%(AER) | 8.65% 9.00%(AER)
 24 Months | 9.75% 9.32%(AER) | 8.95% 9.33%(AER)
 == NSB == ok
--- table, heading: Savings Deposits W.E.F. 02/06/2026
+-- table, heading: Savings Deposits W.E.F. 03/12/2026
 Details | Minimum Deposit | Annual Interest Rate(%) | Method of Interest Calculation | Payment of Interest | Effective Interest Rate(%)
 Ordinary Savings | 5/- | 03.00 | Daily | Monthly | 
 Postal Savings | 5/- | 03.00 | Monthly | Yearly | 
@@ -57,36 +57,36 @@ Neo | 1000/- | 03.00- 03.25 | Daily | Monthly |
 Ithurum Niwasa | 5000/- | 03.00 | Daily | Monthly | 
 Happy Savings | 1000/- | 03.00 – 06.00 | Daily | Monthly | 
 Smile | 100/- | 03.00 | Daily | Quarterly | 
-Pas Avurudu Account | 100/- – 1000/- | 07.75 | Daily | Monthly | 
+Pas Avurudu Account | 100/- – 1000/- | 08.00 | Daily | Monthly | 
 Pension Plus | 1000/- | 3.25 – 7.55 | Daily | Monthly | 
 Premier Savings Resident Sri Lankans | 1,000,000/- | 7.50-8.00 | Daily | Monthly | 
 Premier Savings – Sri Lankan citizens employed abroad & Sri Lankan citizens reside outside Sri Lanka | 500,000/- | 7.00-8.00 | Daily | Monthly | 
 Premier Savings- Corporate Customers -Non-lndividual | 5,000,000/- | 7.75-8.00 | Daily | Monthly | 
--- table, heading: Term Deposits W.E.F. 02/06/2026
+-- table, heading: Term Deposits W.E.F. 03/12/2026
 Details | Minimum Deposit | Annual Interest Rate(%) | Method of Interest Calculation | Payment of Interest | Effective Interest Rate(%)
-Fixed Deposit 60 Months (Triple A) | 100,000/- | 08.25 | Maturity | Maturity | 07.15
-Fixed Deposit 60 Months (Triple A) | 1,000,000/- | 07.00 | Monthly | Monthly | 07.23
-Fixed Deposit 60 Months (For Retirement benefits) | 1,000,000/- | 07.50 | Monthly | Monthly | 07.76
-Fixed Deposit 48 Months (Triple A) | 1,000,000/- | 08.00 | Maturity | Maturity | 07.19
-Fixed Deposit 48 Months (Triple A) | 1,000,000/- | 07.00 | Monthly | Monthly | 07.23
-Fixed Deposit 36 Months (Triple A) | 25,000/- | 07.75 | Maturity | Maturity | 07.22
-Fixed Deposit 36 Months (Triple A) | 1,000,000/- | 07.00 | Monthly | Monthly | 07.23
-Fixed Deposit 24 Months | 1,000,000/- | 07.25 | Monthly | Monthly | 07.50
-Fixed Deposit 24 Months | 1000/- | 07.75 | Maturity | Maturity | 07.47
-Fixed Deposit 12 Months | 1000/- | 07.25 | Maturity | Maturity | 07.25
-12 Months -Monthly | 25,000/- | 07.00 | Monthly | Monthly | 07.23
-Fixed Deposit 07 Months | 500,000/- | 07.10 | Maturity | Maturity | 07.20
-Fixed Deposit 06 Months | 1000/- | 07.00 | Maturity | Maturity | 07.12
-Fixed Deposit 04 months | 500,000/- | 06.85 | Maturity | Maturity | 07.01
-Fixed Deposit 03 months | 1000/- | 06.75 | Maturity | Maturity | 06.92
-Fixed Deposit 01 month | 500,000/- | 06.25 | Maturity | Maturity | 06.43
-Pensioners A/C-Monthly | 25,000/- | 07.25 | Monthly | Monthly | 07.50
-Gaurawa (Monthly) | 25,000/- | 07.25 | Monthly | Monthly | 07.50
-Gaurawa (Maturity) | 25,000/- | 07.50 | Maturity | Maturity | 07.50
-Gaurawa + (Monthly) | 25,000/- | 07.50 | Monthly | Monthly | 07.76
-Gaurawa + (Maturity) | 25,000/- | 07.75 | Maturity | Maturity | 07.75
-Endowment Scheme | 500/- | 07.25 | Yearly | Yearly | –
--- table, heading: Certificate of Deposits W.E.F. 02/06/2026
+Fixed Deposit 60 Months (Triple A) | 100,000/- | 09.75 | Maturity | Maturity | 08.27
+Fixed Deposit 60 Months (Triple A) | 1,000,000/- | 08.50 | Monthly | Monthly | 08.84
+Fixed Deposit 60 Months (For Retirement benefits) | 1,000,000/- | 09.00 | Monthly | Monthly | 09.38
+Fixed Deposit 48 Months (Triple A) | 1,000,000/- | 09.50 | Maturity | Maturity | 08.39
+Fixed Deposit 48 Months (Triple A) | 1,000,000/- | 08.50 | Monthly | Monthly | 08.84
+Fixed Deposit 36 Months (Triple A) | 25,000/- | 09.25 | Maturity | Maturity | 08.51
+Fixed Deposit 36 Months (Triple A) | 1,000,000/- | 08.50 | Monthly | Monthly | 08.84
+Fixed Deposit 24 Months | 1,000,000/- | 08.50 | Monthly | Monthly | 08.84
+Fixed Deposit 24 Months | 1000/- | 09.00 | Maturity | Maturity | 08.63
+Fixed Deposit 12 Months | 1000/- | 08.00 | Maturity | Maturity | 08.00
+12 Months -Monthly | 25,000/- | 07.75 | Monthly | Monthly | 08.03
+Fixed Deposit 07 Months | 500,000/- | 07.85 | Maturity | Maturity | 07.98
+Fixed Deposit 06 Months | 1000/- | 07.75 | Maturity | Maturity | 07.90
+Fixed Deposit 04 months | 500,000/- | 07.60 | Maturity | Maturity | 07.79
+Fixed Deposit 03 months | 1000/- | 07.50 | Maturity | Maturity | 07.71
+Fixed Deposit 01 month | 500,000/- | 07.00 | Maturity | Maturity | 07.18
+Pensioners A/C-Monthly | 25,000/- | 08.00 | Monthly | Monthly | 08.30
+Gaurawa (Monthly) | 25,000/- | 08.00 | Monthly | Monthly | 08.30
+Gaurawa (Maturity) | 25,000/- | 08.25 | Maturity | Maturity | 08.25
+Gaurawa + (Monthly) | 25,000/- | 08.25 | Monthly | Monthly | 08.57
+Gaurawa + (Maturity) | 25,000/- | 08.50 | Maturity | Maturity | 08.50
+Endowment Scheme | 500/- | 07.75 | Yearly | Yearly | –
+-- table, heading: Certificate of Deposits W.E.F. 03/12/2026
 Details | Minimum Deposit | Annual Interest Rate(%) | Method of Interest Calculation | Payment of Interest | Effective Interest Rate(%)
 National Savings Certificates – 03 Months | 500/- to 25000/- | 06.75 | Maturity | Maturity | 
 National Savings Certificates – 06 Months | 500/- to 25000/- | 07.00 | Maturity | Maturity | 
@@ -94,8 +94,8 @@ National Savings Certificates – 12 Months | 500/- to 25000/- | 07.25 | Maturit
 National Savings Certificates – 24 Months | 500/- to 25000/- | 07.75 | Maturity | Maturity | 
 National Savings Certificates – 36 Months | 500/- to 25000/- | 07.75 | Maturity | Maturity | 
 National Savings Certificates – 48 Months | 500/- to 25000/- | 08.00 | Maturity | Maturity | 
-Prarthana Childrens Savings Certificates (From Day 1 to year 16) | 5000/- to 100000/- | 07.25 | Yearly | Monthly | 
-Prarthana + | 25,000/- | 07.25 | Yearly | Yearly | 
+Prarthana Childrens Savings Certificates (From Day 1 to year 16) | 5000/- to 100000/- | 07.75 | Yearly | Monthly | 
+Prarthana + | 25,000/- | 07.75 | Yearly | Yearly | 
 == Commercial Bank == No FD rates found on the page
 -- page title: ERROR: The request could not be satisfied
 -- first text: 403 ERROR
@@ -103,7 +103,7 @@ Prarthana + | 25,000/- | 07.25 | Yearly | Yearly |
 -- first text: Request blocked. We can't connect to the server for this app or website at this time. There might be too much traffic or
 -- first text: If you provide content to customers through CloudFront, you can find steps to troubleshoot and help prevent this error b
 -- first text: Generated by cloudfront (CloudFront)
--- first text: Request ID: o2B-r8CBSlU0m_E80XHScSMSQ7IQMLrBaUzdZrgejmCeSVjew5gMLQ==
+-- first text: Request ID: kV3EY9tfxVN1UaV13XIHccSiw8pzq5VHv3vEiuhlkal8S8nlF8gDaw==
 == HNB == ok
 -- table, heading: Fixed Deposits
 Period | Monthly | Quarterly | Semi Annually | Annually | Maturity | Annual Effective Rate
@@ -255,67 +255,13 @@ Sterling Pound
 60 Month | 4.25% | 3.93%
 Euro
 01 Month | 1.25% | 1.26%
-== DFCC == ok
--- table, heading: (W.E.F 01 December 2026)
-Category | 1 Month | 2 Months | 3 Months | 6 Months | 1 Year
-Nominal | 7.75% | 7.75% | 9.50% | 9.75% | 10.00%
-AER | 8.03% | 8.00% | 9.84% | 9.99% | 10.00%
-Monthly | - | - | 9.43% | 9.56% | 9.57%
-AER | - | - | 9.84% | 9.99% | 10.00%
--- table, heading: (W.E.F 01 December 2026)
-Time period | Nominal | AER
-3 Months | 9.50% | 9.84%
-6 Months | 9.75% | 9.99%
-1 Year | 10.50% | 10.50%
--- table, heading: (W.E.F 30 November 2026)
-Time period | Nominal | AER
-3 Months | 9.43% | 9.84%
-6 Months | 9.56% | 9.99%
-1 Year | 10.03% | 10.50%
--- table, heading: (W.E.F 01 December 2026)
-Category | 1 Year | 2 Years | 3 Years | 4 Years | 5 Years
-Nominal | 10.00% | 11.00% | 11.25% | 12.00% | 12.50%
-AER | 10.00% | 10.45% | 10.18% | 10.30% | 10.20%
-Monthly | 9.57% | 9.98% | 9.73% | 9.84% | 9.75%
-AER | 10.00% | 10.45% | 10.18% | 10.30% | 10.20%
-Quarterly | 9.65% | 10.07% | 9.81% | 9.92% | 9.83%
-AER | 10.00% | 10.45% | 10.18% | 10.30% | 10.20%
-Bi Annually | 9.76% | 10.19% | 9.93% | 10.05% | 9.95%
-AER | 10.00% | 10.45% | 10.18% | 10.30% | 10.20%
-Annually | 10.00% | 10.45% | 10.18% | 10.30% | 10.20%
-AER | 10.00% | 10.45% | 10.18% | 10.30% | 10.20%
--- table, heading: Special Fixed Deposit Product
-Product | Tenor | Nominal Rate | AER
-FD | 100 days | 11.25% | 11.72%
-FD | 200 days | 11.50% | 11.80%
-FD | 300 days | 11.00% | 11.11%
-FD | 400 days | 11.50% | 11.44%
--- table, heading: Foreign Currency Fixed Deposit Rates
-Category | USD | GBP | EUR | JPY | AUD | SGD | CAD | CHF | CNY | NOK | SEK | HKD | NZD
-01 Month | 2.50% | 3.25% | 1.50% | 1.00% | 3.25% | 0.50% | 2.00% | 0.60% | 1.50% | 0.25% | 0.15% | 0.60% | 1.00%
-AER | 2.53% | 3.30% | 1.51% | 1.00% | 3.30% | 0.50% | 2.02% | 0.60% | 1.51% | 0.25% | 0.15% | 0.60% | 1.00%
-03 Months - Maturity | 4.00% | 3.50% | 2.00% | 1.50% | 3.50% | 1.50% | 2.25% | 0.75% | 2.00% | 0.50% | 0.25% | 0.75% | 1.50%
-AER | 4.06% | 3.55% | 2.02% | 1.51% | 3.55% | 1.51% | 2.27% | 0.75% | 2.02% | 0.50% | 0.25% | 0.75% | 1.51%
-03 Months - Monthly | 3.99% | - | - | - | - | - | - | - | - | - | - | - | -
-AER | 4.06% | - | - | - | - | - | - | - | - | - | - | - | -
-06 Months - Maturity | 4.25% | 3.75% | 2.75% | 1.75% | 3.75% | 1.75% | 2.25% | 0.90% | 2.25% | 0.75% | 0.40% | 0.90% | 1.75%
-AER | 4.30% | 3.79% | 2.78% | 1.76% | 3.79% | 1.76% | 2.26% | 0.90% | 2.26% | 0.75% | 0.40% | 0.90% | 1.76%
-06 Months - Monthly | 4.22% | - | - | - | - | - | - | - | - | - | - | - | -
-AER | 4.30% | - | - | - | - | - | - | - | - | - | - | - | -
-01 Year - Maturity | 4.50% | 4.00% | 3.00% | 2.00% | 4.00% | 2.00% | 2.50% | 1.00% | 2.50% | 1.00% | 0.50% | 1.25% | 2.25%
-AER | 4.50% | 4.00% | 3.00% | 2.00% | 4.00% | 2.00% | 2.50% | 1.00% | 2.50% | 1.00% | 0.50% | 1.25% | 2.25%
-01 Year - Monthly | 4.41% | 3.93% | 2.96% | - | 3.93% | - | - | - | - | - | - | - | -
-AER | 4.50% | 4.00% | 3.00% | - | 4.00% | - | - | - | - | - | - | - | -
-2 Years - Maturity | 4.75% | 4.00% | 3.00% | - | 4.25% | - | - | - | - | - | - | - | -
-AER | 4.64% | 3.92% | 2.96% | - | 4.16% | - | - | - | - | - | - | - | -
-2 Years- Annually | 4.64% | 3.92% | 2.96% | - | 4.16% | - | - | - | - | - | - | - | -
-AER | 4.64% | 3.92% | 2.96% | - | 4.16% | - | - | - | - | - | - | - | -
-2 Years - Monthly | 4.54% | 3.85% | 2.92% | - | 4.09% | - | - | - | - | - | - | - | -
-AER | 4.64% | 3.92% | 2.96% | - | 4.16% | - | - | - | - | - | - | - | -
-3 Years - Maturity | 4.75% | 4.00% | 3.25% | - | 4.50% | - | - | - | - | - | - | - | -
-AER | 4.54% | 3.85% | 3.15% | - | 4.31% | - | - | - | - | - | - | - | -
-3 Years- Annually | 4.54% | 3.85% | 3.15% | - | 4.31% | - | - | - | - | - | - | - | -
-AER | 4.54% | 3.85% | 3.15% | - | 4.31% | - | - | - | - | - | - | - | -
+== DFCC == No FD rates found on the page
+-- page title: Error Page
+-- first text: The requested URL was rejected. Please consult with your administrator.
+-- first text: Your support ID is acb9c434-74c9-4a09-b3a0-8a605a60c7f6
+-- first text: Error 503 - Service Unavailable
+-- first text: F5 site: wes-sea
+-- first text: [Go Back]
 == Seylan == ok
 -- table, heading: 21.10.2026 w.e.f
  | Interest Rate % p.a. | AER %
@@ -353,7 +299,7 @@ LKR 10,000,000 & above | 7.00 | 7.23
 -- first text: Request blocked. We can't connect to the server for this app or website at this time. There might be too much traffic or
 -- first text: If you provide content to customers through CloudFront, you can find steps to troubleshoot and help prevent this error b
 -- first text: Generated by cloudfront (CloudFront)
--- first text: Request ID: Ytyrf06FXmGbIFVuCAM7Dc8kxcZ0QbwXEApZEYZAJlVpn7gx4EYScQ==
+-- first text: Request ID: bVS-_mApL7bck1XO_ep-YQznDmBIFsL3H6IDY0fGI2zZ4g7hvsICDw==
 == Pan Asia == ok
 -- table, heading: Fixed Deposits Rates & Fees
 With effective from: - 2026-11-26
