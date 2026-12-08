@@ -1,5 +1,5 @@
 {
- "fetched_at": "2026-12-08T19:28:47+00:00",
+ "fetched_at": "2026-12-08T21:15:35+00:00",
  "finance": {
   "People's Leasing and Finance": {
    "rates": {
@@ -69,7 +69,7 @@
      "nominal": 13.0
     }
    },
-   "read_at": "2026-12-08T19:28:47+00:00",
+   "read_at": "2026-12-08T21:15:35+00:00",
    "stale": false,
    "error": null,
    "rating": "Fitch A(lka)",
@@ -138,7 +138,7 @@
      "nominal": 12.75
     }
    },
-   "read_at": "2026-12-08T19:28:47+00:00",
+   "read_at": "2026-12-08T21:15:35+00:00",
    "stale": false,
    "error": null,
    "rating": "Fitch A-(lka)",
@@ -192,7 +192,7 @@
      "nominal": 13.5
     }
    },
-   "read_at": "2026-12-08T19:28:47+00:00",
+   "read_at": "2026-12-08T21:15:35+00:00",
    "stale": false,
    "error": null,
    "rating": "LRA BBB+",
@@ -251,7 +251,7 @@
      "nominal": 13.7
     }
    },
-   "read_at": "2026-12-08T19:28:47+00:00",
+   "read_at": "2026-12-08T21:15:35+00:00",
    "stale": false,
    "error": null,
    "rating": "LRA A+",
@@ -300,7 +300,7 @@
      "nominal": 14.0
     }
    },
-   "read_at": "2026-12-08T19:28:47+00:00",
+   "read_at": "2026-12-08T21:15:35+00:00",
    "stale": false,
    "error": null,
    "rating": "Fitch A(lka)",
@@ -355,8 +355,8 @@
     }
    },
    "read_at": "2026-12-08T19:28:47+00:00",
-   "stale": false,
-   "error": null,
+   "stale": true,
+   "error": "No usable rates table found",
    "rating": "",
    "source": "https://www.dialogfinance.lk/rates-and-charges.php"
   },
@@ -420,7 +420,7 @@
      "nominal": 13.0
     }
    },
-   "read_at": "2026-12-08T19:28:47+00:00",
+   "read_at": "2026-12-08T21:15:35+00:00",
    "stale": false,
    "error": null,
    "rating": "Fitch BBB(lka)",
@@ -489,7 +489,7 @@
      "nominal": 14.5
     }
    },
-   "read_at": "2026-12-08T19:28:47+00:00",
+   "read_at": "2026-12-08T21:15:35+00:00",
    "stale": false,
    "error": null,
    "rating": "Fitch A(lka)",
@@ -543,7 +543,7 @@
      "nominal": 11.25
     }
    },
-   "read_at": "2026-12-08T19:28:47+00:00",
+   "read_at": "2026-12-08T21:15:35+00:00",
    "stale": false,
    "error": null,
    "rating": "Fitch A(lka)",
@@ -617,7 +617,7 @@
      "nominal": 15.0
     }
    },
-   "read_at": "2026-12-08T19:28:47+00:00",
+   "read_at": "2026-12-08T21:15:35+00:00",
    "stale": false,
    "error": null,
    "rating": "",
@@ -686,7 +686,7 @@
      "nominal": 16.0
     }
    },
-   "read_at": "2026-12-08T19:28:47+00:00",
+   "read_at": "2026-12-08T21:15:35+00:00",
    "stale": false,
    "error": null,
    "rating": "",
