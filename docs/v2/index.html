@@ -1,6 +1,10 @@
 <!DOCTYPE html>
+<!-- © 2026 InvestMe Consultants. All rights reserved. This page, its code, text and design may not be copied, scraped, reproduced or resold without written permission. -->
 <html lang="en">
 <head>
+<meta name="robots" content="noindex, nofollow">
+<meta name="author" content="InvestMe Consultants">
+<meta name="copyright" content="© 2026 InvestMe Consultants. All rights reserved.">
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <link rel="icon" type="image/png" href="../favicon.png">
@@ -13,9 +17,9 @@
 <title>Sri Lanka FD and T-bill planner</title>
 <link href="https://fonts.googleapis.com/css2?family=Newsreader:opsz,wght@6..72,500;6..72,600&family=Figtree:wght@400;500;600&display=swap" rel="stylesheet">
 <style>
-:root{--bg:#eef2f3;--panel:#fff;--ink:#0f2a37;--mute:#5b7280;--line:#d4dde1;--fd:#0f5e73;--tb:#d9992b;--warn:#b4492f;--ok:#2f7d5a;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
-@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0b1a22;--panel:#13262f;--ink:#e6eef1;--mute:#8fa5b0;--line:#27404b;--fd:#4cb3cc;--tb:#e8b04f;--warn:#e8826a;--ok:#5fc08f}}
-:root[data-theme="dark"]{--bg:#0b1a22;--panel:#13262f;--ink:#e6eef1;--mute:#8fa5b0;--line:#27404b;--fd:#4cb3cc;--tb:#e8b04f;--warn:#e8826a;--ok:#5fc08f}
+:root{--bg:#eef2f3;--panel:#fff;--ink:#0f2a37;--mute:#5b7280;--line:#d4dde1;--fd:#0f5e73;--tb:#d9992b;--warn:#b4492f;--ok:#2f7d5a;--on:#fff;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0b1a22;--panel:#13262f;--ink:#e6eef1;--mute:#8fa5b0;--line:#27404b;--fd:#4cb3cc;--tb:#e8b04f;--warn:#e8826a;--ok:#5fc08f;--on:#06222b}}
+:root[data-theme="dark"]{--bg:#0b1a22;--panel:#13262f;--ink:#e6eef1;--mute:#8fa5b0;--line:#27404b;--fd:#4cb3cc;--tb:#e8b04f;--warn:#e8826a;--ok:#5fc08f;--on:#06222b}
 *{box-sizing:border-box}
 html{scroll-padding-top:env(safe-area-inset-top,0px)}
 body{margin:0;background:var(--bg);color:var(--ink);font:400 16px/1.5 Figtree,system-ui,sans-serif}
@@ -34,34 +38,34 @@ label:first-child{margin-top:0}
 input[type=checkbox]{width:auto}
 button.i{position:relative;display:inline-flex;align-items:center;justify-content:center;width:18px;height:18px;margin-left:6px;padding:0;border:1.5px solid var(--fd);border-radius:50%;background:transparent;color:var(--fd);font:italic 700 12px/1 Georgia,serif;cursor:help;vertical-align:middle}
 button.i::after{content:"";position:absolute;inset:-9px}
-button.i:hover,button.i:focus-visible{background:var(--fd);color:#fff;outline:none}
-.hero button.i{border-color:#fff;color:#fff}
-.hero button.i:hover,.hero button.i:focus-visible{background:#fff;color:var(--fd)}
+button.i:hover,button.i:focus-visible{background:var(--fd);color:var(--on);outline:none}
+.hero button.i{border-color:var(--on);color:var(--on)}
+.hero button.i:hover,.hero button.i:focus-visible{background:var(--on);color:var(--fd)}
 .tiptext{display:none}
 #tipbox{position:fixed;z-index:50;max-width:290px;background:#16323b;color:#fff;font-size:13px;line-height:1.45;padding:10px 12px;border-radius:8px;box-shadow:0 6px 20px rgba(0,0,0,.25);display:none;pointer-events:none}
-#chatfab{position:fixed;right:18px;bottom:18px;z-index:60;display:inline-flex;align-items:center;gap:8px;padding:12px 18px;border:0;border-radius:28px;background:var(--fd);color:#fff;font:inherit;font-weight:600;font-size:15px;box-shadow:0 6px 18px rgba(0,0,0,.28);cursor:pointer}
+#chatfab{position:fixed;right:18px;bottom:18px;z-index:60;display:inline-flex;align-items:center;gap:8px;padding:12px 18px;border:0;border-radius:28px;background:var(--fd);color:var(--on);font:inherit;font-weight:600;font-size:15px;box-shadow:0 6px 18px rgba(0,0,0,.28);cursor:pointer}
 #chatfab:hover{filter:brightness(1.1)}
-#chatfab:focus-visible,#cclose:focus-visible{outline:2px solid #fff;outline-offset:2px;box-shadow:0 0 0 4px var(--fd)}
-#chatpanel{position:fixed;right:18px;bottom:78px;z-index:60;width:min(380px,calc(100vw - 24px));max-height:min(560px,calc(100vh - 100px));display:flex;flex-direction:column;background:#fff;border:1px solid var(--line);border-radius:14px;box-shadow:0 12px 36px rgba(0,0,0,.28);overflow:hidden}
+#chatfab:focus-visible,#cclose:focus-visible{outline:2px solid var(--on);outline-offset:2px;box-shadow:0 0 0 4px var(--fd)}
+#chatpanel{position:fixed;right:18px;bottom:78px;z-index:60;width:min(380px,calc(100vw - 24px));max-height:min(560px,calc(100vh - 100px));display:flex;flex-direction:column;background:var(--panel);border:1px solid var(--line);border-radius:14px;box-shadow:0 12px 36px rgba(0,0,0,.28);overflow:hidden}
 #chatpanel[hidden]{display:none}
 .cnote{flex:none;font-size:11.5px;color:var(--mute);margin:0;padding:0 12px 10px}
 @media(max-width:640px){#chatfab span{display:none}#chatfab{padding:14px}}
-.chead{flex:none;display:flex;align-items:center;gap:10px;background:var(--fd);color:#fff;padding:12px 14px}
+.chead{flex:none;display:flex;align-items:center;gap:10px;background:var(--fd);color:var(--on);padding:12px 14px}
 .chead .ct{flex:1;min-width:0}
 .chead .ct b{display:block;font-size:15px}
 .chead .ct small{display:flex;align-items:center;gap:6px;font-size:12px;opacity:.9}
 .dot{width:8px;height:8px;border-radius:50%;background:#5fd38d;display:inline-block}
-#cclose{border:0;background:none;color:#fff;font-size:26px;line-height:1;cursor:pointer;padding:0 4px}
-.cav{flex:none;width:28px;height:28px;border-radius:50%;background:var(--fd);color:#fff;display:inline-flex;align-items:center;justify-content:center;font:700 11px/1 Figtree,system-ui,sans-serif;letter-spacing:.3px}
-.cav.big{width:38px;height:38px;background:#fff;color:var(--fd);font-size:13px}
-#cmsg{display:flex;flex-direction:column;gap:12px;flex:1;overflow:auto;padding:14px 12px;background:#f6f9fa;scroll-behavior:smooth}
+#cclose{border:0;background:none;color:var(--on);font-size:26px;line-height:1;cursor:pointer;padding:0 4px}
+.cav{flex:none;width:28px;height:28px;border-radius:50%;background:var(--fd);color:var(--on);display:inline-flex;align-items:center;justify-content:center;font:700 11px/1 Figtree,system-ui,sans-serif;letter-spacing:.3px}
+.cav.big{width:38px;height:38px;background:var(--on);color:var(--fd);font-size:13px}
+#cmsg{display:flex;flex-direction:column;gap:12px;flex:1;overflow:auto;padding:14px 12px;background:var(--bg);scroll-behavior:smooth}
 .mrow{display:flex;gap:8px;align-items:flex-end;animation:mIn .22s ease-out}
 .mrow.me{justify-content:flex-end}
 .mrow .mb{display:flex;flex-direction:column;max-width:82%}
 .mrow.me .mb{align-items:flex-end}
 .bub{padding:9px 12px;font-size:14px;line-height:1.5;border-radius:14px;white-space:pre-wrap}
-.mrow.bot .bub{background:#fff;border:1px solid var(--line);border-bottom-left-radius:4px;color:var(--ink)}
-.mrow.me .bub{background:var(--fd);color:#fff;border-bottom-right-radius:4px}
+.mrow.bot .bub{background:var(--panel);border:1px solid var(--line);border-bottom-left-radius:4px;color:var(--ink)}
+.mrow.me .bub{background:var(--fd);color:var(--on);border-bottom-right-radius:4px}
 .mt{font-size:11px;color:var(--mute);margin:3px 4px 0}
 .typing{display:inline-flex;gap:4px;align-items:center;padding:12px 14px}
 .typing i{width:7px;height:7px;border-radius:50%;background:#8aa3ab;animation:tdot 1.1s infinite ease-in-out}
@@ -72,12 +76,40 @@ button.i:hover,button.i:focus-visible{background:var(--fd);color:#fff;outline:no
 #chatpanel:not([hidden]){animation:pIn .2s ease-out}
 @media(prefers-reduced-motion:reduce){.mrow,#chatpanel:not([hidden]){animation:none}.typing i{animation:none}}
 #cq{flex:none;display:flex;flex-wrap:wrap;gap:6px;max-height:150px;overflow-y:auto;padding:10px 12px;border-top:1px solid var(--line);scrollbar-width:thin}
-#cq button{flex:none;padding:7px 12px;border:1px solid var(--fd);border-radius:16px;background:#fff;color:var(--fd);font:inherit;font-size:13px;cursor:pointer;white-space:nowrap}
-#cq button.act{background:var(--fd);color:#fff}
+#cq button{flex:none;padding:7px 12px;border:1px solid var(--fd);border-radius:16px;background:var(--panel);color:var(--fd);font:inherit;font-size:13px;cursor:pointer;white-space:nowrap}
+#cq button.act{background:var(--fd);color:var(--on)}
 #cq button:hover{filter:brightness(.95)}
 #cq button:disabled{opacity:.55;cursor:default}
+.seg{display:flex;gap:0;border:1.5px solid var(--fd);border-radius:10px;overflow:hidden;margin:4px 0 14px}
+.seg button{flex:1;padding:11px 8px;border:0;background:var(--panel);color:var(--fd);font:inherit;font-weight:600;font-size:14px;cursor:pointer}
+.seg button[aria-pressed="true"]{background:var(--fd);color:var(--on)}
+.seg button:focus-visible{outline:2px solid var(--fd);outline-offset:-4px}
+.big-in{font-size:18px;font-weight:600}
+.echo{display:block;font-size:13px;color:var(--mute);margin-top:4px;min-height:1.2em}
+.toprow{display:flex;justify-content:space-between;align-items:baseline;gap:10px}
+.linkbtn{border:0;background:none;color:var(--fd);font:inherit;font-size:14px;font-weight:600;text-decoration:underline;cursor:pointer;padding:4px}
+.acts{display:flex;flex-wrap:wrap;gap:8px;margin:14px 0 4px}
+.acts button{padding:9px 14px;border:1px solid var(--fd);border-radius:8px;background:var(--panel);color:var(--fd);font:inherit;font-size:14px;font-weight:600;cursor:pointer}
+.acts button:hover{background:var(--fd);color:var(--on)}
+.pstat.soon{color:var(--warn)}
+#pmlink{color:var(--fd);font-weight:600}
+@page{margin:14mm}
+.printonly{display:none}
+#faq{margin-top:20px}
+#faq details{border-top:1px solid var(--line);padding:6px 0}
+#faq summary{cursor:pointer;font-weight:600;font-size:15px;padding:6px 0}
+#faq p{margin:2px 0 8px;font-size:14px;color:var(--mute)}
+.foot a{color:var(--fd)}
+@media print{
+ body{background:#fff;color:#000}
+ #chatfab,#chatpanel,#passbox,section[aria-label="Inputs"],.seg,.ctl,details.mini,details.more,#faq,.foot,.acts,.brand .sub,.sub,#resetin,button.i,#tipbox{display:none!important}
+ .grid{display:block}.card{border:0;padding:0;box-shadow:none;background:#fff}
+ .printonly{display:block;font-size:14px;margin:0 0 10px;color:#000}
+ .hero{background:#fff!important;color:#000!important;border:1px solid #000}.hero *{color:#000!important}
+ main{padding:0}
+}
 h2.top{margin-top:0;font-size:22px}
-.hero{background:var(--fd);color:#fff;border-radius:10px;padding:18px 20px;margin:6px 0 16px}
+.hero{background:var(--fd);color:var(--on);border-radius:10px;padding:18px 20px;margin:6px 0 16px}
 .hero span{display:block;font-size:14px;opacity:.9}
 .hero b{display:block;font-size:34px;line-height:1.2;margin:4px 0;font-family:Newsreader,Georgia,serif}
 .hero small{font-size:14px;opacity:.9}
@@ -165,10 +197,11 @@ h2{font:600 20px/1.2 Newsreader,Georgia,serif;margin:22px 0 8px}
 <body>
 <main>
 <div class="brand"><img src="../logo.jpg" alt="InvestMe Consultants" width="103" height="72"><h1>Sri Lanka FD and T-bill planner</h1></div>
-<p class="sub">Enter an amount and a tenure. See the best way to spread it across banks, Treasury bills and more.</p>
+<p class="sub">Enter your investment amount or your expected earning. See the best way to spread your money across banks, Treasury bills and more.</p>
 
 <section class="card pass" id="passbox" aria-label="Pass">
 <div class="pstat" id="pstat">Free preview</div>
+<p class="hint" id="pmanage" style="display:none"><a id="pmlink" href="#" target="_blank" rel="noopener">Manage or cancel your subscription</a></p>
 <p class="hint" id="phelp"></p>
 <div class="row" id="prow">
 <input id="pcode" type="text" placeholder="Paste your pass code" autocomplete="off" autocapitalize="off" spellcheck="false" aria-label="Pass code">
@@ -180,17 +213,14 @@ h2{font:600 20px/1.2 Newsreader,Georgia,serif;margin:22px 0 8px}
 <a class="btn ghost" id="buymail" href="#">Or email us</a>
 </div>
 <p class="hint" id="pmsg" role="status"></p>
+<details class="mini" id="lost" style="width:100%;text-align:center"><summary>Lost your code?</summary><p class="hint">Message us on WhatsApp or email with the email address you paid with, and we will send your code again.</p></details>
 <button class="btn ghost" id="pout" type="button" style="display:none;margin-top:8px">Remove code from this device</button>
 </section>
 
 <div class="grid">
 <section class="card" aria-label="Inputs">
-<label for="amt">Amount (LKR)</label>
-<input id="amt" type="number" min="100000" step="100000" value="10000000">
 <label for="risk">Risk profile</label>
 <select id="risk"><option value="conservative">Conservative</option><option value="balanced" selected>Balanced</option><option value="aggressive">Aggressive</option></select>
-<label for="mon">Tenure</label>
-<select id="mon"><option value="1">1 month</option><option value="3">3 months</option><option value="100d">100 days</option><option value="6">6 months</option><option value="200d">200 days</option><option value="9">9 months</option><option value="12" selected>12 months</option><option value="13">13 months</option><option value="15">15 months</option><option value="18">18 months</option><option value="24">24 months</option><option value="25">25 months</option><option value="30">30 months</option><option value="36">36 months</option><option value="48">48 months</option><option value="60">60 months</option></select>
 <details class="mini adv"><summary>Advanced settings</summary>
 <label for="tb">T-bill auction yield (% a year)<button class="i" type="button" aria-label="More information" data-src="tbhint">i</button></label>
 <input id="tb" type="number" step="0.01" value="9.95">
@@ -200,10 +230,10 @@ h2{font:600 20px/1.2 Newsreader,Georgia,serif;margin:22px 0 8px}
 <label for="wf">FD withholding tax (%)<button class="i" type="button" aria-label="More information" data-tip="T-bill interest is shown before tax, because no tax is withheld at source on Treasury bills. Confirm the FD tax rate with the Inland Revenue Department.">i</button></label>
 <input id="wf" type="number" step="0.5" value="10">
 </details>
-<button id="rf" type="button" style="margin-top:14px;width:100%;padding:9px;border:1px solid var(--fd);border-radius:6px;background:var(--fd);color:#fff;font:inherit;font-weight:600;cursor:pointer">Refresh live rates</button>
+<button id="rf" type="button" style="margin-top:14px;width:100%;padding:9px;border:1px solid var(--fd);border-radius:6px;background:var(--fd);color:var(--on);font:inherit;font-weight:600;cursor:pointer">Refresh live rates</button>
 <p class="hint" id="jmsg">Starting...</p>
 
-<label for="inst">View rates for</label>
+<label for="inst">View live rates for<button class="i" type="button" aria-label="More information" data-tip="Rates update about every hour with a pass, read from the bank, finance company and dealer websites. Without a pass you see saved snapshot rates, which may be old.">i</button></label>
 <select id="inst"><option value="bank" selected>Banks</option><option value="fin">Finance companies</option><option value="ut">Authorised Primary Dealers (unit trusts)</option></select>
 <p class="hint" id="finnote" style="display:none">Finance companies are not banks. Check each company’s credit rating and deposit insurance cover before depositing.</p>
 </section>
@@ -213,12 +243,20 @@ h2{font:600 20px/1.2 Newsreader,Georgia,serif;margin:22px 0 8px}
 <p class="note">Unit trust returns are not fixed and are not guaranteed. They can rise or fall, the money is not covered by deposit insurance, and past returns do not promise future returns. Each dealer states its return on its own basis (for example a 30-day annualised return or a year-to-date return), so the figures are not like for like with an FD AER or with each other. The tax on unit trust income is not worked out here, so check it before investing. Read the fund's fact sheet first. This is not financial advice.</p>
 </section>
 <section class="card" aria-live="polite">
-<h2 class="top">Your best plan</h2>
+<div class="printonly" id="pinfo"></div>
+<div class="toprow"><h2 class="top">Your best plan</h2><button type="button" id="resetin" class="linkbtn">Start again</button></div>
+<div class="seg" role="group" aria-label="What do you want to enter?">
+<button type="button" id="g_earn" aria-pressed="true">My investment amount</button>
+<button type="button" id="g_target" aria-pressed="false">My expected earning</button>
+</div>
+<select id="goal" class="hidden-risk" aria-hidden="true" tabindex="-1"><option value="earn" selected>earn</option><option value="target">target</option></select>
 <div class="ctl">
-<div><label for="goal">What do you want to work out?<button class="i" type="button" aria-label="More information" data-tip="Choose “How much I will earn” to see the interest on an amount you have. Choose “How much to invest for a target” to find the amount that earns the interest you want.">i</button></label>
-<select id="goal"><option value="earn" selected>How much I will earn</option><option value="target">How much to invest for a target</option></select></div>
-<div id="tgtbox" style="display:none"><label for="target">Interest I want over the period (LKR)<button class="i" type="button" aria-label="More information" data-tip="Uses the risk level you chose at the highest return it allows, so you invest as little as possible. The amount box on the left is filled in for you.">i</button></label>
-<input id="target" type="number" min="1000" step="10000" value="1000000"></div>
+<div id="amtbox"><label for="amt">Investment amount (LKR)<button class="i" type="button" aria-label="More information" data-tip="The total you want to invest, in Sri Lankan rupees. The plan shows the interest it should earn.">i</button></label>
+<input id="amt" class="big-in" type="text" inputmode="numeric" autocomplete="off" value="10,000,000"><span class="echo" id="aecho"></span></div>
+<div id="tgtbox" style="display:none"><label for="target">Expected earning over the period (LKR)<button class="i" type="button" aria-label="More information" data-tip="The interest you expect to earn over the period you choose. The plan works out how much you need to invest, using the risk level you chose at the highest return it allows.">i</button></label>
+<input id="target" class="big-in" type="text" inputmode="numeric" autocomplete="off" value="1,000,000"><span class="echo" id="techo"></span></div>
+<div><label for="mon">For how long?</label>
+<select id="mon"><option value="1">1 month</option><option value="3">3 months</option><option value="100d">100 days</option><option value="6">6 months</option><option value="200d">200 days</option><option value="9">9 months</option><option value="12" selected>12 months</option><option value="13">13 months</option><option value="15">15 months</option><option value="18">18 months</option><option value="24">24 months</option><option value="25">25 months</option><option value="30">30 months</option><option value="36">36 months</option><option value="48">48 months</option><option value="60">60 months</option></select></div>
 <div><label for="aprof">How much risk suits you?<button class="i" type="button" aria-label="More information" data-tip="Lowest risk: banks and Treasury bills only. Balanced: adds finance companies rated A- or better (up to 30%) and a little unit trust (up to 10%). Higher return: allows finance companies rated BBB- or better (up to 40%) and unit trusts (up to 25%). Fixed deposits only: banks and finance companies, with no Treasury bills or unit trusts. Finance companies and unit trusts need a pass.">i</button></label>
 <select id="aprof"><option value="conservative">Lowest risk</option><option value="balanced" selected>Balanced</option><option value="aggressive">Higher return</option><option value="fdonly">Fixed deposits only</option></select></div>
 <div><label for="liq">Might you need some of it early?<button class="i" type="button" aria-label="More information" data-tip="Money you may need before the end is kept in 1 to 3 month deposits, short Treasury bills or unit trusts, so it comes back sooner. This usually earns a little less. It only applies when your tenure is longer than about 3 months.">i</button></label>
@@ -245,7 +283,16 @@ h2{font:600 20px/1.2 Newsreader,Georgia,serif;margin:22px 0 8px}
 </details>
 </section>
 </div>
-<footer class="foot">© 2026 InvestMe Consultants. All rights reserved. Pass codes are for one person and may not be shared or resold.</footer>
+<section class="card" id="faq" aria-label="Questions and answers">
+<h2 class="top" style="font-size:20px">Questions and answers</h2>
+<details><summary>What does this planner do?</summary><p>It compares fixed deposit, Treasury bill and unit trust rates in Sri Lanka and shows a way to spread your money for the highest return from today’s published rates, within the risk level you choose. Professional rate terminals cost thousands a year, so this puts the same kind of comparison in one place for individuals. It is information, not financial advice.</p></details>
+<details><summary>What do I get with a pass?</summary><p>Live rates for all banks, finance companies and unit trusts, refreshed about every hour, plus the latest weekly Treasury bill auction. A pass lasts 2 months and renews until you cancel.</p></details>
+<details><summary>How do I cancel?</summary><p>Once your pass is active, use “Manage or cancel your subscription” in the pass box at the top. Your pass stays active until the end of the period you paid for.</p></details>
+<details><summary>Can I use my pass on another phone?</summary><p>A pass works on one device at a time. To move it to a new device, email us and we will help.</p></details>
+<details><summary>Where do the rates come from?</summary><p>Directly from the official websites of each bank and finance company and from Central Bank Treasury bill auctions, collected in one place and refreshed about every hour. A provider may quote a different rate when you apply, so always confirm before you deposit.</p></details>
+<details><summary>Is my money covered?</summary><p>Fixed deposits in licensed banks and finance companies are covered up to Rs. 1,100,000 per depositor per institution. Treasury bills are government securities. Unit trusts are not covered by deposit insurance and their returns are not fixed.</p></details>
+</section>
+<footer class="foot">© 2026 InvestMe Consultants. All rights reserved. The planner, its code, text and design may not be copied or resold. Pass codes are for one person and may not be shared or resold.<br><a href="terms.html">Terms and disclaimer</a> · <a href="#faq">Questions</a> · <a href="mailto:info@investmeconsultants.com">info@investmeconsultants.com</a></footer>
 </main>
 <button id="chatfab" type="button" aria-expanded="false" aria-controls="chatpanel"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12a8 8 0 0 1-11.6 7.1L4 20l1-4.6A8 8 0 1 1 21 12z"/></svg><span>Ask a question</span></button>
 <div id="chatpanel" role="dialog" aria-label="Ask about your plan" hidden>
@@ -273,7 +320,7 @@ const BASE={conservative:.4,balanced:.5,aggressive:.6};
 const $=id=>document.getElementById(id);
 const f0=n=>Math.round(n).toLocaleString("en-LK");
 const pc=n=>n.toFixed(2)+"%";
-let SUBSCRIBE_URL="",SPECIAL=null,polling=null,lastMsg="Starting...",pass=null,pubKey=null,latest=0,PASS_API="";
+let SUBSCRIBE_URL="",MANAGE_URL="",SPECIAL=null,polling=null,lastMsg="Starting...",pass=null,pubKey=null,latest=0,PASS_API="";
 function devId(){try{let d=localStorage.getItem("fd_device");if(!d||d.length<16){d=(crypto.randomUUID?crypto.randomUUID():String(Math.random()).slice(2)+String(Date.now())+"0000000000000000");localStorage.setItem("fd_device",d)}return d}catch(e){return "nostorage-"+navigator.userAgent.length+"-0000000000"}}
 async function claim(code){
   if(!PASS_API)return{ok:true};
@@ -314,6 +361,7 @@ function renderPass(){
     const days=Math.max(0,Math.ceil((pass.end-nowMs())/864e5));
     st.textContent="Pass active for "+pass.name+". Valid until "+pass.exp+" ("+days+" day"+(days===1?"":"s")+" left).";
     $("phelp").textContent="";
+    st.classList.toggle("soon",days<=7);if(days<=7)st.textContent+=" Your pass ends soon, so check your subscription.";
   }else{
     st.textContent="Free preview: saved snapshot rates and the top "+FREE_BANKS+" banks.";
     $("phelp").textContent=HELP_TEXT;
@@ -324,6 +372,8 @@ function renderPass(){
   $("buywa").href="https://wa.me/"+WA_NUMBER+"?text="+encodeURIComponent(BUY_TEXT);
   $("buymail").href="mailto:"+CONTACT_EMAIL+"?subject="+encodeURIComponent("2-month pass for the FD planner")+"&body="+encodeURIComponent(BUY_TEXT);
   $("pout").style.display=on?"":"none";
+  $("lost").style.display=on?"none":"";
+  $("pmanage").style.display=(on&&MANAGE_URL)?"":"none";if(MANAGE_URL)$("pmlink").href=MANAGE_URL;
   $("rf").style.display=on?"":"none";
 }
 function endPass(msg){pass=null;save("");initData();lastMsg="Free preview. These are saved snapshot rates, not live.";renderPass();$("pmsg").textContent=msg||"";run()}
@@ -388,8 +438,9 @@ function run(){
   applyTB();
   if(KIND==="ut"){renderUT();return}
     if(KIND==="fin"){buildFin();$("finnote").textContent="Finance companies are not banks. Check each company’s credit rating and deposit insurance cover (Rs. 1,100,000 per depositor per company) before depositing. "+finMsg()}
+  echoAmt("amt","aecho");echoAmt("target","techo");
   try{solveGoal()}catch(e){window._goal=null;try{$("amt").readOnly=false}catch(_){}}
-  const amt=+$("amt").value||0,risk=$("risk").value,m=$("mon").value;
+  const amt=num("amt"),risk=$("risk").value,m=$("mon").value;
   const tb=Math.max(0,(+$("tb").value||0)-tbMargin()),wf=(+$("wf").value||0)/100,wt=0;
   const t=yearsOf(m),pt=periodText(m);
   const all=NAMES.map(n=>{const g=get(n,m),d=(KIND==="fin"?FDATA:DATA)[n],rr=d.rates&&d.rates[m];
@@ -419,6 +470,7 @@ function run(){
   $("split").innerHTML=h;
   if(n<need)$("split").insertAdjacentHTML("afterend",'<p class="warn">'+(pass?(KIND==="fin"?"More companies are needed":"More banks are needed")+" to keep every deposit under the insured limit.":"Unlock all banks with a pass to spread this amount and keep every deposit under the insured limit.")+'</p>');}
   if(rows.length)renderRank(amt,t,pt,wf,tb,rows,risk);
+  saveInputs();
   try{renderAlloc(amt,m,wf,KIND==="bank"?(window._std||0):0)}catch(e){window._A=null;$("aout").innerHTML='<p class="warn">The plan could not be worked out just now. Please refresh the rates or change the amount and try again.</p>';if(window.console)console.error(e)}
   const ordered=pass?[...rows,...all.filter(x=>x.rate==null)]:rows;
   $("rates").innerHTML='<tr><th>'+(KIND==="fin"?"Company":"Bank")+'</th><th>AER (% a year)</th><th>Status</th></tr>'+ordered.map(x=>'<tr><td>'+x.n+'</td><td>'+(x.rate!=null?'<input type="number" step="0.05" value="'+(x.basis==="nominal"?+x.aer.toFixed(2):x.rate)+'" data-b="'+x.n.replace(/"/g,"")+'" aria-label="'+x.n+' rate">':'-')+'</td><td'+(x.rate==null?' class="warn"':'')+'>'+(x.basis==="nominal"?x.status.replace("nominal","AER"):x.status)+'</td></tr>').join("")+(pass||NAMES.length<=FREE_BANKS?"":'<tr class="locked"><td colspan="3">'+(NAMES.length-FREE_BANKS)+(KIND==="fin"?' more companies are':' more banks and live hourly rates are')+' unlocked with a pass.</td></tr>');
@@ -556,10 +608,10 @@ function allowNow(){return{bank:$("a_bank").checked,fc:$("a_fc").checked,tb:$("a
 function estFor(A,m,wf){const p=allocate(A,$("aprof").value,m,wf,+$("liq").value||0,allowNow());return p.lines.reduce((s,l)=>s+(l.int||0),0)}
 function solveGoal(){
   const on=$("goal").value==="target";
-  $("tgtbox").style.display=on?"":"none";
+  $("tgtbox").style.display=on?"":"none";$("amtbox").style.display=on?"none":"";$("g_earn").setAttribute("aria-pressed",String(!on));$("g_target").setAttribute("aria-pressed",String(on));
   $("amt").readOnly=on;window._goal=null;
   if(!on)return;
-  const T=+$("target").value||0,m=$("mon").value,wf=(+$("wf").value||0)/100;
+  const T=num("target"),m=$("mon").value,wf=(+$("wf").value||0)/100;
   if(T<=0){window._goal={err:"Enter the interest you want to earn."};return}
   let lo=0,hi=1e6,n=0;
   while(estFor(hi,m,wf)<T&&n++<40)hi*=2;
@@ -567,7 +619,55 @@ function solveGoal(){
   for(let i=0;i<50;i++){const mid=(lo+hi)/2;if(estFor(mid,m,wf)>=T)hi=mid;else lo=mid}
   let A=Math.ceil(hi/1000)*1000;
   while(estFor(A,m,wf)<T)A+=1000;
-  $("amt").value=A;window._goal={T,A};
+  $("amt").value=A.toLocaleString("en-US");window._goal={T,A};
+}
+function num(id){return Number(String($(id).value).replace(/[^0-9]/g,""))||0}
+function fmtInput(el){
+  const raw=el.value,caret=el.selectionStart==null?raw.length:el.selectionStart;
+  const before=raw.slice(0,caret).replace(/[^0-9]/g,"").length;
+  const d=raw.replace(/[^0-9]/g,"").replace(/^0+(?=\d)/,"");
+  const out=d?Number(d).toLocaleString("en-US"):"";
+  if(out===raw)return;
+  el.value=out;
+  let pos=0,c=0;while(pos<out.length&&c<before){if(/\d/.test(out[pos]))c++;pos++}
+  try{el.setSelectionRange(pos,pos)}catch(e){}
+}
+
+function planText(){
+  const A=window._A;if(!A)return"";
+  const rows=A.p.lines.map(l=>"- "+l.it.name+" ("+l.it.label+", "+l.it.term+"): LKR "+f0(l.amt)+" at "+pc(l.it.y)+" a year").join("\n");
+  return "My plan from the InvestMe FD and T-bill planner\n\nAmount: LKR "+f0(A.sum)+" for "+A.pt+"\nEstimated interest: LKR "+f0(A.est)+" (about "+pc(A.blend)+" a year)\n\n"+rows+"\n\nInformation only, not financial advice. Confirm every rate with the bank or company before you deposit.\nhttps://planner.investmeconsultants.com";
+}
+document.addEventListener("click",e=>{
+  const b=e.target.closest&&e.target.closest("button[data-act]");if(!b)return;
+  const a=b.dataset.act,t=planText();if(!t&&a!=="print")return;
+  if(a==="print")window.print();
+  else if(a==="wa")window.open("https://wa.me/?text="+encodeURIComponent(t),"_blank","noopener");
+  else if(a==="mail")location.href="mailto:?subject="+encodeURIComponent("My FD and T-bill plan")+"&body="+encodeURIComponent(t);
+});
+/* remember inputs on this device */
+const SAVE_KEY="fd_v2_inputs",SAVE_IDS=["amt","target","mon","aprof","liq","goal"];
+function saveInputs(){try{const o={};SAVE_IDS.forEach(i=>o[i]=$(i).value);localStorage.setItem(SAVE_KEY,JSON.stringify(o))}catch(e){}}
+function loadInputs(){try{const o=JSON.parse(localStorage.getItem(SAVE_KEY)||"null");if(!o)return;SAVE_IDS.forEach(i=>{if(o[i]!=null&&$(i)){$(i).value=o[i];if($(i).value!==String(o[i])&&i!=="amt"&&i!=="target")$(i).selectedIndex=0}});$("risk").value=$("aprof").value==="fdonly"?"conservative":$("aprof").value}catch(e){}}
+function resetInputs(){
+  try{localStorage.removeItem(SAVE_KEY)}catch(e){}
+  $("amt").value="10,000,000";$("target").value="1,000,000";$("mon").value="12";$("aprof").value="balanced";$("risk").value="balanced";$("liq").value="0";$("goal").value="earn";
+  ["a_bank","a_fc","a_tb","a_ut"].forEach(i=>$(i).checked=true);
+  run();
+}
+$("resetin").onclick=resetInputs;
+function echoAmt(id,out){
+  const v=num(id);
+  const w=v>=1e9?(Math.round(v/1e7)/100)+" billion":v>=1e6?(Math.round(v/1e4)/100)+" million":v>=1e3?(Math.round(v/10)/100)+" thousand":"";
+  $(out).textContent=v>0?"LKR "+f0(v)+(w?" ("+w+")":""):"";
+}
+$("g_earn").onclick=()=>{$("goal").value="earn";run()};
+$("g_target").onclick=()=>{$("goal").value="target";run()};
+function ratesAgo(){
+  if(!pass)return" · Saved snapshot rates, not live";
+  const t=window.RATES_AT;if(!t||isNaN(t))return"";
+  const m=Math.max(0,Math.round((Date.now()-t)/6e4));
+  return" · Rates updated "+(m<1?"just now":m<60?m+" min ago":m<48*60?Math.round(m/60)+" hours ago":t.toLocaleDateString("en-GB",{day:"numeric",month:"short"}));
 }
 function renderAlloc(amt,m,wf,stdBlend){
   const box=$("aout");
@@ -585,13 +685,12 @@ function renderAlloc(amt,m,wf,stdBlend){
   const rows=Object.values(mg).sort((a,b)=>b.amt-a.amt);
   const G=window._goal;
   const RT=tipBtn('Rates used: '+lastMsg+' Interest assumes each deposit is held to the end of its term. Fixed deposit interest is after withholding tax; Treasury bill and unit trust returns are before tax.');
-  let h=(G&&G.A)?'<div class="hero"><span>To earn about LKR '+f0(G.T)+' in '+pt+', invest'+RT+'</span><b>LKR '+f0(sum)+'</b><small>Estimated interest LKR '+f0(est)+', about '+pc(blend)+' a year</small></div><div class="alloc">':'<div class="hero"><span>Estimated interest over '+pt+RT+'</span><b>LKR '+f0(est)+'</b><small>About '+pc(blend)+' a year on LKR '+f0(sum)+'</small></div><div class="alloc">';
+  let h=(G&&G.A)?'<div class="hero"><span>To earn about LKR '+f0(G.T)+' in '+pt+', invest'+RT+'</span><b>LKR '+f0(sum)+'</b><small>Estimated interest LKR '+f0(est)+', about '+pc(blend)+' a year'+ratesAgo()+'</small></div><div class="alloc">':'<div class="hero"><span>Estimated interest over '+pt+RT+'</span><b>LKR '+f0(est)+'</b><small>About '+pc(blend)+' a year on LKR '+f0(sum)+ratesAgo()+'</small></div><div class="alloc">';
   rows.forEach(l=>{
     const sh=Math.max(2,Math.round(l.amt/sum*100));
     h+='<div class="ar"><div class="an"><b>'+l.it.name+'</b><small>'+l.it.label+', '+l.it.term+(l.it.sleeve==="liq"?' · ready in 1 to 3 months':'')+(l.over?' · <span class="warn">over insured limit</span>':'')+'</small><i style="width:'+sh+'%"></i></div><div class="av"><b>'+f0(l.amt)+'</b><small>'+pc(l.it.y)+' a year</small></div></div>';
   });
   h+='</div>';
-  if(stdBlend>0){const d=blend-stdBlend;if(d>0.005)h+='<p class="hint">That is '+d.toFixed(2)+' points a year more than a simple bank and T-bill split.</p>'}
   const quiet=/not used|left out/;
   p.notes.filter(n=>!quiet.test(n)).forEach(n=>{h+='<p class="hint">'+n+'</p>'});
   const r=p.rule;let rules=r.name+" profile: banks";
@@ -601,7 +700,9 @@ function renderAlloc(amt,m,wf,stdBlend){
   rules+=". Each bank or company is held to the insured limit of Rs. "+f0(INSURED)+"."+(r.tb&&allow.tb?" Treasury bills need at least Rs. "+f0(MIN_TB)+" each.":"");
   if(p.liq>0)rules+=" Rs. "+f0(p.liq)+" is kept at 1 to 3 months in case you need it early.";
   h+='<details class="mini"><summary>How this was worked out</summary><p class="hint">'+rules+'</p>'+p.notes.filter(n=>quiet.test(n)).map(n=>'<p class="hint">'+n+'</p>').join("")+'<p class="note">Interest assumes each deposit is held to the end of its term, and the short part is renewed at today’s rates, which is not certain. Fixed deposit interest is after withholding tax; Treasury bill and unit trust returns are before tax. Unit trust returns are not fixed or guaranteed and are not covered by deposit insurance. This ranks options by return within the rules above, using the rates shown.</p></details>';
+  h+='<div class="acts"><button type="button" data-act="print">Save as PDF</button><button type="button" data-act="wa">Share on WhatsApp</button><button type="button" data-act="mail">Email this plan</button></div>';
   h+='<p class="note" style="margin-top:8px">Information only, not financial advice.</p>';
+  $("pinfo").textContent="Plan for LKR "+f0(sum)+" over "+pt+", "+({conservative:"lowest risk",balanced:"balanced",aggressive:"higher return",fdonly:"fixed deposits only"}[$("aprof").value])+" profile. Prepared "+new Date().toLocaleDateString("en-GB",{day:"numeric",month:"long",year:"numeric"})+".";
   box.innerHTML=h;
 }
 /* ---------- ready-made questions ---------- */
@@ -614,6 +715,8 @@ const CHAT_Q=[
  {k:"fc",q:"How safe are finance companies?"},
  {k:"tax",q:"What about tax?"},
  {k:"fresh",q:"How fresh are these rates?"},
+ {k:"confirm",q:"How do I confirm with the bank?"},
+ {k:"cancel",q:"How do I cancel my pass?"},
  {k:"short",q:"Keep 20% short",act:1},
  {k:"lower",q:"Lower the risk",act:1,main:1},
  {k:"higher",q:"Aim for a higher return",act:1},
@@ -643,6 +746,8 @@ function chatAnswer(k){
   case"ut":return ut?"Unit trusts hold "+rs(ut)+" ("+pct(ut)+") here. Their return is not fixed or guaranteed, can rise or fall, and the money is not covered by deposit insurance. Each dealer states its return on its own basis, so the figures are not like for like with FD rates. The profile caps unit trusts so a fall would only hit part of your money.":"No unit trusts are in this plan"+(A.p.rule.ut===0?" because the "+A.p.rule.name+" profile does not use them.":(pass?", for example because they are switched off above.":", because they need a pass."))+" When used, their return is not fixed or guaranteed and they are not covered by deposit insurance.";
   case"fc":return fc?"Finance companies hold "+rs(fc)+" ("+pct(fc)+"). They are not banks. The credit rating is shown beside each name, and the profile only uses companies rated "+A.p.rule.fcMin+" or better. A rating is an opinion, not a guarantee, and deposits are covered only up to "+rs(INSURED)+" per company.":"No finance companies are in this plan"+(A.p.rule.fc===0?" because the Conservative profile does not use them.":(pass?", for example because they are switched off above.":", because they need a pass."))+" When used, only well-rated companies are allowed, and each is limited to "+rs(INSURED)+".";
   case"tax":return"Fixed deposit returns are shown after "+Math.round((+$("wf").value||0))+"% withholding tax. Treasury bill returns are shown before tax, because none is withheld at source. Unit trust returns are shown as the dealer states them, with tax not worked out. Confirm the rates with the Inland Revenue Department.";
+  case"confirm":return"Rates change and each provider sets its own terms, so confirm before you deposit. Ask the bank or company for the current rate for your tenure, whether it is quoted as AER or a nominal rate, the minimum amount, what happens if you withdraw early, and whether interest is paid at the end or monthly. You can use the amounts and terms in the plan above when you ask. The “Share on WhatsApp” and “Save as PDF” buttons under the plan help you take it with you.";
+  case"cancel":return"Once your pass is active, use “Manage or cancel your subscription” in the pass box at the top of the page. Your pass stays active until the end of the period you paid for. If you cannot see that link, email info@investmeconsultants.com and we will help.";
   case"fresh":return"Rates: "+lastMsg+" If you edited a rate or the T-bill yield, your figure is used.";
   }
   return"";
@@ -825,7 +930,7 @@ function mergeManual(){if(!MANUAL||!MANUAL.banks)return;Object.entries(MANUAL.ba
 function apply(s,mode){
   Object.entries(s.banks||{}).forEach(([n,b])=>{if(!DATA[n])return;DATA[n]={rates:b.rates||{},error:b.error,stale:b.stale,read_at:b.read_at};});
   if(mode==="static"){
-    const t=new Date(s.fetched_at),hrs=(Date.now()-t)/36e5;
+    const t=new Date(s.fetched_at),hrs=(Date.now()-t)/36e5;window.RATES_AT=t;
     if(!isNaN(t))latest=Math.max(latest,t.getTime());
     lastMsg="Rates read automatically on "+t.toLocaleString()+" (updated about every hour)."+(hrs>6?" These rates are more than 6 hours old, so check the update job.":"");
     return}
@@ -844,6 +949,7 @@ async function poll(force){
 }
 $("mon").addEventListener("input",()=>{TBEDIT=false});
 $("tb").addEventListener("input",()=>{TBEDIT=true});
+["amt","target"].forEach(id=>$(id).addEventListener("input",()=>fmtInput($(id))));
 ["amt","risk","mon","tb","tbm","wf"].forEach(id=>$(id).addEventListener("input",run));
 $("inst").addEventListener("change",()=>{KIND=$("inst").value;NAMES=KIND==="fin"?FIN_NAMES:BANK_NAMES;setMode();run()});
 $("rf").addEventListener("click",()=>poll(true));
@@ -886,10 +992,10 @@ function tipBtn(t){return '<button class="i" type="button" aria-label="More info
 })();
 buildChat();
 (async function start(){
-  renderPass();run();
+  loadInputs();renderPass();run();
   await loadFin();setInterval(()=>{if(pass){loadFin().then(run);const c=stored();if(c)claim(c).then(x=>{if(x.ok===false)endPass(x.msg)})}},36e5);
   try{const r=await fetch("../pass_public.json?t="+Date.now());if(r.ok)pubKey=await r.json()}catch(e){}
-  try{const r=await fetch("pass_server.json?t="+Date.now());if(r.ok){const j=await r.json();PASS_API=String(j.url||"");SUBSCRIBE_URL=String(j.subscribe||"")}}catch(e){}
+  try{const r=await fetch("pass_server.json?t="+Date.now());if(r.ok){const j=await r.json();PASS_API=String(j.url||"");SUBSCRIBE_URL=String(j.subscribe||"");MANAGE_URL=String(j.manage||"")}}catch(e){}
   const c=stored();
   if(c)await tryCode(c,true);
   try{ /* the thank-you page links here with the new code in the address */
