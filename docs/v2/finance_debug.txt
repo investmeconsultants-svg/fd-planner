@@ -18,9 +18,11 @@
        row: Period | Monthly | Annually | Maturity
        row: Months | Simple | AER | Simple | AER | Simple | AER
        row: 1 | 7.72% | 8.00% | - | - | 7.72% | 8.00%
-== Central Finance == FAILED, kept old read: No usable rates table found
-   page title: Error 403; visible text 251 characters; start: Error 403 Web Page Blocked URL: cf.lk/interest-rates/ Client IP: 52.176.36.245 Attack ID: 20000009 Message ID: 000000000000 What happened? The page cannot be di
-   no table matched heading 'cf term' (0 tables on the page)
+== Central Finance == ok, 8 tenures
+   nominal read for 8 of 8 tenures
+       row: Period | Amount | Monthly | A.E.R. | Maturity | A.E.R.
+       row: 9 MONTHS | RS.5,000 & OVER | 8.00% | 8.30% | 10.00% | 10.12%
+       row: 12 MONTHS | RS.5,000 & OVER | 10.75% | 11.30% | 11.50% | 11.50%
 == Dialog Finance == FAILED, kept old read: No usable rates table found
    page title: 403 Forbidden; visible text 13 characters; start: 403 Forbidden
    no table matched heading 'non-senior' (0 tables on the page)
