@@ -14,7 +14,7 @@
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="FD planner">
-<title>Sri Lanka FD and T-bill planner</title>
+<title>InvestMe Fixed Income Planner</title>
 <link href="https://fonts.googleapis.com/css2?family=Newsreader:opsz,wght@6..72,500;6..72,600&family=Figtree:wght@400;500;600&display=swap" rel="stylesheet">
 <style>
 :root{--bg:#eef2f3;--panel:#fff;--ink:#0f2a37;--mute:#5b7280;--line:#d4dde1;--fd:#0f5e73;--tb:#d9992b;--warn:#b4492f;--ok:#2f7d5a;--on:#fff;--c-bank:#0f5e73;--c-fc:#b8903f;--c-tb:#3d8a5a;--c-ut:#7a68c0;--track:#e3e9ec;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
@@ -248,7 +248,7 @@ h2{font:600 20px/1.2 Newsreader,Georgia,serif;margin:22px 0 8px}
 </head>
 <body>
 <main>
-<div class="brand"><img src="../logo.jpg" alt="InvestMe Consultants" width="103" height="72"><h1>Sri Lanka FD and T-bill planner</h1></div>
+<div class="brand"><img src="../logo.jpg" alt="InvestMe Consultants" width="103" height="72"><h1>InvestMe Fixed Income Planner</h1></div>
 <p class="sub">Enter your investment amount or your expected earning. See the best way to spread your money across banks, Treasury bills and more.</p>
 
 <section class="card pass" id="passbox" aria-label="Pass">
@@ -362,7 +362,7 @@ const INSURED=1100000;
 const FREE_BANKS=3;
 const HELP_TEXT="One 2-month pass unlocks live rates for all banks, finance companies and unit trusts. To buy one, subscribe by card below, or message us on WhatsApp or email info@investmeconsultants.com and we will send the price and how to pay.";
 const WA_NUMBER="447835840210",CONTACT_EMAIL="info@investmeconsultants.com";
-const BUY_TEXT="Hello InvestMe Consultants, I would like to buy a 2-month pass for the Sri Lanka FD and T-bill planner. Please send me the price and how to pay.";
+const BUY_TEXT="Hello InvestMe Consultants, I would like to buy a 2-month pass for the InvestMe Fixed Income Planner. Please send me the price and how to pay.";
 const STORE_KEY="fd_pass_code";
 const BANK_NAMES=["People's Bank", "NSB", "Commercial Bank", "HNB", "Sampath", "NDB", "DFCC", "Seylan", "Nations Trust", "Pan Asia", "Union Bank", "Cargills Bank", "SDB", "RDB"];
 let NAMES=BANK_NAMES,KIND="bank",FIN=null,FLIVE=null,FIN_NAMES=[],FDATA={};
@@ -426,7 +426,7 @@ function renderPass(){
   $("buy").style.display=on?"none":"flex";
   $("buysub").style.display=(!on&&SUBSCRIBE_URL)?"":"none";if(SUBSCRIBE_URL)$("buysub").href=SUBSCRIBE_URL;
   $("buywa").href="https://wa.me/"+WA_NUMBER+"?text="+encodeURIComponent(BUY_TEXT);
-  $("buymail").href="mailto:"+CONTACT_EMAIL+"?subject="+encodeURIComponent("2-month pass for the FD planner")+"&body="+encodeURIComponent(BUY_TEXT);
+  $("buymail").href="mailto:"+CONTACT_EMAIL+"?subject="+encodeURIComponent("2-month pass for the InvestMe Fixed Income Planner")+"&body="+encodeURIComponent(BUY_TEXT);
   $("pout").style.display=on?"":"none";
   $("lost").style.display=on?"none":"";
   $("pmanage").style.display=(on&&MANAGE_URL)?"":"none";if(MANAGE_URL)$("pmlink").href=MANAGE_URL;
@@ -734,7 +734,7 @@ function planText(){
   const A=window._A;if(!A)return"";
   const mg={};A.p.lines.forEach(l=>{const k=l.it.name+"|"+l.it.term+"|"+l.it.sleeve;if(!mg[k])mg[k]={it:l.it,amt:0,int:0};mg[k].amt+=l.amt;mg[k].int+=l.int});
   const rows=Object.values(mg).sort((a,b)=>b.amt-a.amt).map(l=>"- "+l.it.name+" ("+l.it.label+(l.it.term!=="No fixed term"?", "+l.it.term:"")+"): LKR "+f0(l.amt)+", interest LKR "+f0(l.int/(1-Math.min(.99,(l.it.kind==="tb"?(+$("wt").value||0):(+$("wf").value||0))/100)))+", tax LKR "+f0(l.int/(1-Math.min(.99,(l.it.kind==="tb"?(+$("wt").value||0):(+$("wf").value||0))/100))-l.int)+", net interest LKR "+f0(l.int)+", AER "+(l.it.aer!=null?pc(l.it.aer):"n/a")+", "+(l.it.kind==="tb"?"yield":"nominal")+" "+(l.it.nom!=null?pc(l.it.nom):"n/a")).join("\n");
-  return "My plan from the InvestMe FD and T-bill planner\n\nTotal amount: LKR "+f0(A.sum)+" for "+A.pt+" ("+A.p.rule.name+")\nNet interest after tax: LKR "+f0(A.est)+" (about "+pc(A.blend)+" a year)\n\nRecommended institutions:\n"+rows+"\n\nInformation only, not financial advice. Confirm every rate with the bank or company before you deposit.\nhttps://planner.investmeconsultants.com";
+  return "My plan from the InvestMe Fixed Income Planner\n\nTotal amount: LKR "+f0(A.sum)+" for "+A.pt+" ("+A.p.rule.name+")\nNet interest after tax: LKR "+f0(A.est)+" (about "+pc(A.blend)+" a year)\n\nRecommended institutions:\n"+rows+"\n\nInformation only, not financial advice. Confirm every rate with the bank or company before you deposit.\nhttps://planner.investmeconsultants.com";
 }
 document.addEventListener("click",e=>{
   const b=e.target.closest&&e.target.closest("button[data-act]");if(!b)return;
