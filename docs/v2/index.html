@@ -108,6 +108,66 @@ button.i:hover,button.i:focus-visible{background:var(--fd);color:var(--on);outli
  .hero{background:#fff!important;color:#000!important;border:1px solid #000}.hero *{color:#000!important}
  main{padding:0}
 }
+
+.hero .hh{display:flex;flex-wrap:wrap;gap:6px 36px}
+.hero .hh>div{min-width:0}
+h3.rec{font:600 22px/1.2 Newsreader,Georgia,serif;margin:6px 0 4px}
+.recsum{margin:0 0 10px;color:var(--mute);font-size:14.5px}
+table.rt,table.lv{width:100%;border-collapse:collapse;font-size:14px}
+table.rt th,table.lv th{text-align:left;font-weight:600;font-size:12.5px;color:var(--mute);padding:8px 8px 8px 0;border-bottom:2px solid var(--line);white-space:nowrap}
+table.rt td,table.lv td{padding:10px 8px 10px 0;border-bottom:1px solid var(--line);vertical-align:top}
+table.rt th.n,table.rt td.n{text-align:right;white-space:nowrap;padding-left:10px}
+table.rt td:first-child{min-width:170px}
+table.rt td small{display:block;color:var(--mute);font-size:12.5px;line-height:1.35;margin-top:2px}
+table.rt td small.why{font-style:italic}
+table.rt tfoot td{border-top:2px solid var(--ink);border-bottom:0;font-size:15px}
+table.lv tr.cur td{background:rgba(15,94,115,.08)}
+.lc{margin:14px 0 6px;padding:14px 16px;border:1px solid var(--line);border-radius:10px;background:#fff}
+.lc h4{margin:0 0 10px;font:600 16px/1.2 Newsreader,Georgia,serif;display:flex;justify-content:space-between;gap:8px;flex-wrap:wrap;align-items:baseline}
+.lc h4 small{font:400 12.5px Figtree,system-ui,sans-serif;color:var(--mute)}
+.lc .split{display:flex;height:22px;border-radius:6px;overflow:hidden;margin-bottom:8px}
+.lc .split i{display:block;min-width:2px}
+.lc .lg{display:flex;flex-wrap:wrap;gap:4px 14px;font-size:13px;margin-bottom:14px}
+.lc .lg span::before{content:"";display:inline-block;width:10px;height:10px;border-radius:2px;margin-right:5px;background:var(--c)}
+.lc .br{display:grid;grid-template-columns:minmax(90px,170px) 1fr 58px;gap:8px;align-items:center;font-size:13px;margin:5px 0}
+.lc .br .nm{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.lc .br .tr{background:#eef1f4;border-radius:4px;height:14px;overflow:hidden}
+.lc .br .tr i{display:block;height:100%;border-radius:4px;transition:width .6s}
+.lc .br b{text-align:right}
+@media print{.lc{break-inside:avoid}}
+.how2>summary{cursor:pointer;font-weight:600;color:var(--fd)}
+.how2{margin-top:14px;padding:10px 14px;border:1px solid var(--line);border-radius:10px;background:rgba(15,94,115,.04)}
+.how2 h3{margin:0 0 8px;font:600 19px/1.2 Newsreader,Georgia,serif}
+.how2 p{margin:6px 0;font-size:14.5px}
+.how2 ol.steps{margin:8px 0 12px 20px;padding:0;font-size:14.5px;display:grid;gap:6px}
+ul.mix{list-style:none;margin:6px 0 10px;padding:0;display:grid;gap:4px;font-size:14.5px}
+ul.mix li{display:flex;flex-wrap:wrap;gap:4px 12px;justify-content:space-between;border-bottom:1px dashed var(--line);padding:4px 0}
+ul.mix small{color:var(--mute);width:100%;font-size:12px}
+@container (max-width:720px){
+ table.rt thead{display:none}
+ table.rt,table.rt tbody,table.rt tfoot{display:block}
+ table.rt tr{display:grid;grid-template-columns:repeat(4,1fr);gap:6px 12px;padding:12px 0;border-bottom:1px solid var(--line)}
+ table.rt td{display:block;padding:0;border:0}
+ table.rt td:first-child{grid-column:1/-1}
+ table.rt td[colspan]{grid-column:span 2}
+ table.rt td.n{text-align:left}
+ table.rt td[data-l]:not(:first-child)::before{content:attr(data-l);display:block;font-size:11.5px;color:var(--mute)}
+ table.rt tfoot td{border-top:0}
+}
+@supports not (container-type:inline-size){@media(max-width:640px){
+ table.rt thead{display:none}
+ table.rt,table.rt tbody,table.rt tfoot{display:block}
+ table.rt tr{display:grid;grid-template-columns:repeat(4,1fr);gap:6px 12px;padding:12px 0;border-bottom:1px solid var(--line)}
+ table.rt td{display:block;padding:0;border:0}
+ table.rt td:first-child{grid-column:1/-1}
+ table.rt td[colspan]{grid-column:span 2}
+ table.rt td.n{text-align:left}
+ table.rt td[data-l]:not(:first-child)::before{content:attr(data-l);display:block;font-size:11.5px;color:var(--mute)}
+ table.rt tfoot td{border-top:0}
+}}
+#aout{container-type:inline-size}
+@container (max-width:460px){table.rt tr{grid-template-columns:1fr 1fr}}
+@media print{.how2{display:block;border:1px solid #999;background:#fff;break-inside:avoid}table.rt{page-break-inside:auto}}
 h2.top{margin-top:0;font-size:22px}
 .hero{background:var(--fd);color:var(--on);border-radius:10px;padding:18px 20px;margin:6px 0 16px}
 .hero span{display:block;font-size:14px;opacity:.9}
@@ -124,7 +184,8 @@ h2.top{margin-top:0;font-size:22px}
 @media(max-width:640px){.ctl{grid-template-columns:1fr}}
 details.mini,details.more{margin-top:12px}
 details>summary{cursor:pointer;color:var(--fd);font-weight:600;font-size:14px;padding:4px 0}
-details.more{border-top:1px solid var(--line);padding-top:10px;margin-top:20px}
+details.more,.more{border-top:1px solid var(--line);padding-top:10px;margin-top:20px}
+.lrh{margin:0 0 8px;font:600 21px/1.2 Newsreader,Georgia,serif}
 label.ck{display:inline-block;font-weight:400;margin:0 14px 0 0}
 .hidden-risk{display:none!important}
 .chat{margin-top:18px;border-top:1px solid var(--line);padding-top:12px}
@@ -233,9 +294,6 @@ h2{font:600 20px/1.2 Newsreader,Georgia,serif;margin:22px 0 8px}
 <button id="rf" type="button" style="margin-top:14px;width:100%;padding:9px;border:1px solid var(--fd);border-radius:6px;background:var(--fd);color:var(--on);font:inherit;font-weight:600;cursor:pointer">Refresh live rates</button>
 <p class="hint" id="jmsg">Starting...</p>
 
-<label for="inst">View live rates for<button class="i" type="button" aria-label="More information" data-tip="Rates update about every hour with a pass, read from the bank, finance company and dealer websites. Without a pass you see saved snapshot rates, which may be old.">i</button></label>
-<select id="inst"><option value="bank" selected>Banks</option><option value="fin">Finance companies</option><option value="ut">Authorised Primary Dealers (unit trusts)</option></select>
-<p class="hint" id="finnote" style="display:none">Finance companies are not banks. Check each company’s credit rating and deposit insurance cover before depositing.</p>
 </section>
 <section class="card" id="utcard" style="display:none" aria-label="Unit trusts">
 <h2>Unit trust returns</h2>
@@ -257,15 +315,19 @@ h2{font:600 20px/1.2 Newsreader,Georgia,serif;margin:22px 0 8px}
 <input id="target" class="big-in" type="text" inputmode="numeric" autocomplete="off" value="1,000,000"><span class="echo" id="techo"></span></div>
 <div><label for="mon">For how long?</label>
 <select id="mon"><option value="1">1 month</option><option value="3">3 months</option><option value="100d">100 days</option><option value="6">6 months</option><option value="200d">200 days</option><option value="9">9 months</option><option value="12" selected>12 months</option><option value="13">13 months</option><option value="15">15 months</option><option value="18">18 months</option><option value="24">24 months</option><option value="25">25 months</option><option value="30">30 months</option><option value="36">36 months</option><option value="48">48 months</option><option value="60">60 months</option></select></div>
-<div><label for="aprof">How much risk suits you?<button class="i" type="button" aria-label="More information" data-tip="Lowest risk: banks and Treasury bills only. Balanced: adds finance companies rated A- or better (up to 30%) and a little unit trust (up to 10%). Higher return: allows finance companies rated BBB- or better (up to 40%) and unit trusts (up to 25%). Fixed deposits only: banks and finance companies, with no Treasury bills or unit trusts. Finance companies and unit trusts need a pass.">i</button></label>
-<select id="aprof"><option value="conservative">Lowest risk</option><option value="balanced" selected>Balanced</option><option value="aggressive">Higher return</option><option value="fdonly">Fixed deposits only</option></select></div>
-<div><label for="liq">Might you need some of it early?<button class="i" type="button" aria-label="More information" data-tip="Money you may need before the end is kept in 1 to 3 month deposits, short Treasury bills or unit trusts, so it comes back sooner. This usually earns a little less. It only applies when your tenure is longer than about 3 months.">i</button></label>
+<div><label for="aprof">How much risk suits you?<button class="i" type="button" aria-label="More information" data-tip="Low risk: banks (not development banks) and Treasury bills only. Medium risk: adds finance companies rated A- or better (up to 30%) and unit trusts (up to 10%). High risk: finance companies rated BBB- or better (up to 40%) and unit trusts (up to 25%). You can also choose one product only: fixed deposits, unit trusts or Treasury bills.">i</button></label>
+<select id="aprof"><optgroup label="By risk level"><option value="conservative">Low risk</option><option value="balanced" selected>Medium risk</option><option value="aggressive">High risk</option></optgroup><optgroup label="One product only"><option value="fdonly">Fixed deposits only</option><option value="utonly">Unit trusts only</option><option value="tbonly">Treasury bills only</option></optgroup></select></div>
+<div><label for="liq">Might you need some of it early?<button class="i" type="button" aria-label="More information" data-tip="Money you may need before the end is kept where it can come back sooner: unit trusts first, which can be sold at any time without a penalty, then 1 to 3 month deposits or short Treasury bills. This usually earns a little less. It only applies when your period is longer than about 3 months.">i</button></label>
 <select id="liq"><option value="0">No, I can wait to the end</option><option value="10">Yes, about 10%</option><option value="20">Yes, about 20%</option><option value="30">Yes, about 30%</option><option value="50">Yes, about half</option></select></div>
 </div>
 <details class="mini"><summary>Choose which products to use</summary>
 <p class="hint"><label class="ck"><input type="checkbox" id="a_bank" checked> Banks</label> <label class="ck"><input type="checkbox" id="a_tb" checked> Treasury bills</label> <label class="ck"><input type="checkbox" id="a_fc" checked> Finance companies</label> <label class="ck"><input type="checkbox" id="a_ut" checked> Unit trusts</label></p></details>
 <div id="aout"></div>
-<details class="more"><summary>See the rates used</summary>
+<div class="more" id="liverates"><h2 class="lrh">Live rates</h2>
+<label for="inst">View live rates for<button class="i" type="button" aria-label="More information" data-tip="Rates update about every hour with a pass, read from the bank, finance company and dealer websites. Without a pass you see saved snapshot rates, which may be old.">i</button></label>
+<select id="inst"><option value="bank" selected>Banks</option><option value="fin">Finance companies</option><option value="ut">Authorised Primary Dealers (unit trusts)</option></select>
+<p class="hint" id="finnote" style="display:none">Finance companies are not banks. Check each company’s credit rating and deposit insurance cover before depositing.</p>
+
 <div id="legacy" hidden>
 <div class="big" id="head"></div>
 <div class="bar" id="bar"></div>
@@ -277,15 +339,16 @@ h2{font:600 20px/1.2 Newsreader,Georgia,serif;margin:22px 0 8px}
 <div class="scroll"><table id="split"></table></div>
 </div>
 <p class="hint" id="longnote"></p>
-<h2 id="rh">Rates used (edit to update)</h2>
+<h2 id="rh">Today’s rates</h2>
 <div class="scroll"><table id="rates"></table></div>
 <p class="hint">Rates are shown as AER, the yearly rate after compounding.<button class="i" type="button" aria-label="More information" data-tip="Where a bank publishes an AER for the tenure, the AER is used; where only a nominal rate is published, the AER is worked out from it. Rows marked Snapshot are rates read from the bank pages earlier and are replaced as live reads finish. Nominal is the simple yearly rate that pays the same at maturity as the AER; it is the figure the bank or company publishes where one was read, otherwise it is worked out from the AER. Net interest is for the tenure you pick, paid at maturity, after withholding tax. Check any rate with the bank before depositing. Deposit insurance covers up to Rs. 1,100,000 per depositor per institution. This is an illustration, not financial advice.">i</button></p>
-</details>
+</div>
 </section>
 </div>
 <section class="card" id="faq" aria-label="Questions and answers">
 <h2 class="top" style="font-size:20px">Questions and answers</h2>
 <details><summary>What does this planner do?</summary><p>It compares fixed deposit, Treasury bill and unit trust rates in Sri Lanka and shows a way to spread your money for the highest return from today’s published rates, within the risk level you choose. Professional rate terminals cost thousands a year, so this puts the same kind of comparison in one place for individuals. It is information, not financial advice.</p></details>
+<details><summary>How does the planner decide how much goes where?</summary><p>You choose a risk setting: Low, Medium or High, or one product only. The setting decides which products are allowed. The planner then ranks the allowed options by interest after tax and fills from the top, never putting more than Rs. 1,100,000 in one bank or finance company, and never more than the setting allows in finance companies and unit trusts. Anything left goes to the next best option. The plan shows each institution, the amount, the interest, the AER and the nominal rate.</p></details>
 <details><summary>What do I get with a pass?</summary><p>Live rates for all banks, finance companies and unit trusts, refreshed about every hour, plus the latest weekly Treasury bill auction. A pass lasts 2 months and renews until you cancel.</p></details>
 <details><summary>How do I cancel?</summary><p>Once your pass is active, use “Manage or cancel your subscription” in the pass box at the top. Your pass stays active until the end of the period you paid for.</p></details>
 <details><summary>Can I use my pass on another phone?</summary><p>A pass works on one device at a time. To move it to a new device, email us and we will help.</p></details>
@@ -491,12 +554,16 @@ function utBest(){
 }
 /* ---------- best allocation (v2) ---------- */
 const MIN_TB=250000;
+const DEV_BANKS=["SDB","RDB"];
 const RISK_RULES={
-  conservative:{fc:0,ut:0,fcMin:"",tb:true,name:"Conservative",use:"banks and Treasury bills"},
-  balanced:{fc:.30,ut:.10,fcMin:"A-",tb:true,name:"Balanced"},
-  aggressive:{fc:.40,ut:.25,fcMin:"BBB-",tb:true,name:"Aggressive"},
-  fdonly:{fc:.40,ut:0,fcMin:"A-",tb:false,name:"FD only"}
+  conservative:{bank:true,noDev:true,tb:true,fc:0,ut:0,fcMin:"",name:"Low risk"},
+  balanced:{bank:true,tb:true,fc:.30,fcMin:"A-",ut:.10,name:"Medium risk"},
+  aggressive:{bank:true,tb:true,fc:.40,fcMin:"BBB-",ut:.25,name:"High risk"},
+  fdonly:{only:true,bank:true,tb:false,fc:.40,fcMin:"A-",ut:0,name:"Fixed deposits only"},
+  utonly:{only:true,bank:false,tb:false,fc:0,ut:1,name:"Unit trusts only"},
+  tbonly:{only:true,bank:false,tb:true,fc:0,ut:0,name:"Treasury bills only"}
 };
+function riskKey(v){return v==="utonly"?"aggressive":(v==="fdonly"||v==="tbonly")?"conservative":v}
 const RATING_ORDER=["AAA","AA+","AA","AA-","A+","A","A-","BBB+","BBB","BBB-","BB+","BB","BB-","B+","B","B-","CCC"];
 function ratingRank(txt){
   const m=String(txt||"").match(/(?:^|[^A-Za-z])(AAA|AA\+|AA-|AA|A\+|A-|A|BBB\+|BBB-|BBB|BB\+|BB-|BB|B\+|B-|B|CCC)(?![A-Za-z])/);
@@ -515,55 +582,64 @@ function utFunds(){
   ((UT&&UT.funds)||[]).forEach(f=>{
     const l=pass&&UTLIVE&&UTLIVE.funds&&UTLIVE.funds[f.dealer+"|"+f.name];
     const ret=(l&&l.return!=null)?l.return:f.return;
-    if(ret!=null)out.push({name:f.name+" ("+f.dealer+")",ret:+ret});
+    if(ret!=null)out.push({name:f.name+" ("+f.dealer+")",ret:+ret,basis:(l&&l.basis)||f.basis||"",asat:(l&&l.as_at)||f.as_at||""});
   });
   return out;
 }
-function allocate(amt,prof,m,wf,liqPct,allow){
+function allocate(amt,prof,m,wf,liqPct,allow0){
   const rule=RISK_RULES[prof]||RISK_RULES.balanced;
+  const allow=rule.only?{bank:!!rule.bank,fc:rule.fc>0,tb:!!rule.tb,ut:rule.ut>0}:allow0;
   const t=yearsOf(m);
   const total=Math.floor(amt/1000)*1000;
-  const sep=t>0.26;
+  const sep=t>0.26&&prof!=="utonly";
   const liq=sep?Math.floor(total*Math.min(Math.max(liqPct||0,0),90)/100/1000)*1000:0;
+  const utOK=true;
   const st={used:{},fc:0,ut:0,fcCap:total*rule.fc,utCap:total*rule.ut,lines:[]};
-  const useFC=allow.fc&&!!pass&&rule.fc>0, useUT=allow.ut&&!!pass&&rule.ut>0, useTB=allow.tb&&rule.tb;
+  const useBank=allow.bank&&rule.bank!==false;
+  const useFC=allow.fc&&!!pass&&rule.fc>0, useUT=allow.ut&&!!pass&&rule.ut>0&&utOK, useTB=allow.tb&&rule.tb;
   const notes=[];
-  if(allow.fc&&rule.fc===0)notes.push("Finance companies are not used for the conservative profile.");
-  if(allow.ut&&rule.ut===0)notes.push(prof==="fdonly"?"The FD only profile uses fixed deposits alone, so Treasury bills and unit trusts are left out.":"Unit trusts are not used for the conservative profile.");
-  if((allow.fc||allow.ut)&&!pass)notes.push("Finance companies and unit trusts are included with a pass. The free preview uses the top "+FREE_BANKS+" banks and Treasury bills.");
+  if(allow0.fc&&!rule.only&&rule.fc===0)notes.push("Finance companies are not used for "+rule.name+".");
+  if(allow0.ut&&!rule.only&&rule.ut===0)notes.push("Unit trusts are not used for "+rule.name+".");
+  if(rule.noDev)notes.push("Development banks (SDB and RDB) are not used for "+rule.name+".");
+  if(allow0.ut&&rule.ut>0&&t<0.5)notes.push("Unit trust prices can move, so a short holding can lose a little value.");
+  if(prof==="tbonly"&&!tbTenor())notes.push("Treasury bills are offered here for 3, 6 and 12 months. Choose one of those periods.");
+  if(prof==="utonly"&&!pass)notes.push("Unit trusts are included with a pass.");
+  if((allow0.fc||allow0.ut)&&!rule.only&&!pass)notes.push("A pass adds finance companies, unit trusts and more banks. The free preview uses the top "+FREE_BANKS+" banks and Treasury bills.");
   function bestFD(n,kind,tenors){
     let best=null;
     tenors.forEach(k=>{
       const g=getK(kind,n,k);if(g.rate==null)return;
-      const r=growth(g,yearsOf(k));const y=r.aer*(1-wf);
-      if(!best||y>best.y)best={y,gf:r.g*(1-wf),term:periodText(k)};
+      const tt=yearsOf(k),r=growth(g,tt);const y=r.aer*(1-wf);
+      if(!best||y>best.y){const nom=r.nom!=null?r.nom:(Math.pow(1+r.aer/100,tt)-1)/tt*100;best={y,gf:r.g*(1-wf),term:periodText(k),aer:r.aer,nom}}
     });return best;
   }
+  const bankOK=n=>!(rule.noDev&&DEV_BANKS.indexOf(n)>=0);
   const mainT=[String(m)], liqT=["1","3"].filter(k=>yearsOf(k)<=t);
   let freeSet=null;
-  if(!pass)freeSet=new Set(BANK_NAMES.map(n=>({n,b:bestFD(n,"bank",mainT)})).filter(x=>x.b).sort((a,b)=>b.b.y-a.b.y).slice(0,FREE_BANKS).map(x=>x.n));
+  if(!pass)freeSet=new Set(BANK_NAMES.filter(bankOK).map(n=>({n,b:bestFD(n,"bank",mainT)})).filter(x=>x.b).sort((a,b)=>b.b.y-a.b.y).slice(0,FREE_BANKS).map(x=>x.n));
   function items(tenors,sleeve){
     const out=[],hz=sleeve==="main"?t:Math.min(t,.25);
-    if(allow.bank)BANK_NAMES.forEach(n=>{
+    if(useBank)BANK_NAMES.forEach(n=>{
+      if(!bankOK(n))return;
       if(freeSet&&!freeSet.has(n)&&sleeve==="main")return;
-      const b=bestFD(n,"bank",tenors);if(b)out.push({key:n+"|"+sleeve,name:n,base:n,kind:"bank",label:"Fixed deposit",term:b.term,y:b.y,gf:b.gf,sleeve});
+      const b=bestFD(n,"bank",tenors);if(b)out.push({key:n+"|"+sleeve,name:n,base:n,kind:"bank",label:"Bank fixed deposit",term:b.term,y:b.y,gf:b.gf,aer:b.aer,nom:b.nom,sleeve});
     });
-    if(useFC)FIN_NAMES.forEach(n=>{
+    if(useFC&&sleeve==="main")FIN_NAMES.forEach(n=>{
       const d=FDATA[n];if(!d||ratingRank(d.rating)>RATING_ORDER.indexOf(rule.fcMin))return;
-      const b=bestFD(n,"fin",tenors);if(b)out.push({key:n+"|"+sleeve,name:n+" ("+d.rating+")",base:n,kind:"fc",label:"Fixed deposit",term:b.term,y:b.y,gf:b.gf,sleeve});
+      const b=bestFD(n,"fin",tenors);if(b)out.push({key:n+"|"+sleeve,name:n+" ("+d.rating+")",base:n,kind:"fc",label:"Finance company fixed deposit",term:b.term,y:b.y,gf:b.gf,aer:b.aer,nom:b.nom,sleeve});
     });
     if(useTB){
       const days=sleeve==="main"?tbTenor():91;
-      if(days){const y=tbYield(days);if(y>0)out.push({key:"tb|"+sleeve,name:"Treasury bill",kind:"tb",label:"Treasury bill, auction yield"+(tbMargin()?" less "+tbMargin()+" points":""),term:days+" days",y,gf:y/100*days/365,sleeve});}
+      if(days){const y=tbYield(days);if(y>0)out.push({key:"tb|"+sleeve,name:"Treasury bill",kind:"tb",label:"Treasury bill, auction yield"+(tbMargin()?" less "+tbMargin()+" points":""),term:days+" days",y,gf:y/100*days/365,aer:(Math.pow(1+y/100*days/365,365/days)-1)*100,nom:y,sleeve});}
     }
     if(useUT){
       const fl=utFunds();
-      fl.forEach(f=>out.push({key:"ut|"+f.name+"|"+sleeve,name:f.name,kind:"ut",label:"Unit trust",term:"No fixed term",y:f.ret,gf:f.ret/100*hz,cap:st.utCap/Math.min(2,fl.length),sleeve}));
+      fl.forEach(f=>out.push({key:"ut|"+f.name+"|"+sleeve,name:f.name,kind:"ut",label:"Unit trust"+(f.basis?", "+f.basis:""),asat:f.asat,term:"No fixed term",y:f.ret,gf:f.ret/100*hz,aer:null,nom:f.ret,cap:st.utCap/Math.min(2,fl.length),sleeve}));
     }
     return out;
   }
-  function fill(list,need){
-    list.sort((a,b)=>b.y-a.y);
+  function fill(list,need,preferUT){
+    list.sort((a,b)=>preferUT&&(a.kind==='ut')!==(b.kind==='ut')?(a.kind==='ut'?-1:1):b.y-a.y);
     let left=need;
     for(const it of list){
       if(left<=0)break;
@@ -583,24 +659,30 @@ function allocate(amt,prof,m,wf,liqPct,allow){
     return left;
   }
   let left=0;const pools=[];
-  if(liq>0){const li=items(liqT,"liq");pools.push(li);left+=fill(li,liq)}
+  if(liq>0){const li=items(liqT,"liq");pools.push(li);left+=fill(li,liq,true);
+    notes.push(useUT?"Money you may need early goes to unit trusts first (no penalty to sell), then to short deposits or Treasury bills.":"Money you may need early goes to 1 to 3 month deposits or short Treasury bills. Cashing a deposit early usually costs some interest.")}
   const mi=items(mainT,"main");pools.push(mi);
   left+=fill(mi,total-liq);
   if(left>0){
-    const flat=[].concat(...pools);
+    /* leftover: Treasury bills first, then the best bank above its insured limit. Never finance companies or unit trusts beyond their limits. */
+    const flat=[].concat(...pools).filter(x=>x.sleeve==="main");
     const tb=flat.filter(x=>x.kind==="tb"&&left>=MIN_TB).sort((a,b)=>b.y-a.y)[0];
-    const bk=flat.filter(x=>x.kind==="bank"||x.kind==="fc").sort((a,b)=>b.y-a.y)[0];
+    const bk=flat.filter(x=>x.kind==="bank").sort((a,b)=>b.y-a.y)[0];
     const pick=tb||bk;
     if(pick){
       const ex=st.lines.find(l=>l.it.key===pick.key);
-      const over=pick.kind==="bank"||pick.kind==="fc";
+      const over=pick.kind==="bank";
       if(ex){ex.amt+=left;if(over)ex.over=true}else st.lines.push({it:pick,amt:left,over});
-      if(over)notes.push("The options you chose cannot hold this amount within the insured limit of Rs. "+f0(INSURED)+" per institution, so some of it sits above that limit. "+(pass?"Tick more product types to spread it.":"A pass unlocks all banks, finance companies and unit trusts to spread it."));
+      if(over)notes.push("Rs. "+f0(left)+" sits above the insured limit of Rs. "+f0(INSURED)+" in "+pick.name+". "+(pass?"Choose a higher risk level or tick more products to spread it.":"A pass unlocks more institutions to spread it."));
       left=0;
-    }else notes.push("Rs. "+f0(left)+" could not be placed with the options chosen. Tick more product types.");
+    }else{
+      const nb=!flat.some(x=>x.kind==="bank");
+      notes.push("Rs. "+f0(left)+" could not be placed. "+(nb&&useBank?"No bank has a "+periodText(m)+" rate loaded. Try 3, 6 or 12 months.":"Choose a different risk level or tick more products."));
+    }
   }
   st.lines.forEach(l=>{l.int=l.it.sleeve==="liq"?l.amt*l.it.y/100*t:l.amt*l.it.gf});
-  return{lines:st.lines.sort((a,b)=>b.amt-a.amt),notes,rule,total,liq,t,left};
+  const roomY=mi.filter(x=>x.kind==='bank'&&INSURED-(st.used[x.base]||0)>=1000).reduce((mx,x)=>Math.max(mx,x.y),0);
+  return{lines:st.lines.sort((a,b)=>b.amt-a.amt),notes,rule,total,liq,t,left,prof,roomY};
 }
 
 /* ---------- target mode: how much to invest ---------- */
@@ -635,8 +717,9 @@ function fmtInput(el){
 
 function planText(){
   const A=window._A;if(!A)return"";
-  const rows=A.p.lines.map(l=>"- "+l.it.name+" ("+l.it.label+", "+l.it.term+"): LKR "+f0(l.amt)+" at "+pc(l.it.y)+" a year").join("\n");
-  return "My plan from the InvestMe FD and T-bill planner\n\nAmount: LKR "+f0(A.sum)+" for "+A.pt+"\nEstimated interest: LKR "+f0(A.est)+" (about "+pc(A.blend)+" a year)\n\n"+rows+"\n\nInformation only, not financial advice. Confirm every rate with the bank or company before you deposit.\nhttps://planner.investmeconsultants.com";
+  const mg={};A.p.lines.forEach(l=>{const k=l.it.name+"|"+l.it.term+"|"+l.it.sleeve;if(!mg[k])mg[k]={it:l.it,amt:0,int:0};mg[k].amt+=l.amt;mg[k].int+=l.int});
+  const rows=Object.values(mg).sort((a,b)=>b.amt-a.amt).map(l=>"- "+l.it.name+" ("+l.it.label+(l.it.term!=="No fixed term"?", "+l.it.term:"")+"): LKR "+f0(l.amt)+", interest LKR "+f0(l.int)+", AER "+(l.it.aer!=null?pc(l.it.aer):"n/a")+", nominal "+(l.it.nom!=null?pc(l.it.nom):"n/a")).join("\n");
+  return "My plan from the InvestMe FD and T-bill planner\n\nTotal amount: LKR "+f0(A.sum)+" for "+A.pt+" ("+A.p.rule.name+")\nEstimated interest: LKR "+f0(A.est)+" (about "+pc(A.blend)+" a year)\n\nRecommended institutions:\n"+rows+"\n\nInformation only, not financial advice. Confirm every rate with the bank or company before you deposit.\nhttps://planner.investmeconsultants.com";
 }
 document.addEventListener("click",e=>{
   const b=e.target.closest&&e.target.closest("button[data-act]");if(!b)return;
@@ -648,7 +731,7 @@ document.addEventListener("click",e=>{
 /* remember inputs on this device */
 const SAVE_KEY="fd_v2_inputs",SAVE_IDS=["amt","target","mon","aprof","liq","goal"];
 function saveInputs(){try{const o={};SAVE_IDS.forEach(i=>o[i]=$(i).value);localStorage.setItem(SAVE_KEY,JSON.stringify(o))}catch(e){}}
-function loadInputs(){try{const o=JSON.parse(localStorage.getItem(SAVE_KEY)||"null");if(!o)return;SAVE_IDS.forEach(i=>{if(o[i]!=null&&$(i)){$(i).value=o[i];if($(i).value!==String(o[i])&&i!=="amt"&&i!=="target")$(i).selectedIndex=0}});$("risk").value=$("aprof").value==="fdonly"?"conservative":$("aprof").value}catch(e){}}
+function loadInputs(){try{const o=JSON.parse(localStorage.getItem(SAVE_KEY)||"null");if(!o)return;SAVE_IDS.forEach(i=>{if(o[i]!=null&&$(i)){$(i).value=o[i];if($(i).value!==String(o[i])&&i!=="amt"&&i!=="target")$(i).selectedIndex=0}});$("risk").value=riskKey($("aprof").value)}catch(e){}}
 function resetInputs(){
   try{localStorage.removeItem(SAVE_KEY)}catch(e){}
   $("amt").value="10,000,000";$("target").value="1,000,000";$("mon").value="12";$("aprof").value="balanced";$("risk").value="balanced";$("liq").value="0";$("goal").value="earn";
@@ -669,40 +752,80 @@ function ratesAgo(){
   const m=Math.max(0,Math.round((Date.now()-t)/6e4));
   return" · Rates updated "+(m<1?"just now":m<60?m+" min ago":m<48*60?Math.round(m/60)+" hours ago":t.toLocaleDateString("en-GB",{day:"numeric",month:"short"}));
 }
+function kindWord(k){return k==="bank"?"Banks":k==="fc"?"Finance companies":k==="tb"?"Treasury bills":"Unit trusts"}
+function levelsTable(cur){
+  const rows=[
+    ["conservative","Low risk","Banks, not development banks. No finance companies.","Yes","No"],
+    ["balanced","Medium risk","Banks, and finance companies rated A- or better, up to 30%.","Yes","Up to 10%"],
+    ["aggressive","High risk","Banks, and finance companies rated BBB- or better, up to 40%.","Yes","Up to 25%"],
+    ["fdonly","Fixed deposits only","Banks, and finance companies rated A- or better, up to 40%.","No","No"],
+    ["utonly","Unit trusts only","No","No","Yes, at most half in any one fund"],
+    ["tbonly","Treasury bills only","No","Yes","No"]
+  ];
+  return '<div class="scroll"><table class="lv"><thead><tr><th>Setting</th><th>Fixed deposits</th><th>Treasury bills</th><th>Unit trusts</th></tr></thead><tbody>'+rows.map(r=>'<tr'+(r[0]===cur?' class="cur"':'')+'><td><b>'+r[1]+'</b>'+(r[0]===cur?' <small>(your choice)</small>':'')+'</td><td>'+r[2]+'</td><td>'+r[3]+'</td><td>'+r[4]+'</td></tr>').join("")+'</tbody></table></div>';
+}
 function renderAlloc(amt,m,wf,stdBlend){
   const box=$("aout");
   const allow={bank:$("a_bank").checked,fc:$("a_fc").checked,tb:$("a_tb").checked,ut:$("a_ut").checked};
-  const p=allocate(amt,$("aprof").value,m,wf,+$("liq").value||0,allow);
+  const prof=$("aprof").value;
+  const p=allocate(amt,prof,m,wf,+$("liq").value||0,allow);
   const pt=periodText(m);
   window._A=null;
   if(window._goal&&window._goal.err){box.innerHTML='<p class="warn">'+window._goal.err+'</p>';return}
-  if(!p.lines.length){box.innerHTML='<p class="warn">We could not build a plan with these choices. Tick more products below, or check that rates are loaded for '+pt+'.</p>';return}
+  if(!p.lines.length){box.innerHTML='<p class="warn">We could not build a plan with these choices. Check the risk level and the products ticked below, and that rates are loaded for '+pt+'.</p>'+p.notes.filter(n=>!/not used/.test(n)).map(n=>'<p class="hint">'+n+'</p>').join("");return}
   const sum=p.lines.reduce((s,l)=>s+l.amt,0),est=p.lines.reduce((s,l)=>s+l.int,0);
   const blend=p.t?est/sum/p.t*100:0;
   window._A={p,sum,est,blend,pt};
   const mg={};
-  p.lines.forEach(l=>{const k=l.it.name+"|"+l.it.term+"|"+l.it.sleeve;if(!mg[k])mg[k]={it:l.it,amt:0,over:false};mg[k].amt+=l.amt;mg[k].over=mg[k].over||l.over});
+  p.lines.forEach(l=>{const k=l.it.name+"|"+l.it.term+"|"+l.it.sleeve;if(!mg[k])mg[k]={it:l.it,amt:0,int:0,over:false};mg[k].amt+=l.amt;mg[k].int+=l.int;mg[k].over=mg[k].over||l.over});
   const rows=Object.values(mg).sort((a,b)=>b.amt-a.amt);
   const G=window._goal;
+  const rl=p.rule.name;
   const RT=tipBtn('Rates used: '+lastMsg+' Interest assumes each deposit is held to the end of its term. Fixed deposit interest is after withholding tax; Treasury bill and unit trust returns are before tax.');
-  let h=(G&&G.A)?'<div class="hero"><span>To earn about LKR '+f0(G.T)+' in '+pt+', invest'+RT+'</span><b>LKR '+f0(sum)+'</b><small>Estimated interest LKR '+f0(est)+', about '+pc(blend)+' a year'+ratesAgo()+'</small></div><div class="alloc">':'<div class="hero"><span>Estimated interest over '+pt+RT+'</span><b>LKR '+f0(est)+'</b><small>About '+pc(blend)+' a year on LKR '+f0(sum)+ratesAgo()+'</small></div><div class="alloc">';
+  let h='<div class="hero"><div class="hh"><div><span>'+((G&&G.A)?'To earn about LKR '+f0(G.T)+', invest':'Total amount invested')+'</span><b>LKR '+f0(sum)+'</b></div><div><span>Estimated interest'+RT+'</span><b>LKR '+f0(est)+'</b></div></div><small>'+pt+' · '+rl+' · about '+pc(blend)+' a year'+ratesAgo()+'</small></div>';
+  h+='<h3 class="rec">Recommended institutions</h3>';
+  {const COL={bank:"#0f5e73",fc:"#a07f3f",tb:"#3d7a4f",ut:"#6a5aa8"};
+   const by0={bank:0,fc:0,tb:0,ut:0};p.lines.forEach(l=>by0[l.it.kind]+=l.amt);
+   const ks=["bank","fc","tb","ut"].filter(k=>by0[k]>0);
+   const mx=Math.max(...rows.map(r=>r.it.aer!=null?r.it.aer:r.it.nom||0),1);
+   h+='<div class="lc"><h4>Where your money goes<small>Live rates'+ratesAgo()+'</small></h4>'
+    +'<div class="split" role="img" aria-label="Split by product type">'+ks.map(k=>'<i style="width:'+(by0[k]/sum*100)+'%;background:'+COL[k]+'" title="'+kindWord(k)+'"></i>').join("")+'</div>'
+    +'<div class="lg">'+ks.map(k=>'<span style="--c:'+COL[k]+'">'+kindWord(k)+' '+Math.round(by0[k]/sum*100)+'%</span>').join("")+'</div>'
+    +'<div><small style="color:var(--mute)">Yearly rate (AER, or stated return for unit trusts)</small></div>'
+    +rows.map(r=>{const v=r.it.aer!=null?r.it.aer:(r.it.nom||0);return '<div class="br"><span class="nm">'+r.it.name+'</span><span class="tr"><i style="width:'+(v/mx*100)+'%;background:'+COL[r.it.kind]+'"></i></span><b>'+pc(v)+'</b></div>'}).join("")
+    +'</div>';}
+  h+='<div class="scroll"><table class="rt"><thead><tr><th>Institution</th><th class="n">Amount (LKR)</th><th class="n">Interest (LKR)</th><th class="n">AER</th><th class="n">Nominal</th></tr></thead><tbody>';
   rows.forEach(l=>{
-    const sh=Math.max(2,Math.round(l.amt/sum*100));
-    h+='<div class="ar"><div class="an"><b>'+l.it.name+'</b><small>'+l.it.label+', '+l.it.term+(l.it.sleeve==="liq"?' · ready in 1 to 3 months':'')+(l.over?' · <span class="warn">over insured limit</span>':'')+'</small><i style="width:'+sh+'%"></i></div><div class="av"><b>'+f0(l.amt)+'</b><small>'+pc(l.it.y)+' a year</small></div></div>';
+    const it=l.it,k=it.kind;
+    const sub=(k==="bank"||k==="fc"?"Fixed deposit":k==="tb"?"Treasury bill":"Unit trust")+(k==="ut"?(it.asat?" · "+utDate(it.asat):""):" · "+it.term)+(it.sleeve==="liq"?" · early access":"");
+    h+='<tr><td data-l="Institution"><b>'+it.name+'</b><small>'+sub+(l.over?' · <span class="warn">above insured limit</span>':'')+'</small></td>'
+      +'<td class="n" data-l="Amount (LKR)"><b>'+f0(l.amt)+'</b><small>'+Math.round(l.amt/sum*100)+'%</small></td>'
+      +'<td class="n" data-l="Interest (LKR)"><b>'+f0(l.int)+'</b></td>'
+      +'<td class="n" data-l="AER">'+(it.aer!=null?pc(it.aer):'n/a')+'</td>'
+      +'<td class="n" data-l="Nominal">'+(it.nom!=null?pc(it.nom):'n/a')+'</td></tr>';
   });
-  h+='</div>';
-  const quiet=/not used|left out/;
+  h+='</tbody><tfoot><tr><td data-l="Total"><b>Total</b></td><td class="n" data-l="Amount (LKR)"><b>'+f0(sum)+'</b></td><td class="n" data-l="Interest (LKR)"><b>'+f0(est)+'</b></td><td class="n" colspan="2" data-l="Blended">about '+pc(blend)+' a year</td></tr></tfoot></table></div>';
+  h+='<p class="note">AER and nominal are published rates before tax. Fixed deposit interest is after '+(+$("wf").value||0)+'% tax. Unit trust returns are not guaranteed.</p>';
+  const quiet=/not used|left out|Money you may need|Unit trust prices/;
   p.notes.filter(n=>!quiet.test(n)).forEach(n=>{h+='<p class="hint">'+n+'</p>'});
-  const r=p.rule;let rules=r.name+" profile: banks";
-  if(r.tb&&allow.tb)rules+=", Treasury bills";
-  if(r.fc>0&&allow.fc&&pass)rules+=", finance companies rated "+r.fcMin+" or better (up to "+Math.round(r.fc*100)+"%)";
-  if(r.ut>0&&allow.ut&&pass)rules+=", unit trusts (up to "+Math.round(r.ut*100)+"%)";
-  rules+=". Each bank or company is held to the insured limit of Rs. "+f0(INSURED)+"."+(r.tb&&allow.tb?" Treasury bills need at least Rs. "+f0(MIN_TB)+" each.":"");
-  if(p.liq>0)rules+=" Rs. "+f0(p.liq)+" is kept at 1 to 3 months in case you need it early.";
-  h+='<details class="mini"><summary>How this was worked out</summary><p class="hint">'+rules+'</p>'+p.notes.filter(n=>quiet.test(n)).map(n=>'<p class="hint">'+n+'</p>').join("")+'<p class="note">Interest assumes each deposit is held to the end of its term, and the short part is renewed at today’s rates, which is not certain. Fixed deposit interest is after withholding tax; Treasury bill and unit trust returns are before tax. Unit trust returns are not fixed or guaranteed and are not covered by deposit insurance. This ranks options by return within the rules above, using the rates shown.</p></details>';
+  const by={bank:0,fc:0,tb:0,ut:0};p.lines.forEach(l=>by[l.it.kind]+=l.amt);
+  const r=p.rule,lim={fc:r.fc>0?Math.round(r.fc*100):null,ut:(r.ut>0&&r.ut<1)?Math.round(r.ut*100):null};
+  const mix=["bank","fc","tb","ut"].filter(k=>by[k]>0).map(k=>'<li><span>'+kindWord(k)+'</span><b>'+Math.round(by[k]/sum*100)+'%</b></li>').join("");
+  h+='<details class="how2"><summary>How was this worked out?</summary>'
+    +'<ul class="mix">'+mix+'</ul>'
+    +'<ol class="steps">'
+    +'<li>We rank what '+rl+' allows by interest after tax, highest first.</li>'
+    +'<li>No bank or finance company gets more than Rs. '+f0(INSURED)+' (the insured limit).</li>'
+    +(lim.fc!=null||lim.ut!=null?'<li>'+(lim.fc!=null?'Finance companies stop at '+lim.fc+'% and need a rating of '+r.fcMin+' or better. ':'')+(lim.ut!=null?'Unit trusts stop at '+lim.ut+'%.':'')+'</li>':'')
+    +'<li>Anything left goes to the next best option.</li>'
+    +(p.liq>0?'<li>Early-access money goes to unit trusts first, then short deposits or Treasury bills.</li>':'')
+    +'</ol>'
+    +'<details class="mini"><summary>What each risk setting allows</summary>'+levelsTable(prof)+'</details>'
+    +p.notes.filter(n=>quiet.test(n)).map(n=>'<p class="hint">'+n+'</p>').join("")
+    +'</details>';
   h+='<div class="acts"><button type="button" data-act="print">Save as PDF</button><button type="button" data-act="wa">Share on WhatsApp</button><button type="button" data-act="mail">Email this plan</button></div>';
   h+='<p class="note" style="margin-top:8px">Information only, not financial advice.</p>';
-  $("pinfo").textContent="Plan for LKR "+f0(sum)+" over "+pt+", "+({conservative:"lowest risk",balanced:"balanced",aggressive:"higher return",fdonly:"fixed deposits only"}[$("aprof").value])+" profile. Prepared "+new Date().toLocaleDateString("en-GB",{day:"numeric",month:"long",year:"numeric"})+".";
+  $("pinfo").textContent="Plan for LKR "+f0(sum)+" over "+pt+", "+rl+". Prepared "+new Date().toLocaleDateString("en-GB",{day:"numeric",month:"long",year:"numeric"})+".";
   box.innerHTML=h;
 }
 /* ---------- ready-made questions ---------- */
@@ -735,16 +858,16 @@ function chatAnswer(k){
   case"why":{
     const top=L[0];
     let t="Your "+rs(tot)+" is spread over "+L.length+" lines. The biggest is "+top.it.name+" with "+rs(top.amt)+" at "+pc(top.it.y)+" a year. ";
-    t+="The planner fills the highest-paying options first, but stops at the limits: "+rs(INSURED)+" per bank or company, and the profile limits on finance companies and unit trusts. What is left goes to the next best option. ";
+    t+="The planner fills the highest-paying options first, but stops at the limits: "+rs(INSURED)+" per bank or company, and the limits your risk setting puts on finance companies and unit trusts. What is left goes to the next best option. ";
     if(tb)t+="Treasury bills take "+pct(tb)+" because "+(by("bank").length?"they pay more than the banks in this plan (best bank here "+pc(Math.max(...by("bank").map(l=>l.it.y)))+")":"the options that pay more are already at their limits")+". ";
     t+="Together this earns about "+pc(A.blend)+" a year.";return t}
   case"early":
-    if(A.p.liq>0)return rs(A.p.liq)+" is kept at 1 to 3 months so it comes back sooner. The rest is held for the full "+A.pt+". Breaking a fixed deposit early usually means a lower rate or a penalty, which differs by bank, so ask the bank first. Treasury bills can usually be sold before maturity, but the price you get can differ from the face value. Use the button below to keep more money short.";
-    return"Nothing is kept short right now, so all of it is held for "+A.pt+". Breaking a fixed deposit early usually means a lower rate or a penalty, which differs by bank. Tap Keep 20% short to see a version with some money coming back within 1 to 3 months.";
+    if(A.p.liq>0)return rs(A.p.liq)+" is kept where it can come back sooner. Unit trusts come first, because they can be sold at any time without a penalty. Anything above the unit trust limit goes to 1 to 3 month deposits or short Treasury bills. Breaking a fixed deposit early usually costs part of the interest, and a Treasury bill sold early gets the market price, so ask the bank or dealer first. Use the button below to keep more money short.";
+    return"Nothing is kept for early access right now, so all of it is held for "+A.pt+". If you may need money sooner, tap Keep 20% short. That money goes first into unit trusts, which can be sold at any time without a penalty. Breaking a fixed deposit early usually costs part of the interest.";
   case"ins":return"Fixed deposits in licensed banks and finance companies are covered up to "+rs(INSURED)+" per depositor per institution, which is why no more than that is placed in any one place. "+(tb?"Treasury bills ("+rs(tb)+") are government securities and are not part of that scheme. ":"")+(ut?"Unit trusts ("+rs(ut)+") are not covered by deposit insurance. ":"")+"Check the scheme's current terms before you deposit.";
   case"spread":return"The insured limit is "+rs(INSURED)+" per institution, so "+rs(tot)+" needs at least "+Math.ceil(tot/INSURED)+" places to stay fully covered if it were all in deposits. This plan uses "+inst+" banks or companies"+(tb?" plus Treasury bills":"")+(ut?" and unit trusts":"")+".";
-  case"ut":return ut?"Unit trusts hold "+rs(ut)+" ("+pct(ut)+") here. Their return is not fixed or guaranteed, can rise or fall, and the money is not covered by deposit insurance. Each dealer states its return on its own basis, so the figures are not like for like with FD rates. The profile caps unit trusts so a fall would only hit part of your money.":"No unit trusts are in this plan"+(A.p.rule.ut===0?" because the "+A.p.rule.name+" profile does not use them.":(pass?", for example because they are switched off above.":", because they need a pass."))+" When used, their return is not fixed or guaranteed and they are not covered by deposit insurance.";
-  case"fc":return fc?"Finance companies hold "+rs(fc)+" ("+pct(fc)+"). They are not banks. The credit rating is shown beside each name, and the profile only uses companies rated "+A.p.rule.fcMin+" or better. A rating is an opinion, not a guarantee, and deposits are covered only up to "+rs(INSURED)+" per company.":"No finance companies are in this plan"+(A.p.rule.fc===0?" because the Conservative profile does not use them.":(pass?", for example because they are switched off above.":", because they need a pass."))+" When used, only well-rated companies are allowed, and each is limited to "+rs(INSURED)+".";
+  case"ut":return ut?"Unit trusts hold "+rs(ut)+" ("+pct(ut)+") here. Their return is not fixed or guaranteed, can rise or fall, and the money is not covered by deposit insurance. Each dealer states its return on its own basis, so the figures are not like for like with FD rates. The profile caps unit trusts so a fall would only hit part of your money.":"No unit trusts are in this plan"+(A.p.rule.ut===0?" because "+A.p.rule.name+" does not use them.":(pass?", for example because they are switched off above.":", because they need a pass."))+" When used, their return is not fixed or guaranteed and they are not covered by deposit insurance.";
+  case"fc":return fc?"Finance companies hold "+rs(fc)+" ("+pct(fc)+"). They are not banks. The credit rating is shown beside each name, and the profile only uses companies rated "+A.p.rule.fcMin+" or better. A rating is an opinion, not a guarantee, and deposits are covered only up to "+rs(INSURED)+" per company.":"No finance companies are in this plan"+(A.p.rule.fc===0?" because "+A.p.rule.name+" does not use them.":(pass?", for example because they are switched off above.":", because they need a pass."))+" When used, only well-rated companies are allowed, and each is limited to "+rs(INSURED)+".";
   case"tax":return"Fixed deposit returns are shown after "+Math.round((+$("wf").value||0))+"% withholding tax. Treasury bill returns are shown before tax, because none is withheld at source. Unit trust returns are shown as the dealer states them, with tax not worked out. Confirm the rates with the Inland Revenue Department.";
   case"confirm":return"Rates change and each provider sets its own terms, so confirm before you deposit. Ask the bank or company for the current rate for your tenure, whether it is quoted as AER or a nominal rate, the minimum amount, what happens if you withdraw early, and whether interest is paid at the end or monthly. You can use the amounts and terms in the plan above when you ask. The “Share on WhatsApp” and “Save as PDF” buttons under the plan help you take it with you.";
   case"cancel":return"Once your pass is active, use “Manage or cancel your subscription” in the pass box at the top of the page. Your pass stays active until the end of the period you paid for. If you cannot see that link, email info@investmeconsultants.com and we will help.";
@@ -756,8 +879,8 @@ function chatAct(k){
   const A=window._A,before=A?{b:A.blend,e:A.est}:null;
   const order=["conservative","balanced","aggressive"],cur=$("aprof").value;let msg="";
   if(k==="short"){if(yearsOf($("mon").value)<=0.26)return"Your tenure is already short, so there is nothing to split off.";$("liq").value="20";msg="Now 20% is kept at 1 to 3 months."}
-  else if(k==="lower"){const nx=cur==="fdonly"?"conservative":order[Math.max(0,order.indexOf(cur)-1)];if(nx===cur)return"You are already on the lowest-risk profile.";$("aprof").value=nx;msg="Profile changed to "+RISK_RULES[nx].name+"."}
-  else if(k==="higher"){const nx=cur==="fdonly"?"balanced":order[Math.min(2,order.indexOf(cur)+1)];if(nx===cur)return"You are already on the highest-return profile. A higher return usually means taking more risk, and there is nothing above this.";$("aprof").value=nx;msg="Profile changed to "+RISK_RULES[nx].name+". More return usually means more risk."}
+  else if(k==="lower"){const nx=order.indexOf(cur)<0?"conservative":order[Math.max(0,order.indexOf(cur)-1)];if(nx===cur)return"You are already on the lowest-risk setting.";$("aprof").value=nx;msg="Risk setting changed to "+RISK_RULES[nx].name+"."}
+  else if(k==="higher"){const nx=order.indexOf(cur)<0?"balanced":order[Math.min(2,order.indexOf(cur)+1)];if(nx===cur)return"You are already on the highest-risk setting. A higher return usually means taking more risk, and there is nothing above this.";$("aprof").value=nx;msg="Risk setting changed to "+RISK_RULES[nx].name+". More return usually means more risk."}
   else if(k==="banks"){["a_fc","a_tb","a_ut"].forEach(i=>$(i).checked=false);$("a_bank").checked=true;msg="Now only banks are used."}
   else if(k==="all"){["a_bank","a_fc","a_tb","a_ut"].forEach(i=>$(i).checked=true);msg="All product types are switched on."}
   run();
@@ -962,7 +1085,7 @@ $("pout").addEventListener("click",()=>endPass("Code removed from this device.")
 ["aprof","liq","goal","a_bank","a_fc","a_tb","a_ut"].forEach(id=>$(id).onchange=run);
 $("target").addEventListener("input",run);
 $("risk").classList.add("hidden-risk");document.querySelector('label[for="risk"]').classList.add("hidden-risk");
-$("aprof").addEventListener("change",()=>{const v=$("aprof").value;$("risk").value=v==="fdonly"?"conservative":v;run()});
+$("aprof").addEventListener("change",()=>{$("risk").value=riskKey($("aprof").value);run()});
 
 /* ---------- info icons ---------- */
 function escA(t){return String(t).replace(/&/g,"&amp;").replace(/"/g,"&quot;")}
