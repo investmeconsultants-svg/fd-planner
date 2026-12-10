@@ -148,31 +148,16 @@ table.lv tr.cur td{background:rgba(15,94,115,.08)}
 ul.mix{list-style:none;margin:6px 0 10px;padding:0;display:grid;gap:4px;font-size:14.5px}
 ul.mix li{display:flex;flex-wrap:wrap;gap:4px 12px;justify-content:space-between;border-bottom:1px dashed var(--line);padding:4px 0}
 ul.mix small{color:var(--mute);width:100%;font-size:12px}
-@container (max-width:720px){
- table.rt thead{display:none}
- table.rt,table.rt tbody,table.rt tfoot{display:block}
- table.rt tr{display:grid;grid-template-columns:repeat(3,1fr);gap:6px 12px;padding:12px 0;border-bottom:1px solid var(--line)}
- table.rt td{display:block;padding:0;border:0}
- table.rt td:first-child{grid-column:1/-1}
- table.rt td[colspan]{grid-column:span 2}
- table.rt td.n{text-align:left}
- table.rt td[data-l]:not(:first-child)::before{content:attr(data-l);display:block;font-size:11.5px;color:var(--mute)}
- table.rt tfoot td{border-top:0}
-}
-@supports not (container-type:inline-size){@media(max-width:640px){
- table.rt thead{display:none}
- table.rt,table.rt tbody,table.rt tfoot{display:block}
- table.rt tr{display:grid;grid-template-columns:repeat(3,1fr);gap:6px 12px;padding:12px 0;border-bottom:1px solid var(--line)}
- table.rt td{display:block;padding:0;border:0}
- table.rt td:first-child{grid-column:1/-1}
- table.rt td[colspan]{grid-column:span 2}
- table.rt td.n{text-align:left}
- table.rt td[data-l]:not(:first-child)::before{content:attr(data-l);display:block;font-size:11.5px;color:var(--mute)}
- table.rt tfoot td{border-top:0}
-}}
-#aout{container-type:inline-size}
-@container (max-width:460px){table.rt tr{grid-template-columns:1fr 1fr}}
-@media print{.how2{display:block;border:1px solid #999;background:#fff;break-inside:avoid}table.rt{page-break-inside:auto}}
+table.rt{min-width:600px;font-size:13px}
+table.rt td:first-child{white-space:normal;word-break:break-word}
+table.rt th.n,table.rt td.n{padding-left:6px}
+table.rt td:first-child,table.rt th:first-child{position:sticky;left:0;z-index:1;background:var(--panel);width:185px;min-width:150px;max-width:210px;padding-right:8px;box-shadow:6px 0 6px -6px rgba(0,0,0,.18)}
+table.rt td:first-child b{display:block;line-height:1.25}
+table.rt td:first-child small{white-space:nowrap}
+table.rt tfoot td:first-child{background:var(--panel)}
+.scroll{-webkit-overflow-scrolling:touch}
+
+@media print{.how2{display:block;border:1px solid #999;background:#fff;break-inside:avoid}table.rt{page-break-inside:auto;min-width:0}table.rt td:first-child,table.rt th:first-child{position:static;box-shadow:none}}
 h2.top{margin-top:0;font-size:22px}
 .hero{background:var(--fd);color:var(--on);border-radius:10px;padding:18px 20px;margin:6px 0 16px}
 .hero span{display:block;font-size:14px;opacity:.9}
@@ -830,7 +815,7 @@ function renderAlloc(amt,m,wf,stdBlend){
   const taxR=k=>k==="tb"?(+$("wt").value||0)/100:(+$("wf").value||0)/100;
   const gI=l=>{const r=taxR(l.it.kind);return r<1?l.int/(1-r):l.int};
   const gTot=rows.reduce((a,l)=>a+gI(l),0);
-  h+='<div class="scroll"><table class="rt"><thead><tr><th>Institution</th><th class="n">Amount (LKR)</th><th class="n">Interest (LKR)</th><th class="n">Tax (LKR)</th><th class="n">Net interest (LKR)</th><th class="n">AER</th><th class="n">Nominal / yield</th></tr></thead><tbody>';
+  h+='<div class="scroll"><table class="rt"><thead><tr><th>Institution</th><th class="n">Amount</th><th class="n">Interest</th><th class="n">Tax</th><th class="n">Net interest</th><th class="n">AER</th><th class="n">Nominal</th></tr></thead><tbody>';
   rows.forEach(l=>{
     const it=l.it,k=it.kind;
     const sub=(k==="bank"||k==="fc"?"Fixed deposit":k==="tb"?"Treasury bill":"Unit trust")+(k==="ut"?(it.asat?" · "+utDate(it.asat):""):" · "+it.term)+(it.sleeve==="liq"?" · early access":"");
@@ -843,7 +828,7 @@ function renderAlloc(amt,m,wf,stdBlend){
       +'<td class="n" data-l="'+(k==="tb"?"Yield":"Nominal")+'">'+(it.nom!=null?pc(it.nom):'n/a')+'</td></tr>';
   });
   h+='</tbody><tfoot><tr><td data-l="Total"><b>Total</b></td><td class="n" data-l="Amount (LKR)"><b>'+f0(sum)+'</b></td><td class="n" data-l="Interest (LKR)">'+f0(gTot)+'</td><td class="n" data-l="Tax (LKR)">'+f0(gTot-est)+'</td><td class="n" data-l="Net interest (LKR)"><b>'+f0(est)+'</b></td><td class="n" colspan="2" data-l="After tax">about '+pc(blend)+' a year</td></tr></tfoot></table></div>';
-  h+='<p class="note">Interest is before tax; net interest is what you keep after tax. AER and nominal are published rates before tax. Treasury bills show their auction yield. Fixed deposit and unit trust returns are after '+(+$("wf").value||0)+'% tax, and Treasury bills after '+(+$("wt").value||0)+'%. Unit trust returns are not guaranteed.</p>';
+  h+='<p class="note">All amounts are in LKR. Interest is before tax; net interest is what you keep after tax. AER and nominal are published rates before tax. Treasury bills show their auction yield. Fixed deposit and unit trust returns are after '+(+$("wf").value||0)+'% tax, and Treasury bills after '+(+$("wt").value||0)+'%. Unit trust returns are not guaranteed.</p>';
   const quiet=/not used|left out|Money you may need|Unit trust prices/;
   p.notes.filter(n=>!quiet.test(n)).forEach(n=>{h+='<p class="hint">'+n+'</p>'});
   const by={bank:0,fc:0,tb:0,ut:0};p.lines.forEach(l=>by[l.it.kind]+=l.amt);
