@@ -17,9 +17,9 @@
 <title>Sri Lanka FD and T-bill planner</title>
 <link href="https://fonts.googleapis.com/css2?family=Newsreader:opsz,wght@6..72,500;6..72,600&family=Figtree:wght@400;500;600&display=swap" rel="stylesheet">
 <style>
-:root{--bg:#eef2f3;--panel:#fff;--ink:#0f2a37;--mute:#5b7280;--line:#d4dde1;--fd:#0f5e73;--tb:#d9992b;--warn:#b4492f;--ok:#2f7d5a;--on:#fff;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
-@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0b1a22;--panel:#13262f;--ink:#e6eef1;--mute:#8fa5b0;--line:#27404b;--fd:#4cb3cc;--tb:#e8b04f;--warn:#e8826a;--ok:#5fc08f;--on:#06222b}}
-:root[data-theme="dark"]{--bg:#0b1a22;--panel:#13262f;--ink:#e6eef1;--mute:#8fa5b0;--line:#27404b;--fd:#4cb3cc;--tb:#e8b04f;--warn:#e8826a;--ok:#5fc08f;--on:#06222b}
+:root{--bg:#eef2f3;--panel:#fff;--ink:#0f2a37;--mute:#5b7280;--line:#d4dde1;--fd:#0f5e73;--tb:#d9992b;--warn:#b4492f;--ok:#2f7d5a;--on:#fff;--c-bank:#0f5e73;--c-fc:#b8903f;--c-tb:#3d8a5a;--c-ut:#7a68c0;--track:#e3e9ec;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0b1a22;--panel:#13262f;--ink:#e6eef1;--mute:#8fa5b0;--line:#27404b;--fd:#4cb3cc;--tb:#e8b04f;--warn:#e8826a;--ok:#5fc08f;--on:#06222b;--c-bank:#4cb3cc;--c-fc:#e8b04f;--c-tb:#5fc08f;--c-ut:#a597e6;--track:#27404b}}
+:root[data-theme="dark"]{--bg:#0b1a22;--panel:#13262f;--ink:#e6eef1;--mute:#8fa5b0;--line:#27404b;--fd:#4cb3cc;--tb:#e8b04f;--warn:#e8826a;--ok:#5fc08f;--on:#06222b;--c-bank:#4cb3cc;--c-fc:#e8b04f;--c-tb:#5fc08f;--c-ut:#a597e6;--track:#27404b}
 *{box-sizing:border-box}
 html{scroll-padding-top:env(safe-area-inset-top,0px)}
 body{margin:0;background:var(--bg);color:var(--ink);font:400 16px/1.5 Figtree,system-ui,sans-serif}
@@ -122,18 +122,23 @@ table.rt td small{display:block;color:var(--mute);font-size:12.5px;line-height:1
 table.rt td small.why{font-style:italic}
 table.rt tfoot td{border-top:2px solid var(--ink);border-bottom:0;font-size:15px}
 table.lv tr.cur td{background:rgba(15,94,115,.08)}
-.lc{margin:14px 0 6px;padding:14px 16px;border:1px solid var(--line);border-radius:10px;background:#fff}
-.lc h4{margin:0 0 10px;font:600 16px/1.2 Newsreader,Georgia,serif;display:flex;justify-content:space-between;gap:8px;flex-wrap:wrap;align-items:baseline}
+.lc{text-align:left;margin:14px 0 8px;padding:16px;border:1px solid var(--line);border-radius:12px;background:var(--panel);color:var(--ink)}
+.lc h4{margin:0 0 12px;font:600 17px/1.2 Newsreader,Georgia,serif;display:flex;justify-content:space-between;gap:8px;flex-wrap:wrap;align-items:baseline;color:var(--ink)}
 .lc h4 small{font:400 12.5px Figtree,system-ui,sans-serif;color:var(--mute)}
-.lc .split{display:flex;height:22px;border-radius:6px;overflow:hidden;margin-bottom:8px}
-.lc .split i{display:block;min-width:2px}
-.lc .lg{display:flex;flex-wrap:wrap;gap:4px 14px;font-size:13px;margin-bottom:14px}
-.lc .lg span::before{content:"";display:inline-block;width:10px;height:10px;border-radius:2px;margin-right:5px;background:var(--c)}
-.lc .br{display:grid;grid-template-columns:minmax(90px,170px) 1fr 58px;gap:8px;align-items:center;font-size:13px;margin:5px 0}
-.lc .br .nm{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
-.lc .br .tr{background:#eef1f4;border-radius:4px;height:14px;overflow:hidden}
-.lc .br .tr i{display:block;height:100%;border-radius:4px;transition:width .6s}
-.lc .br b{text-align:right}
+.lc .dn{display:flex;align-items:center;gap:18px;flex-wrap:wrap;margin-bottom:16px}
+.lc .dn svg{flex:0 0 150px;width:150px;height:150px}
+.lc .dn .ct{fill:var(--ink);font:600 13px Figtree,system-ui,sans-serif;text-anchor:middle}
+.lc .dn .cs{fill:var(--mute);font:400 11px Figtree,system-ui,sans-serif;text-anchor:middle}
+.lc .lg{display:grid;gap:7px;font-size:14px;flex:1;min-width:150px}
+.lc .lg div{display:flex;align-items:center;gap:8px}
+.lc .lg i{width:12px;height:12px;border-radius:3px;background:var(--c);flex:0 0 12px}
+.lc .lg b{margin-left:auto;font-variant-numeric:tabular-nums}
+.lc .sub{text-align:left !important;font-size:12.5px;color:var(--mute);margin:0 0 6px}
+.lc .br{display:grid;grid-template-columns:minmax(80px,150px) 1fr 54px;gap:8px;align-items:center;font-size:13px;margin:6px 0}
+.lc .br .nm{overflow:hidden;text-overflow:ellipsis;white-space:nowrap;color:var(--ink)}
+.lc .br .tr{background:var(--track);border-radius:4px;height:12px;overflow:hidden}
+.lc .br .tr i{display:block;height:100%;border-radius:4px}
+.lc .br b{text-align:right;font-variant-numeric:tabular-nums;color:var(--ink)}
 @media print{.lc{break-inside:avoid}}
 .how2>summary{cursor:pointer;font-weight:600;color:var(--fd)}
 .how2{margin-top:14px;padding:10px 14px;border:1px solid var(--line);border-radius:10px;background:rgba(15,94,115,.04)}
@@ -782,16 +787,19 @@ function renderAlloc(amt,m,wf,stdBlend){
   const G=window._goal;
   const rl=p.rule.name;
   const RT=tipBtn('Rates used: '+lastMsg+' Interest assumes each deposit is held to the end of its term. Fixed deposit interest is after withholding tax; Treasury bill and unit trust returns are before tax.');
-  let h='<div class="hero"><div class="hh"><div><span>'+((G&&G.A)?'To earn about LKR '+f0(G.T)+', invest':'Total amount invested')+'</span><b>LKR '+f0(sum)+'</b></div><div><span>Estimated interest'+RT+'</span><b>LKR '+f0(est)+'</b></div></div><small>'+pt+' · '+rl+' · about '+pc(blend)+' a year'+ratesAgo()+'</small></div>';
+  let h='<div class="hero"><div class="hh"><div><span>'+((G&&G.A)?'To earn about LKR '+f0(G.T)+', invest':'Amount to invest')+'</span><b>LKR '+f0(sum)+'</b></div><div><span>Estimated interest'+RT+'</span><b>LKR '+f0(est)+'</b></div></div><small>'+pt+' · '+rl+' · about '+pc(blend)+' a year'+ratesAgo()+'</small></div>';
   h+='<h3 class="rec">Recommended institutions</h3>';
-  {const COL={bank:"#0f5e73",fc:"#a07f3f",tb:"#3d7a4f",ut:"#6a5aa8"};
+  {const COL={bank:"var(--c-bank)",fc:"var(--c-fc)",tb:"var(--c-tb)",ut:"var(--c-ut)"};
    const by0={bank:0,fc:0,tb:0,ut:0};p.lines.forEach(l=>by0[l.it.kind]+=l.amt);
    const ks=["bank","fc","tb","ut"].filter(k=>by0[k]>0);
    const mx=Math.max(...rows.map(r=>r.it.aer!=null?r.it.aer:r.it.nom||0),1);
-   h+='<div class="lc"><h4>Where your money goes<small>Live rates'+ratesAgo()+'</small></h4>'
-    +'<div class="split" role="img" aria-label="Split by product type">'+ks.map(k=>'<i style="width:'+(by0[k]/sum*100)+'%;background:'+COL[k]+'" title="'+kindWord(k)+'"></i>').join("")+'</div>'
-    +'<div class="lg">'+ks.map(k=>'<span style="--c:'+COL[k]+'">'+kindWord(k)+' '+Math.round(by0[k]/sum*100)+'%</span>').join("")+'</div>'
-    +'<div><small style="color:var(--mute)">Yearly rate (AER, or stated return for unit trusts)</small></div>'
+   const R=54,C=2*Math.PI*R;let off=0,arcs="";
+   ks.forEach(k=>{const f=by0[k]/sum,len=f*C;arcs+='<circle cx="75" cy="75" r="'+R+'" fill="none" stroke="'+COL[k]+'" stroke-width="22" stroke-dasharray="'+Math.max(len-(ks.length>1?1.5:0),0.1)+' '+C+'" stroke-dashoffset="'+(-off)+'" transform="rotate(-90 75 75)"/>';off+=len});
+   h+='<div class="lc"><h4>Where to invest<small>Live rates'+ratesAgo()+'</small></h4>'
+    +'<div class="dn"><svg viewBox="0 0 150 150" role="img" aria-label="Where to invest by product type"><circle cx="75" cy="75" r="'+R+'" fill="none" stroke="var(--track)" stroke-width="22"/>'+arcs
+    +'<text class="ct" x="75" y="73">about '+pc(blend)+'</text><text class="cs" x="75" y="89">a year</text></svg>'
+    +'<div class="lg">'+ks.map(k=>'<div><i style="--c:'+COL[k]+'"></i>'+kindWord(k)+'<b>'+Math.round(by0[k]/sum*100)+'%</b></div>').join("")+'</div></div>'
+    +'<p class="sub">Yearly rate for each institution (AER, or stated return for unit trusts)</p>'
     +rows.map(r=>{const v=r.it.aer!=null?r.it.aer:(r.it.nom||0);return '<div class="br"><span class="nm">'+r.it.name+'</span><span class="tr"><i style="width:'+(v/mx*100)+'%;background:'+COL[r.it.kind]+'"></i></span><b>'+pc(v)+'</b></div>'}).join("")
     +'</div>';}
   h+='<div class="scroll"><table class="rt"><thead><tr><th>Institution</th><th class="n">Amount (LKR)</th><th class="n">Interest (LKR)</th><th class="n">AER</th><th class="n">Nominal</th></tr></thead><tbody>';
