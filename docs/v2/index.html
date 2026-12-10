@@ -149,6 +149,7 @@ ul.mix{list-style:none;margin:6px 0 10px;padding:0;display:grid;gap:4px;font-siz
 ul.mix li{display:flex;flex-wrap:wrap;gap:4px 12px;justify-content:space-between;border-bottom:1px dashed var(--line);padding:4px 0}
 ul.mix small{color:var(--mute);width:100%;font-size:12px}
 table.rt{min-width:600px;font-size:13px}
+.swipe{display:none;margin:4px 0 0;font-size:12px;color:var(--mute)}
 table.rt td:first-child{white-space:normal;word-break:break-word}
 table.rt th.n,table.rt td.n{padding-left:6px}
 table.rt td:first-child,table.rt th:first-child{position:sticky;left:0;z-index:1;background:var(--panel);width:185px;min-width:150px;max-width:210px;padding-right:8px;box-shadow:6px 0 6px -6px rgba(0,0,0,.18)}
@@ -227,7 +228,12 @@ h2{font:600 20px/1.2 Newsreader,Georgia,serif;margin:22px 0 8px}
 @media (max-width:600px){
  main{padding:18px 10px 36px}
  .card{padding:14px}
- .scroll{overflow-x:visible}
+ .scroll{overflow-x:auto}
+ table.rt{font-size:12.5px;min-width:540px}
+ table.rt td:first-child,table.rt th:first-child{width:112px;min-width:100px;max-width:120px;padding-right:6px}
+ table.rt td:first-child small{white-space:normal}
+ table.rt th.n,table.rt td.n{padding-left:5px}
+ .swipe{display:block}
  table{font-size:12.5px;table-layout:auto}
  th,td{padding:7px 3px;white-space:normal;word-break:normal;overflow-wrap:anywhere;vertical-align:top}
  th{font-size:11.5px}
@@ -467,12 +473,14 @@ async function tryCode(code,quiet){
 }
 
 /* ---------- planner ---------- */
+/* a read less than 6 hours old still counts as live, even if the latest hourly run missed this bank */
+function fresh(d){const t=d&&d.read_at?new Date(d.read_at).getTime():NaN;return !isNaN(t)&&(Date.now()-t)/36e5<6}
 function get(n,m){const d=(KIND==="fin"?FDATA:DATA)[n],o=OVR[m][n];const r=d.rates&&d.rates[m];
   if(o!=null)return{rate:o,basis:"edited",status:"Edited by you"};
-  if(r&&d.fin&&d.kind==="live")return{rate:r.rate,basis:r.basis,status:"Live, "+r.basis+(d.rating?", "+d.rating:"")};
+  if(r&&d.fin&&(d.kind==="live"||(d.kind==="stale"&&fresh(d))))return{rate:r.rate,basis:r.basis,status:"Live, "+r.basis+(d.rating?", "+d.rating:"")};
   if(r&&d.fin&&d.kind==="stale")return{rate:r.rate,basis:r.basis,status:"Old read "+(d.read_at||"").slice(0,10)+", "+r.basis+(d.rating?", "+d.rating:"")};
   if(r&&d.fin)return{rate:r.rate,basis:r.basis,status:"Typed "+(d.read_at||"date not set")+(d.oldManual?" (old)":"")+", "+r.basis+(d.rating?", "+d.rating:"")};
-  if(r)return{rate:r.rate,basis:r.basis,status:d.manual?(d.oldManual?"Old read "+(d.read_at||"").slice(0,10)+", ":"Live, ")+r.basis:d.stale?"Old read "+(d.read_at||"").slice(0,10)+", "+r.basis:(d.snap?"Snapshot, ":"Live, ")+r.basis};
+  if(r)return{rate:r.rate,basis:r.basis,status:d.manual?(d.oldManual?"Old read "+(d.read_at||"").slice(0,10)+", ":"Live, ")+r.basis:(d.stale&&!fresh(d))?"Old read "+(d.read_at||"").slice(0,10)+", "+r.basis:(d.snap?"Snapshot, ":"Live, ")+r.basis};
   return{rate:null,status:d.pending?"Reading...":(d.fin?"No rate typed yet":(d.error||"Not read yet"))}}
 function yearsOf(m){return String(m).endsWith("d")?parseInt(m)/365:(+m)/12}
 function periodText(m){if(String(m).endsWith("d"))return parseInt(m)+" days";const n=+m;return n+(n===1?" month":" months")}
@@ -815,6 +823,7 @@ function renderAlloc(amt,m,wf,stdBlend){
   const taxR=k=>k==="tb"?(+$("wt").value||0)/100:(+$("wf").value||0)/100;
   const gI=l=>{const r=taxR(l.it.kind);return r<1?l.int/(1-r):l.int};
   const gTot=rows.reduce((a,l)=>a+gI(l),0);
+  h+='<p class="swipe">Swipe sideways to see every column.</p>';
   h+='<div class="scroll"><table class="rt"><thead><tr><th>Institution</th><th class="n">Amount</th><th class="n">Interest</th><th class="n">Tax</th><th class="n">Net interest</th><th class="n">AER</th><th class="n">Nominal</th></tr></thead><tbody>';
   rows.forEach(l=>{
     const it=l.it,k=it.kind;
@@ -1051,7 +1060,7 @@ function renderUT(){
   const fl=(UT&&UT.funds)||[];
   const rows=fl.map(f=>{
     const l=pass&&UTLIVE&&UTLIVE.funds&&UTLIVE.funds[f.dealer+"|"+f.name];
-    if(l&&l.return!=null)return{f,ret:l.return,basis:l.basis||f.basis,asat:l.as_at||(l.read_at||"").slice(0,10),st:l.stale?"Old read":"Live"};
+    if(l&&l.return!=null)return{f,ret:l.return,basis:l.basis||f.basis,asat:l.as_at||(l.read_at||"").slice(0,10),st:(l.stale&&!fresh(l))?"Old read":"Live"};
     if(f.return!=null){const old=f.as_at&&(Date.now()-new Date(f.as_at))/864e5>45;return{f,ret:f.return,basis:f.basis,asat:f.as_at,st:"Saved"+(old?" (old)":"")}}
     return{f,ret:null,st:"Not read yet"}});
   rows.sort((a,b)=>(b.ret==null?-1:b.ret)-(a.ret==null?-1:a.ret));
@@ -1072,7 +1081,7 @@ function setMode(){
 }
 let MANUAL=null;
 async function loadManual(){try{const r=await fetch("../manual_rates.json?t="+Date.now());if(r.ok)MANUAL=await r.json()}catch(e){}}
-function mergeManual(){if(!MANUAL||!MANUAL.banks)return;Object.entries(MANUAL.banks).forEach(([n,b])=>{if(!DATA[n])return;const live=DATA[n].rates&&Object.values(DATA[n].rates).some(x=>x)&&!DATA[n].stale;if(!live)DATA[n]={rates:b.rates||{},manual:true,read_at:b.as_of,oldManual:(Date.now()-new Date(b.as_of))/864e5>7}})}
+function mergeManual(){if(!MANUAL||!MANUAL.banks)return;Object.entries(MANUAL.banks).forEach(([n,b])=>{if(!DATA[n])return;const live=DATA[n].rates&&Object.values(DATA[n].rates).some(x=>x)&&(!DATA[n].stale||fresh(DATA[n]));if(!live)DATA[n]={rates:b.rates||{},manual:true,read_at:b.as_of,oldManual:(Date.now()-new Date(b.as_of))/864e5>7}})}
 function apply(s,mode){
   Object.entries(s.banks||{}).forEach(([n,b])=>{if(!DATA[n])return;DATA[n]={rates:b.rates||{},error:b.error,stale:b.stale,read_at:b.read_at};});
   if(mode==="static"){
