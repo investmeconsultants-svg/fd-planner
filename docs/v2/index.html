@@ -258,6 +258,7 @@ h2{font:600 20px/1.2 Newsreader,Georgia,serif;margin:22px 0 8px}
  .brand h1{font-size:26px}
 }
 
+#rates input{width:84px;min-width:0}
 </style>
 </head>
 <body>
@@ -293,7 +294,7 @@ h2{font:600 20px/1.2 Newsreader,Georgia,serif;margin:22px 0 8px}
 <p class="hint tiptext" id="tbhint">Enter the yield for the same tenure (91, 182 or 364 days) from the Central Bank auction result.</p>
 <label for="tbm">Dealer margin (points below auction yield)<button class="i" type="button" aria-label="More information" data-tip="The yield above is the Central Bank auction result. A dealer or bank usually quotes its own rate. Enter how many points lower it is, and the plan will use that.">i</button></label>
 <input id="tbm" type="number" step="0.05" min="0" value="0">
-<label for="wf">FD withholding tax (%)<button class="i" type="button" aria-label="More information" data-tip="T-bill interest is shown before tax, because no tax is withheld at source on Treasury bills. Confirm the FD tax rate with the Inland Revenue Department.">i</button></label>
+<label for="wf">Withholding tax on FDs and unit trusts (%)<button class="i" type="button" aria-label="More information" data-tip="The same rate is taken off fixed deposit and unit trust returns. T-bill interest is shown before tax, because no tax is withheld at source on Treasury bills. Confirm the rate with the Inland Revenue Department.">i</button></label>
 <input id="wf" type="number" step="0.5" value="10">
 </details>
 <button id="rf" type="button" style="margin-top:14px;width:100%;padding:9px;border:1px solid var(--fd);border-radius:6px;background:var(--fd);color:var(--on);font:inherit;font-weight:600;cursor:pointer">Refresh live rates</button>
@@ -513,7 +514,7 @@ function run(){
   const t=yearsOf(m),pt=periodText(m);
   const all=NAMES.map(n=>{const g=get(n,m),d=(KIND==="fin"?FDATA:DATA)[n],rr=d.rates&&d.rates[m];
     const x={n,...g,nominal:(g.basis==="edited"||!rr||rr.nominal==null)?null:rr.nominal};
-    if(x.rate!=null){Object.assign(x,growth(x,t));if(x.nom==null&&x.basis==="AER")x.nom=(Math.pow(1+x.rate/100,t)-1)/t*100}return x});
+    if(x.rate!=null){Object.assign(x,growth(x,t));if(x.nom==null&&(x.basis==="AER"||x.basis==="edited"))x.nom=(Math.pow(1+x.rate/100,t)-1)/t*100}return x});
   let rows=all.filter(x=>x.rate!=null).sort((a,b)=>b.aer-a.aer);
   if(!pass)rows=rows.slice(0,FREE_BANKS);
   $("split").nextElementSibling&&$("split").nextElementSibling.classList.contains("warn")&&$("split").nextElementSibling.remove();
@@ -541,8 +542,17 @@ function run(){
   saveInputs();
   try{renderAlloc(amt,m,wf,KIND==="bank"?(window._std||0):0)}catch(e){window._A=null;$("aout").innerHTML='<p class="warn">The plan could not be worked out just now. Please refresh the rates or change the amount and try again.</p>';if(window.console)console.error(e)}
   const ordered=pass?[...rows,...all.filter(x=>x.rate==null)]:rows;
-  $("rates").innerHTML='<tr><th>'+(KIND==="fin"?"Company":"Bank")+'</th><th>AER (% a year)</th><th>Status</th></tr>'+ordered.map(x=>'<tr><td>'+x.n+'</td><td>'+(x.rate!=null?'<input type="number" step="0.05" value="'+(x.basis==="nominal"?+x.aer.toFixed(2):x.rate)+'" data-b="'+x.n.replace(/"/g,"")+'" aria-label="'+x.n+' rate">':'-')+'</td><td'+(x.rate==null?' class="warn"':'')+'>'+(x.basis==="nominal"?x.status.replace("nominal","AER"):x.status)+'</td></tr>').join("")+(pass||NAMES.length<=FREE_BANKS?"":'<tr class="locked"><td colspan="3">'+(NAMES.length-FREE_BANKS)+(KIND==="fin"?' more companies are':' more banks and live hourly rates are')+' unlocked with a pass.</td></tr>');
-  document.querySelectorAll("#rates input").forEach(i=>i.onchange=()=>{OVR[m][i.dataset.b]=+i.value||0;run()});
+  const fmtN=v=>(+v).toFixed(2).replace(/\.?0+$/,"");
+  $("rates").innerHTML='<tr><th>'+(KIND==="fin"?"Company":"Bank")+'</th><th>AER (% a year)</th><th>Nominal (% a year)</th><th>Status</th></tr>'+ordered.map(x=>{
+    const nm=x.n.replace(/"/g,"");
+    const aerV=x.rate!=null?(x.basis==="nominal"?+x.aer.toFixed(2):+(+x.rate).toFixed(2)):null;
+    const nomV=x.rate!=null?(x.nom!=null?+(+x.nom).toFixed(2):+(((Math.pow(1+aerV/100,t)-1)/t)*100).toFixed(2)):null;
+    return '<tr><td>'+x.n+'</td><td>'+(x.rate!=null?'<input type="number" step="0.05" value="'+aerV+'" data-b="'+nm+'" data-k="aer" aria-label="'+x.n+' AER">':'-')+'</td><td>'+(x.rate!=null?'<input type="number" step="0.05" value="'+nomV+'" data-b="'+nm+'" data-k="nom" aria-label="'+x.n+' nominal rate">':'-')+'</td><td'+(x.rate==null?' class="warn"':'')+'>'+(x.basis==="nominal"?x.status.replace("nominal","AER"):x.status)+'</td></tr>'}).join("")+(pass||NAMES.length<=FREE_BANKS?"":'<tr class="locked"><td colspan="4">'+(NAMES.length-FREE_BANKS)+(KIND==="fin"?' more companies are':' more banks and live hourly rates are')+' unlocked with a pass.</td></tr>');
+  document.querySelectorAll("#rates input").forEach(i=>i.onchange=()=>{
+    const v=+i.value||0;
+    /* AER and nominal are linked: nominal = ((1+AER)^t - 1)/t. The stored value is always the AER. */
+    OVR[m][i.dataset.b]=i.dataset.k==="nom"?(Math.pow(1+v/100*t,1/t)-1)*100:v;
+    setTimeout(run,0)});
   longNote(m,rows.length?rows[0].aer:0);
   const aer=rows.filter(x=>x.basis==="AER").length,nom=rows.filter(x=>x.basis==="nominal").length;
   $("jmsg").textContent=pass?lastMsg+" "+rows.length+" of "+NAMES.length+(KIND==="fin"?" companies":" banks")+" have a "+TL[m]+" rate.":lastMsg;
@@ -639,7 +649,7 @@ function allocate(amt,prof,m,wf,liqPct,allow0){
     }
     if(useUT){
       const fl=utFunds();
-      fl.forEach(f=>out.push({key:"ut|"+f.name+"|"+sleeve,name:f.name,kind:"ut",label:"Unit trust"+(f.basis?", "+f.basis:""),asat:f.asat,term:"No fixed term",y:f.ret,gf:f.ret/100*hz,aer:null,nom:f.ret,cap:st.utCap/Math.min(2,fl.length),sleeve}));
+      fl.forEach(f=>out.push({key:"ut|"+f.name+"|"+sleeve,name:f.name,kind:"ut",label:"Unit trust"+(f.basis?", "+f.basis:""),asat:f.asat,term:"No fixed term",y:f.ret*(1-wf),gf:f.ret/100*hz*(1-wf),aer:null,nom:f.ret,cap:st.utCap/Math.min(2,fl.length),sleeve}));
     }
     return out;
   }
@@ -786,7 +796,7 @@ function renderAlloc(amt,m,wf,stdBlend){
   const rows=Object.values(mg).sort((a,b)=>b.amt-a.amt);
   const G=window._goal;
   const rl=p.rule.name;
-  const RT=tipBtn('Rates used: '+lastMsg+' Interest assumes each deposit is held to the end of its term. Fixed deposit interest is after withholding tax; Treasury bill and unit trust returns are before tax.');
+  const RT=tipBtn('Rates used: '+lastMsg+' Interest assumes each deposit is held to the end of its term. Fixed deposit and unit trust returns are after withholding tax; Treasury bill returns are before tax.');
   let h='<div class="hero"><div class="hh"><div><span>'+((G&&G.A)?'To earn about LKR '+f0(G.T)+', invest':'Amount to invest')+'</span><b>LKR '+f0(sum)+'</b></div><div><span>Estimated interest'+RT+'</span><b>LKR '+f0(est)+'</b></div></div><small>'+pt+' · '+rl+' · about '+pc(blend)+' a year'+ratesAgo()+'</small></div>';
   h+='<h3 class="rec">Recommended institutions</h3>';
   {const COL={bank:"var(--c-bank)",fc:"var(--c-fc)",tb:"var(--c-tb)",ut:"var(--c-ut)"};
@@ -813,7 +823,7 @@ function renderAlloc(amt,m,wf,stdBlend){
       +'<td class="n" data-l="Nominal">'+(it.nom!=null?pc(it.nom):'n/a')+'</td></tr>';
   });
   h+='</tbody><tfoot><tr><td data-l="Total"><b>Total</b></td><td class="n" data-l="Amount (LKR)"><b>'+f0(sum)+'</b></td><td class="n" data-l="Interest (LKR)"><b>'+f0(est)+'</b></td><td class="n" colspan="2" data-l="Blended">about '+pc(blend)+' a year</td></tr></tfoot></table></div>';
-  h+='<p class="note">AER and nominal are published rates before tax. Fixed deposit interest is after '+(+$("wf").value||0)+'% tax. Unit trust returns are not guaranteed.</p>';
+  h+='<p class="note">AER and nominal are published rates before tax. Fixed deposit and unit trust returns are after '+(+$("wf").value||0)+'% tax. Unit trust returns are not guaranteed.</p>';
   const quiet=/not used|left out|Money you may need|Unit trust prices/;
   p.notes.filter(n=>!quiet.test(n)).forEach(n=>{h+='<p class="hint">'+n+'</p>'});
   const by={bank:0,fc:0,tb:0,ut:0};p.lines.forEach(l=>by[l.it.kind]+=l.amt);
@@ -876,7 +886,7 @@ function chatAnswer(k){
   case"spread":return"The insured limit is "+rs(INSURED)+" per institution, so "+rs(tot)+" needs at least "+Math.ceil(tot/INSURED)+" places to stay fully covered if it were all in deposits. This plan uses "+inst+" banks or companies"+(tb?" plus Treasury bills":"")+(ut?" and unit trusts":"")+".";
   case"ut":return ut?"Unit trusts hold "+rs(ut)+" ("+pct(ut)+") here. Their return is not fixed or guaranteed, can rise or fall, and the money is not covered by deposit insurance. Each dealer states its return on its own basis, so the figures are not like for like with FD rates. The profile caps unit trusts so a fall would only hit part of your money.":"No unit trusts are in this plan"+(A.p.rule.ut===0?" because "+A.p.rule.name+" does not use them.":(pass?", for example because they are switched off above.":", because they need a pass."))+" When used, their return is not fixed or guaranteed and they are not covered by deposit insurance.";
   case"fc":return fc?"Finance companies hold "+rs(fc)+" ("+pct(fc)+"). They are not banks. The credit rating is shown beside each name, and the profile only uses companies rated "+A.p.rule.fcMin+" or better. A rating is an opinion, not a guarantee, and deposits are covered only up to "+rs(INSURED)+" per company.":"No finance companies are in this plan"+(A.p.rule.fc===0?" because "+A.p.rule.name+" does not use them.":(pass?", for example because they are switched off above.":", because they need a pass."))+" When used, only well-rated companies are allowed, and each is limited to "+rs(INSURED)+".";
-  case"tax":return"Fixed deposit returns are shown after "+Math.round((+$("wf").value||0))+"% withholding tax. Treasury bill returns are shown before tax, because none is withheld at source. Unit trust returns are shown as the dealer states them, with tax not worked out. Confirm the rates with the Inland Revenue Department.";
+  case"tax":return"Fixed deposit and unit trust returns are shown after "+Math.round((+$("wf").value||0))+"% withholding tax. Treasury bill returns are shown before tax, because none is withheld at source, but the discount is still taxable income. Confirm the rates with the Inland Revenue Department.";
   case"confirm":return"Rates change and each provider sets its own terms, so confirm before you deposit. Ask the bank or company for the current rate for your tenure, whether it is quoted as AER or a nominal rate, the minimum amount, what happens if you withdraw early, and whether interest is paid at the end or monthly. You can use the amounts and terms in the plan above when you ask. The “Share on WhatsApp” and “Save as PDF” buttons under the plan help you take it with you.";
   case"cancel":return"Once your pass is active, use “Manage or cancel your subscription” in the pass box at the top of the page. Your pass stays active until the end of the period you paid for. If you cannot see that link, email info@investmeconsultants.com and we will help.";
   case"fresh":return"Rates: "+lastMsg+" If you edited a rate or the T-bill yield, your figure is used.";
