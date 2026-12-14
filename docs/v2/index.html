@@ -499,12 +499,20 @@ function growth(r,t){ /* total interest per 1 rupee for the tenure; AER; and the
   const g=Math.pow(1+r.rate/100,t)-1;return{g,aer:r.rate,nom:(r.nominal==null?null:r.nominal)}
 }
 function run(){
+  if(KIND==="ut"){ /* the plan and recommendations stay on screen: they are built from the bank, finance company, Treasury bill and unit trust data, not from the table below */
+    const k=KIND,nm=NAMES;KIND="bank";NAMES=BANK_NAMES;
+    try{run2()}finally{KIND=k;NAMES=nm}
+    const a=document.querySelector(".lrh"),b=$("rh");if(a)a.textContent="Live rates";if(b)b.textContent="Today’s rates";
+    renderUT();return;
+  }
+  run2();
+}
+function run2(){
   applyTB();
   {const pt0=periodText($("mon").value),isU=KIND==="ut";
    const a=document.querySelector(".lrh"),b=$("rh");
    if(a)a.textContent=isU?"Live rates":"Live rates for "+pt0;
    if(b)b.textContent=isU?"Today’s rates":"Today’s rates for "+pt0;}
-  if(KIND==="ut"){renderUT();return}
     if(KIND==="fin"){buildFin();$("finnote").textContent="Finance companies are not banks. Check each company’s credit rating and deposit insurance cover (Rs. 1,100,000 per depositor per company) before depositing. "+finMsg()}
   echoAmt("amt","aecho");echoAmt("target","techo");
   try{solveGoal()}catch(e){window._goal=null;try{$("amt").readOnly=false}catch(_){}}
@@ -1080,19 +1088,17 @@ function renderUT(){
   $("jmsg").textContent=pass?("Unit trust returns are read from the dealer websites"+(f?" (last check "+f.slice(0,16).replace("T"," ")+" UTC)":"")+" and refreshed about every hour."):"Free preview: saved unit trust returns. A pass shows returns read automatically about every hour.";
 }
 function setMode(){
-  const ut=KIND==="ut",card=$("inst").closest("section"),lr=$("liverates");
-  /* the "View live rates for" box sits inside the plan card, so it must stay on screen in every mode or there is no way back */
+  const ut=KIND==="ut",lr=$("liverates");
+  /* only the rates table area changes; the plan above always stays */
   if(!lr.contains($("utcard")))lr.appendChild($("utcard"));
   const u=$("utcard");u.style.border="0";u.style.padding="0";u.style.background="none";
-  [...card.children].forEach(el=>{if(el!==lr)el.style.display=ut?"none":""});
   [...lr.children].forEach(el=>{
-    const keep=el===u||el.classList.contains("lrh")||el.id==="inst"||el.id==="finnote"||(el.tagName==="LABEL"&&el.htmlFor==="inst");
     if(el===u)return;
+    const keep=el.classList.contains("lrh")||el.id==="inst"||el.id==="finnote"||(el.tagName==="LABEL"&&el.htmlFor==="inst");
     if(!keep)el.style.display=ut?"none":"";
   });
   u.style.display=ut?"":"none";
   $("finnote").style.display=KIND==="fin"?"":"none";
-  $("chatfab").style.display=ut?"none":"";if(ut)closeChat();
 }
 let MANUAL=null;
 async function loadManual(){try{const r=await fetch("../manual_rates.json?t="+Date.now());if(r.ok)MANUAL=await r.json()}catch(e){}}
