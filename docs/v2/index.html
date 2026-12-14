@@ -1080,13 +1080,17 @@ function renderUT(){
   $("jmsg").textContent=pass?("Unit trust returns are read from the dealer websites"+(f?" (last check "+f.slice(0,16).replace("T"," ")+" UTC)":"")+" and refreshed about every hour."):"Free preview: saved unit trust returns. A pass shows returns read automatically about every hour.";
 }
 function setMode(){
-  const ut=KIND==="ut",card=$("inst").closest("section");
-  [...card.children].forEach(el=>{
-    const keep=el.id==="inst"||el.id==="jmsg"||el.id==="rf"||el.id==="finnote"||(el.tagName==="LABEL"&&el.htmlFor==="inst");
+  const ut=KIND==="ut",card=$("inst").closest("section"),lr=$("liverates");
+  /* the "View live rates for" box sits inside the plan card, so it must stay on screen in every mode or there is no way back */
+  if(!lr.contains($("utcard")))lr.appendChild($("utcard"));
+  const u=$("utcard");u.style.border="0";u.style.padding="0";u.style.background="none";
+  [...card.children].forEach(el=>{if(el!==lr)el.style.display=ut?"none":""});
+  [...lr.children].forEach(el=>{
+    const keep=el===u||el.classList.contains("lrh")||el.id==="inst"||el.id==="finnote"||(el.tagName==="LABEL"&&el.htmlFor==="inst");
+    if(el===u)return;
     if(!keep)el.style.display=ut?"none":"";
   });
-  $("utcard").style.display=ut?"":"none";
-  document.querySelector("section[aria-live]").style.display=ut?"none":"";
+  u.style.display=ut?"":"none";
   $("finnote").style.display=KIND==="fin"?"":"none";
   $("chatfab").style.display=ut?"none":"";if(ut)closeChat();
 }
