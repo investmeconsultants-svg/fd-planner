@@ -316,7 +316,7 @@ h2{font:600 20px/1.2 Newsreader,Georgia,serif;margin:22px 0 8px}
 <select id="mon"><option value="1">1 month</option><option value="3">3 months</option><option value="100d">100 days</option><option value="6">6 months</option><option value="200d">200 days</option><option value="9">9 months</option><option value="12" selected>12 months</option><option value="13">13 months</option><option value="15">15 months</option><option value="18">18 months</option><option value="24">24 months</option><option value="25">25 months</option><option value="30">30 months</option><option value="36">36 months</option><option value="48">48 months</option><option value="60">60 months</option></select></div>
 <div><label for="aprof">How much risk suits you?<button class="i" type="button" aria-label="More information" data-tip="Low risk: banks (not development banks) and Treasury bills only. Medium risk: adds finance companies rated A- or better (up to 30%) and unit trusts (up to 10%). High risk: finance companies rated BBB- or better (up to 40%) and unit trusts (up to 25%). You can also choose one product only: fixed deposits, unit trusts or Treasury bills.">i</button></label>
 <select id="aprof"><optgroup label="By risk level"><option value="conservative">Low risk</option><option value="balanced" selected>Medium risk</option><option value="aggressive">High risk</option></optgroup><optgroup label="One product only"><option value="fdonly">Fixed deposits only</option><option value="utonly">Unit trusts only</option><option value="tbonly">Treasury bills only</option></optgroup></select></div>
-<div><label for="liq">Might you need some of it early?<button class="i" type="button" aria-label="More information" data-tip="Money you may need before the end is kept where it can come back sooner: unit trusts first, which can be sold at any time without a penalty, then 1 to 3 month deposits or short Treasury bills. This usually earns a little less. It only applies when your period is longer than about 3 months.">i</button></label>
+<div><label for="liq">Might you need some of it early?<button class="i" type="button" aria-label="More information" data-tip="Money you may need before the end is kept where it can come back sooner: unit trusts (sold at any time without a penalty), 1 to 3 month deposits or short Treasury bills, whichever pays most after tax, within your risk limits. This usually earns a little less. It only applies when your period is longer than about 3 months.">i</button></label>
 <select id="liq"><option value="0">No, I can wait to the end</option><option value="10">Yes, about 10%</option><option value="20">Yes, about 20%</option><option value="30">Yes, about 30%</option><option value="50">Yes, about half</option></select></div>
 </div>
 <details class="mini"><summary>Choose which products to use</summary>
@@ -567,7 +567,13 @@ function utBest(){
   return best;
 }
 /* ---------- best allocation (v2) ---------- */
-const MIN_TB=250000,MIN_LINE=100000;
+const MIN_TB=250000;
+/* Minimum fixed deposit per institution (standard FD, LKR). Order of use:
+   1) a "min" field on that tenure's rate in the rate files (e.g. a special offer),
+   2) this table, 3) MIN_FD_DEFAULT. Add or correct names here as you check them. */
+const MIN_FD_DEFAULT=10000;
+const MIN_FD={"NSB":1000,"People's Bank":5000,"DFCC":10000,"SDB":10000,"LB Finance":5000};
+function minDep(kind,n,k){const d=(kind==="fin"?FDATA:DATA)[n]||{};const r=d.rates&&d.rates[k];return +(r&&r.min)||+d.min||MIN_FD[n]||MIN_FD_DEFAULT}
 const DEV_BANKS=["SDB","RDB"];
 const RISK_RULES={
   conservative:{bank:true,noDev:true,tb:true,fc:0,ut:0,fcMin:"",name:"Low risk"},
@@ -625,7 +631,7 @@ function allocate(amt,prof,m,wf,liqPct,allow0){
     tenors.forEach(k=>{
       const g=getK(kind,n,k);if(g.rate==null)return;
       const tt=yearsOf(k),r=growth(g,tt);const y=r.aer*(1-wf);
-      if(!best||y>best.y){const nom=r.nom!=null?r.nom:(Math.pow(1+r.aer/100,tt)-1)/tt*100;best={y,gf:r.g*(1-wf),term:periodText(k),aer:r.aer,nom}}
+      if(!best||y>best.y){const nom=r.nom!=null?r.nom:(Math.pow(1+r.aer/100,tt)-1)/tt*100;best={y,gf:r.g*(1-wf),term:periodText(k),aer:r.aer,nom,min:minDep(kind,n,k)}}
     });return best;
   }
   const bankOK=n=>!(rule.noDev&&DEV_BANKS.indexOf(n)>=0);
@@ -637,11 +643,11 @@ function allocate(amt,prof,m,wf,liqPct,allow0){
     if(useBank)BANK_NAMES.forEach(n=>{
       if(!bankOK(n))return;
       if(freeSet&&!freeSet.has(n)&&sleeve==="main")return;
-      const b=bestFD(n,"bank",tenors);if(b)out.push({key:n+"|"+sleeve,name:n,base:n,kind:"bank",label:"Bank fixed deposit",term:b.term,y:b.y,gf:b.gf,aer:b.aer,nom:b.nom,sleeve});
+      const b=bestFD(n,"bank",tenors);if(b)out.push({key:n+"|"+sleeve,name:n,base:n,kind:"bank",label:"Bank fixed deposit",term:b.term,y:b.y,gf:b.gf,aer:b.aer,nom:b.nom,min:b.min,sleeve});
     });
-    if(useFC&&sleeve==="main")FIN_NAMES.forEach(n=>{
+    if(useFC)FIN_NAMES.forEach(n=>{
       const d=FDATA[n];if(!d||ratingRank(d.rating)>RATING_ORDER.indexOf(rule.fcMin))return;
-      const b=bestFD(n,"fin",tenors);if(b)out.push({key:n+"|"+sleeve,name:n+" ("+d.rating+")",base:n,kind:"fc",label:"Finance company fixed deposit",term:b.term,y:b.y,gf:b.gf,aer:b.aer,nom:b.nom,sleeve});
+      const b=bestFD(n,"fin",tenors);if(b)out.push({key:n+"|"+sleeve,name:n+" ("+d.rating+")",base:n,kind:"fc",label:"Finance company fixed deposit",term:b.term,y:b.y,gf:b.gf,aer:b.aer,nom:b.nom,min:b.min,sleeve});
     });
     if(useTB){
       const days=sleeve==="main"?tbTenor():91;
@@ -649,12 +655,12 @@ function allocate(amt,prof,m,wf,liqPct,allow0){
     }
     if(useUT){
       const fl=utFunds();
-      fl.forEach(f=>out.push({key:"ut|"+f.name+"|"+sleeve,name:f.name,kind:"ut",label:"Unit trust"+(f.basis?", "+f.basis:""),asat:f.asat,term:"No fixed term",y:f.ret*(1-wf),gf:f.ret/100*hz*(1-wf),aer:null,nom:f.ret,cap:st.utCap/Math.min(2,fl.length),sleeve}));
+      fl.forEach(f=>out.push({key:"ut|"+f.name+"|"+sleeve,name:f.name,kind:"ut",label:"Unit trust"+(f.basis?", "+f.basis:""),asat:f.asat,term:"No fixed term",y:f.ret*(1-wf),gf:f.ret/100*hz*(1-wf),aer:null,nom:f.ret,cap:st.utCap,sleeve}));
     }
     return out;
   }
   function fill(list,need,preferUT){
-    list.sort((a,b)=>preferUT&&(a.kind==='ut')!==(b.kind==='ut')?(a.kind==='ut'?-1:1):b.y-a.y);
+    list.sort((a,b)=>b.y-a.y);
     let left=need;
     for(const it of list){
       if(left<=0)break;
@@ -663,8 +669,9 @@ function allocate(amt,prof,m,wf,liqPct,allow0){
       if(it.kind==="fc")room=Math.min(room,st.fcCap-st.fc);
       if(it.kind==="ut")room=Math.min(it.cap-(st.used["u|"+it.name]||0),st.utCap-st.ut);
       let give=Math.floor(Math.min(room,left)/1000)*1000;
-      if(give<=0||give<Math.min(MIN_LINE,need))continue;
-      if(it.kind==="tb"&&give<MIN_TB)continue;
+      /* each product's own minimum: none for unit trusts, MIN_TB for T-bills, the institution's FD minimum for deposits */
+      const mn=it.kind==="ut"?0:it.kind==="tb"?MIN_TB:(it.min||MIN_FD_DEFAULT);
+      if(give<=0||give<mn)continue;
       if(it.base)st.used[it.base]=(st.used[it.base]||0)+give;
       if(it.kind==="fc")st.fc+=give;
       if(it.kind==="ut"){st.ut+=give;st.used["u|"+it.name]=(st.used["u|"+it.name]||0)+give}
@@ -674,8 +681,8 @@ function allocate(amt,prof,m,wf,liqPct,allow0){
     return left;
   }
   let left=0;const pools=[];
-  if(liq>0){const li=items(liqT,"liq");pools.push(li);left+=fill(li,liq,true);
-    notes.push(useUT?"Money you may need early goes to unit trusts first (no penalty to sell), then to short deposits or Treasury bills.":"Money you may need early goes to 1 to 3 month deposits or short Treasury bills. Cashing a deposit early usually costs some interest.")}
+  if(liq>0){const li=items(liqT,"liq");pools.push(li);left+=fill(li,liq);
+    notes.push("Money you may need early goes to the highest return after tax among "+(useUT?"unit trusts (no penalty to sell), ":"")+"1 to 3 month deposits and short Treasury bills. Cashing a deposit early usually costs some interest.")}
   const mi=items(mainT,"main");pools.push(mi);
   left+=fill(mi,total-liq);
   if(left>0){
@@ -690,13 +697,17 @@ function allocate(amt,prof,m,wf,liqPct,allow0){
     /* leftover: Treasury bills first, then the best bank above its insured limit. Never finance companies or unit trusts beyond their limits. */
     const flat=[].concat(...pools).filter(x=>x.sleeve==="main");
     const tb=flat.filter(x=>x.kind==="tb"&&left>=MIN_TB).sort((a,b)=>b.y-a.y)[0];
-    const bk=flat.filter(x=>x.kind==="bank").sort((a,b)=>b.y-a.y)[0];
+    const bk=flat.filter(x=>x.kind==="bank"&&((st.used[x.base]||0)>0||left>=(x.min||MIN_FD_DEFAULT))).sort((a,b)=>b.y-a.y)[0];
     const pick=tb||bk;
     if(pick){
       const ex=st.lines.find(l=>l.it.key===pick.key);
-      const over=pick.kind==="bank";
+      /* flag only the part that really goes past Rs. 1,100,000 at this bank */
+      const used=pick.base?(st.used[pick.base]||0):0;
+      const excess=pick.kind==="bank"?Math.max(0,used+left-INSURED):0;
+      const over=excess>0;
+      if(pick.base)st.used[pick.base]=used+left;
       if(ex){ex.amt+=left;if(over)ex.over=true}else st.lines.push({it:pick,amt:left,over});
-      if(over)notes.push("Rs. "+f0(left)+" sits above the insured limit of Rs. "+f0(INSURED)+" in "+pick.name+". "+(pass?"Choose a higher risk level or tick more products to spread it.":"A pass unlocks more institutions to spread it."));
+      if(over)notes.push("Rs. "+f0(excess)+" sits above the insured limit of Rs. "+f0(INSURED)+" in "+pick.name+". "+(pass?"Choose a higher risk level or tick more products to spread it.":"A pass unlocks more institutions to spread it."));
       left=0;
     }else{
       const nb=!flat.some(x=>x.kind==="bank");
@@ -850,7 +861,7 @@ function renderAlloc(amt,m,wf,stdBlend){
     +'<li>No bank or finance company gets more than Rs. '+f0(INSURED)+' (the insured limit).</li>'
     +(lim.fc!=null||lim.ut!=null?'<li>'+(lim.fc!=null?'Finance companies stop at '+lim.fc+'% and need a rating of '+r.fcMin+' or better. ':'')+(lim.ut!=null?'Unit trusts stop at '+lim.ut+'%.':'')+'</li>':'')
     +'<li>Anything left goes to the next best option.</li>'
-    +(p.liq>0?'<li>Early-access money goes to unit trusts first, then short deposits or Treasury bills.</li>':'')
+    +(p.liq>0?'<li>Early-access money goes to whichever pays most after tax: unit trusts, short deposits or Treasury bills.</li>':'')
     +'</ol>'
     +'<details class="mini"><summary>What each risk setting allows</summary>'+levelsTable(prof)+'</details>'
     +p.notes.filter(n=>quiet.test(n)).map(n=>'<p class="hint">'+n+'</p>').join("")
@@ -894,8 +905,8 @@ function chatAnswer(k){
     if(tb)t+="Treasury bills take "+pct(tb)+" because "+(by("bank").length?"they pay more than the banks in this plan (best bank here "+pc(Math.max(...by("bank").map(l=>l.it.y)))+")":"the options that pay more are already at their limits")+". ";
     t+="Together this earns about "+pc(A.blend)+" a year.";return t}
   case"early":
-    if(A.p.liq>0)return rs(A.p.liq)+" is kept where it can come back sooner. Unit trusts come first, because they can be sold at any time without a penalty. Anything above the unit trust limit goes to 1 to 3 month deposits or short Treasury bills. Breaking a fixed deposit early usually costs part of the interest, and a Treasury bill sold early gets the market price, so ask the bank or dealer first. Use the button below to keep more money short.";
-    return"Nothing is kept for early access right now, so all of it is held for "+A.pt+". If you may need money sooner, tap Keep 20% short. That money goes first into unit trusts, which can be sold at any time without a penalty. Breaking a fixed deposit early usually costs part of the interest.";
+    if(A.p.liq>0)return rs(A.p.liq)+" is kept where it can come back sooner, in whichever pays most after tax: unit trusts (sold at any time without a penalty), 1 to 3 month deposits or short Treasury bills, within your risk limits. Breaking a fixed deposit early usually costs part of the interest, and a Treasury bill sold early gets the market price, so ask the bank or dealer first. Use the button below to keep more money short.";
+    return"Nothing is kept for early access right now, so all of it is held for "+A.pt+". If you may need money sooner, tap Keep 20% short. That money goes to whichever pays most among unit trusts, short deposits and Treasury bills. Breaking a fixed deposit early usually costs part of the interest.";
   case"ins":return"Fixed deposits in licensed banks and finance companies are covered up to "+rs(INSURED)+" per depositor per institution, which is why no more than that is placed in any one place. "+(tb?"Treasury bills ("+rs(tb)+") are government securities and are not part of that scheme. ":"")+(ut?"Unit trusts ("+rs(ut)+") are not covered by deposit insurance. ":"")+"Check the scheme's current terms before you deposit.";
   case"spread":return"The insured limit is "+rs(INSURED)+" per institution, so "+rs(tot)+" needs at least "+Math.ceil(tot/INSURED)+" places to stay fully covered if it were all in deposits. This plan uses "+inst+" banks or companies"+(tb?" plus Treasury bills":"")+(ut?" and unit trusts":"")+".";
   case"ut":return ut?"Unit trusts hold "+rs(ut)+" ("+pct(ut)+") here. Their return is not fixed or guaranteed, can rise or fall, and the money is not covered by deposit insurance. Each dealer states its return on its own basis, so the figures are not like for like with FD rates. The profile caps unit trusts so a fall would only hit part of your money.":"No unit trusts are in this plan"+(A.p.rule.ut===0?" because "+A.p.rule.name+" does not use them.":(pass?", for example because they are switched off above.":", because they need a pass."))+" When used, their return is not fixed or guaranteed and they are not covered by deposit insurance.";
