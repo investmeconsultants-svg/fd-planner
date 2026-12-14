@@ -250,6 +250,8 @@ h2{font:600 20px/1.2 Newsreader,Georgia,serif;margin:22px 0 8px}
 }
 
 #rates input{width:84px;min-width:0}
+#utcard .note{display:none}
+#rdesc{margin:8px 0 14px;max-width:70ch}
 </style>
 </head>
 <body>
@@ -285,10 +287,10 @@ h2{font:600 20px/1.2 Newsreader,Georgia,serif;margin:22px 0 8px}
 <p class="hint tiptext" id="tbhint">Enter the yield for the same tenure (91, 182 or 364 days) from the Central Bank auction result.</p>
 <label for="tbm">Dealer margin (points below auction yield)<button class="i" type="button" aria-label="More information" data-tip="The yield above is the Central Bank auction result. A dealer or bank usually quotes its own rate. Enter how many points lower it is, and the plan will use that.">i</button></label>
 <input id="tbm" type="number" step="0.05" min="0" value="0">
-<label for="wf">Withholding tax on FDs and unit trusts (%)<button class="i" type="button" aria-label="More information" data-tip="The same rate is taken off fixed deposit and unit trust returns. T-bill interest is shown before tax, because no tax is withheld at source on Treasury bills. Confirm the rate with the Inland Revenue Department.">i</button></label>
+<label for="wf">Withholding tax on FDs and unit trusts (%)<button class="i" type="button" aria-label="More information" data-tip="The same rate is taken off fixed deposit and unit trust returns. T-bill interest has no withholding tax, because none is withheld at source on Treasury bills. Confirm the rate with the Inland Revenue Department.">i</button></label>
 <input id="wf" type="number" step="0.5" value="10">
-<label for="wt">Tax on Treasury bill discount (%)<button class="i" type="button" aria-label="More information" data-tip="No tax is taken at source on Treasury bills, but a resident’s discount is still taxable income (Inland Revenue notice PN/IT/2024-03). We assume 10% so Treasury bills are compared fairly with deposits. Set 0 if you pay no tax on it. Confirm with the Inland Revenue Department.">i</button></label>
-<input id="wt" type="number" step="0.5" value="10">
+<label for="wt">Withholding tax on Treasury bills (%)<button class="i" type="button" aria-label="More information" data-tip="No tax is withheld at source on Treasury bills, so this is 0 and the plan compares withholding tax only. A resident’s discount can still count as taxable income (Inland Revenue notice PN/IT/2024-03). Enter a rate here if you want to include it. Confirm with the Inland Revenue Department.">i</button></label>
+<input id="wt" type="number" step="0.5" value="0">
 </details>
 <button id="rf" type="button" style="margin-top:14px;width:100%;padding:9px;border:1px solid var(--fd);border-radius:6px;background:var(--fd);color:var(--on);font:inherit;font-weight:600;cursor:pointer">Refresh live rates</button>
 <p class="hint" id="jmsg">Starting...</p>
@@ -316,7 +318,7 @@ h2{font:600 20px/1.2 Newsreader,Georgia,serif;margin:22px 0 8px}
 <select id="mon"><option value="1">1 month</option><option value="3">3 months</option><option value="100d">100 days</option><option value="6">6 months</option><option value="200d">200 days</option><option value="9">9 months</option><option value="12" selected>12 months</option><option value="13">13 months</option><option value="15">15 months</option><option value="18">18 months</option><option value="24">24 months</option><option value="25">25 months</option><option value="30">30 months</option><option value="36">36 months</option><option value="48">48 months</option><option value="60">60 months</option></select></div>
 <div><label for="aprof">How much risk suits you?<button class="i" type="button" aria-label="More information" data-tip="Low risk: banks (not development banks) and Treasury bills only. Medium risk: adds finance companies rated A- or better (up to 30%) and unit trusts (up to 10%). High risk: finance companies rated BBB- or better (up to 40%) and unit trusts (up to 25%). You can also choose one product only: fixed deposits, unit trusts or Treasury bills.">i</button></label>
 <select id="aprof"><optgroup label="By risk level"><option value="conservative">Low risk</option><option value="balanced" selected>Medium risk</option><option value="aggressive">High risk</option></optgroup><optgroup label="One product only"><option value="fdonly">Fixed deposits only</option><option value="utonly">Unit trusts only</option><option value="tbonly">Treasury bills only</option></optgroup></select></div>
-<div><label for="liq">Might you need some of it early?<button class="i" type="button" aria-label="More information" data-tip="Money you may need before the end is kept where it can come back sooner: unit trusts (sold at any time without a penalty), 1 to 3 month deposits or short Treasury bills, whichever pays most after tax, within your risk limits. This usually earns a little less. It only applies when your period is longer than about 3 months.">i</button></label>
+<div><label for="liq">Might you need some of it early?<button class="i" type="button" aria-label="More information" data-tip="Money you may need before the end is kept where it can come back sooner: unit trusts (sold at any time without a penalty), 1 to 3 month deposits or short Treasury bills, whichever pays most after withholding tax, within your risk limits. This usually earns a little less. It only applies when your period is longer than about 3 months.">i</button></label>
 <select id="liq"><option value="0">No, I can wait to the end</option><option value="10">Yes, about 10%</option><option value="20">Yes, about 20%</option><option value="30">Yes, about 30%</option><option value="50">Yes, about half</option></select></div>
 </div>
 <details class="mini"><summary>Choose which products to use</summary>
@@ -325,7 +327,8 @@ h2{font:600 20px/1.2 Newsreader,Georgia,serif;margin:22px 0 8px}
 <div class="more" id="liverates"><h2 class="lrh">Live rates</h2>
 <label for="inst">View live rates for<button class="i" type="button" aria-label="More information" data-tip="Rates update about every hour with a pass, read from the bank, finance company and dealer websites. Without a pass you see saved snapshot rates, which may be old.">i</button></label>
 <select id="inst"><option value="bank" selected>Banks</option><option value="fin">Finance companies</option><option value="ut">Authorised Primary Dealers (unit trusts)</option></select>
-<p class="hint" id="finnote" style="display:none">Finance companies are not banks. Check each company’s credit rating and deposit insurance cover before depositing.</p>
+<p class="hint" id="rdesc"></p>
+<p class="hint" id="finnote" style="display:none!important">Finance companies are not banks. Check each company’s credit rating and deposit insurance cover before depositing.</p>
 
 <div id="legacy" hidden>
 <div class="big" id="head"></div>
@@ -337,17 +340,17 @@ h2{font:600 20px/1.2 Newsreader,Georgia,serif;margin:22px 0 8px}
 <h2>FD split by bank</h2>
 <div class="scroll"><table id="split"></table></div>
 </div>
-<p class="hint" id="longnote"></p>
+<p class="hint" id="longnote" style="display:none!important"></p>
 <h2 id="rh">Today’s rates</h2>
 <div class="scroll"><table id="rates"></table></div>
-<p class="hint">Rates are shown as AER, the yearly rate after compounding.<button class="i" type="button" aria-label="More information" data-tip="Where a bank publishes an AER for the tenure, the AER is used; where only a nominal rate is published, the AER is worked out from it. Rows marked Snapshot are rates read from the bank pages earlier and are replaced as live reads finish. Nominal is the simple yearly rate that pays the same at maturity as the AER; it is the figure the bank or company publishes where one was read, otherwise it is worked out from the AER. Net interest is for the tenure you pick, paid at maturity, after withholding tax. Check any rate with the bank before depositing. Deposit insurance covers up to Rs. 1,100,000 per depositor per institution. This is an illustration, not financial advice.">i</button></p>
+<p class="hint" id="ratesnote" style="display:none!important">Rates are shown as AER, the yearly rate after compounding.<button class="i" type="button" aria-label="More information" data-tip="Where a bank publishes an AER for the tenure, the AER is used; where only a nominal rate is published, the AER is worked out from it. Rows marked Snapshot are rates read from the bank pages earlier and are replaced as live reads finish. Nominal is the simple yearly rate that pays the same at maturity as the AER; it is the figure the bank or company publishes where one was read, otherwise it is worked out from the AER. Net interest is for the tenure you pick, paid at maturity, after withholding tax. Check any rate with the bank before depositing. Deposit insurance covers up to Rs. 1,100,000 per depositor per institution. This is an illustration, not financial advice.">i</button></p>
 </div>
 </section>
 </div>
 <section class="card" id="faq" aria-label="Questions and answers">
 <h2 class="top" style="font-size:20px">Questions and answers</h2>
 <details><summary>What does this planner do?</summary><p>It compares fixed deposit, Treasury bill and unit trust rates in Sri Lanka and shows a way to spread your money for the highest return from today’s published rates, within the risk level you choose. Professional rate terminals cost thousands a year, so this puts the same kind of comparison in one place for individuals. It is information, not financial advice.</p></details>
-<details><summary>How does the planner decide how much goes where?</summary><p>You choose a risk setting: Low, Medium or High, or one product only. The setting decides which products are allowed. The planner then ranks the allowed options by interest after tax and fills from the top, never putting more than Rs. 1,100,000 in one bank or finance company, and never more than the setting allows in finance companies and unit trusts. Anything left goes to the next best option. The plan shows each institution, the amount, the interest, the AER and the nominal rate.</p></details>
+<details><summary>How does the planner decide how much goes where?</summary><p>You choose a risk setting: Low, Medium or High, or one product only. The setting decides which products are allowed. The planner then ranks the allowed options by interest after withholding tax and fills from the top, never putting more than Rs. 1,100,000 in one bank or finance company, and never more than the setting allows in finance companies and unit trusts. Anything left goes to the next best option. The plan shows each institution, the amount, the interest, the AER and the nominal rate.</p></details>
 <details><summary>What do I get with a pass?</summary><p>Live rates for all banks, finance companies and unit trusts, refreshed about every hour, plus the latest weekly Treasury bill auction. A pass lasts 2 months and renews until you cancel.</p></details>
 <details><summary>How do I cancel?</summary><p>Once your pass is active, use “Manage or cancel your subscription” in the pass box at the top. Your pass stays active until the end of the period you paid for.</p></details>
 <details><summary>Can I use my pass on another phone?</summary><p>A pass works on one device at a time. To move it to a new device, email us and we will help.</p></details>
@@ -498,7 +501,22 @@ function growth(r,t){ /* total interest per 1 rupee for the tenure; AER; and the
   if(r.basis==="nominal"){const g=r.rate/100*t;return{g,aer:(Math.pow(1+g,1/t)-1)*100,nom:r.rate}}
   const g=Math.pow(1+r.rate/100,t)-1;return{g,aer:r.rate,nom:(r.nominal==null?null:r.nominal)}
 }
+const DESC_TIP="Where a bank publishes an AER for the tenure, the AER is used; where only a nominal rate is published, the AER is worked out from it. Rows marked Snapshot are rates read from the bank pages earlier and are replaced as live reads finish. Nominal is the simple yearly rate that pays the same at maturity as the AER; it is the figure the bank or company publishes where one was read, otherwise it is worked out from the AER. Net interest is for the tenure you pick, paid at maturity, after withholding tax. Check any rate with the bank before depositing. Deposit insurance covers up to Rs. 1,100,000 per depositor per institution. This is an illustration, not financial advice.";
+const DESC_TIP_UT="Each dealer states its return on its own basis (for example a 30-day annualised return or a year-to-date return), so the figures are not like for like with a fixed deposit AER or with each other. Returns can rise or fall and are not guaranteed. The plan above applies your withholding tax setting to unit trust returns. Read the fund’s fact sheet first. This is an illustration, not financial advice.";
+function slWhen(d){const t=d instanceof Date?d:new Date(/[zZ]|[+-]\d\d:?\d\d$/.test(String(d))?d:String(d)+"Z");if(isNaN(t))return"";return t.toLocaleString("en-GB",{timeZone:"Asia/Colombo",day:"numeric",month:"short",hour:"2-digit",minute:"2-digit",hour12:false})+" (Sri Lanka time)"}
+function updateDesc(){
+  const el=$("rdesc");if(!el)return;
+  const t=KIND==="ut"?"Unit trust returns are read from the primary dealers’ websites. They are not fixed or guaranteed, and unit trusts are not covered by deposit insurance.":
+    KIND==="fin"?"Finance company rates are read from each company’s website and shown as AER, the yearly rate after compounding. Finance companies are not banks, so check each company’s credit rating and deposit insurance cover (Rs. 1,100,000 per depositor per company) before depositing.":
+    "Bank rates are read from each bank’s website and shown as AER, the yearly rate after compounding. Check any rate with the bank before depositing.";
+  let when="";
+  if(pass){const src=KIND==="ut"?(UTLIVE&&UTLIVE.fetched_at):KIND==="fin"?(FLIVE&&FLIVE.fetched_at):window.RATES_AT;const w=src?slWhen(src):"";when=w?"Last updated: "+w:"Last updated: not available yet"}
+  else when="Free preview: saved rates, not live. A pass shows the last updated time.";
+  el.innerHTML=escH(t)+tipBtn(KIND==="ut"?DESC_TIP_UT:DESC_TIP)+'<br><b>'+escH(when)+'</b>';
+}
+function escH(t){return String(t).replace(/&/g,"&amp;").replace(/</g,"&lt;")}
 function run(){
+  updateDesc();
   if(KIND==="ut"){ /* the plan and recommendations stay on screen: they are built from the bank, finance company, Treasury bill and unit trust data, not from the table below */
     const k=KIND,nm=NAMES;KIND="bank";NAMES=BANK_NAMES;
     try{run2()}finally{KIND=k;NAMES=nm}
@@ -560,7 +578,6 @@ function run2(){
     /* AER and nominal are linked: nominal = ((1+AER)^t - 1)/t. The stored value is always the AER. */
     OVR[m][i.dataset.b]=i.dataset.k==="nom"?(Math.pow(1+v/100*t,1/t)-1)*100:v;
     setTimeout(run,0)});
-  longNote(m,rows.length?rows[0].aer:0);
   const aer=rows.filter(x=>x.basis==="AER").length,nom=rows.filter(x=>x.basis==="nominal").length;
   $("jmsg").textContent=pass?lastMsg+" "+rows.length+" of "+NAMES.length+(KIND==="fin"?" companies":" banks")+" have a "+TL[m]+" rate.":lastMsg;
 }
@@ -659,7 +676,7 @@ function allocate(amt,prof,m,wf,liqPct,allow0){
     });
     if(useTB){
       const days=sleeve==="main"?tbTenor():91;
-      if(days){const y=tbYield(days);if(y>0)out.push({key:"tb|"+sleeve,name:"Treasury bill",kind:"tb",label:"Treasury bill, auction yield"+(tbMargin()?" less "+tbMargin()+" points":""),term:days+" days",y:(Math.pow(1+y/100*days/365,365/days)-1)*100*(1-wtx),gf:y/100*days/365*(1-wtx),aer:null,nom:y,sleeve});}
+      if(days){const y=tbYield(days);if(y>0)out.push({key:"tb|"+sleeve,name:"Treasury bill",kind:"tb",label:"Treasury bill, auction yield"+(tbMargin()?" less "+tbMargin()+" points":""),term:days+" days",y:(Math.pow(1+y/100*days/364,365/days)-1)*100*(1-wtx),gf:y/100*days/364*(1-wtx),aer:null,nom:y,sleeve});}
     }
     if(useUT){
       const fl=utFunds();
@@ -690,7 +707,7 @@ function allocate(amt,prof,m,wf,liqPct,allow0){
   }
   let left=0;const pools=[];
   if(liq>0){const li=items(liqT,"liq");pools.push(li);left+=fill(li,liq);
-    notes.push("Money you may need early goes to the highest return after tax among "+(useUT?"unit trusts (no penalty to sell), ":"")+"1 to 3 month deposits and short Treasury bills. Cashing a deposit early usually costs some interest.")}
+    notes.push("Money you may need early goes to the highest return after withholding tax among "+(useUT?"unit trusts (no penalty to sell), ":"")+"1 to 3 month deposits and short Treasury bills. Cashing a deposit early usually costs some interest.")}
   const mi=items(mainT,"main");pools.push(mi);
   left+=fill(mi,total-liq);
   if(left>0){
@@ -760,8 +777,8 @@ function fmtInput(el){
 function planText(){
   const A=window._A;if(!A)return"";
   const mg={};A.p.lines.forEach(l=>{const k=l.it.name+"|"+l.it.term+"|"+l.it.sleeve;if(!mg[k])mg[k]={it:l.it,amt:0,int:0};mg[k].amt+=l.amt;mg[k].int+=l.int});
-  const rows=Object.values(mg).sort((a,b)=>b.amt-a.amt).map(l=>"- "+l.it.name+" ("+l.it.label+(l.it.term!=="No fixed term"?", "+l.it.term:"")+"): LKR "+f0(l.amt)+", interest LKR "+f0(l.int/(1-Math.min(.99,(l.it.kind==="tb"?(+$("wt").value||0):(+$("wf").value||0))/100)))+", tax LKR "+f0(l.int/(1-Math.min(.99,(l.it.kind==="tb"?(+$("wt").value||0):(+$("wf").value||0))/100))-l.int)+", net interest LKR "+f0(l.int)+", AER "+(l.it.aer!=null?pc(l.it.aer):"n/a")+", "+(l.it.kind==="tb"?"yield":"nominal")+" "+(l.it.nom!=null?pc(l.it.nom):"n/a")).join("\n");
-  return "My plan from the InvestMe Fixed Income Planner\n\nTotal amount: LKR "+f0(A.sum)+" for "+A.pt+" ("+A.p.rule.name+")\nNet interest after tax: LKR "+f0(A.est)+" (about "+pc(A.blend)+" a year)\n\nRecommended institutions:\n"+rows+"\n\nInformation only, not financial advice. Confirm every rate with the bank or company before you deposit.\nhttps://planner.investmeconsultants.com";
+  const rows=Object.values(mg).sort((a,b)=>b.amt-a.amt).map(l=>"- "+l.it.name+" ("+l.it.label+(l.it.term!=="No fixed term"?", "+l.it.term:"")+"): LKR "+f0(l.amt)+", interest LKR "+f0(l.int/(1-Math.min(.99,(l.it.kind==="tb"?(+$("wt").value||0):(+$("wf").value||0))/100)))+", WHT LKR "+f0(l.int/(1-Math.min(.99,(l.it.kind==="tb"?(+$("wt").value||0):(+$("wf").value||0))/100))-l.int)+", net interest LKR "+f0(l.int)+", AER "+(l.it.aer!=null?pc(l.it.aer):"n/a")+", "+(l.it.kind==="tb"?"yield":"nominal")+" "+(l.it.nom!=null?pc(l.it.nom):"n/a")).join("\n");
+  return "My plan from the InvestMe Fixed Income Planner\n\nTotal amount: LKR "+f0(A.sum)+" for "+A.pt+" ("+A.p.rule.name+")\nNet interest after WHT: LKR "+f0(A.est)+" (about "+pc(A.blend)+" a year)\n\nRecommended institutions:\n"+rows+"\n\nInformation only, not financial advice. Confirm every rate with the bank or company before you deposit.\nhttps://planner.investmeconsultants.com";
 }
 document.addEventListener("click",e=>{
   const b=e.target.closest&&e.target.closest("button[data-act]");if(!b)return;
@@ -823,8 +840,8 @@ function renderAlloc(amt,m,wf,stdBlend){
   const rows=Object.values(mg).sort((a,b)=>b.amt-a.amt);
   const G=window._goal;
   const rl=p.rule.name;
-  const RT=tipBtn('Rates used: '+lastMsg+' Interest assumes each deposit is held to the end of its term. Returns are after tax: fixed deposits and unit trusts at the withholding rate, Treasury bills at the rate set below.');
-  let h='<div class="hero"><div class="hh"><div><span>'+((G&&G.A)?'To earn about LKR '+f0(G.T)+', invest':'Amount to invest')+'</span><b>LKR '+f0(sum)+'</b></div><div><span>Net interest after tax'+RT+'</span><b>LKR '+f0(est)+'</b></div></div><small>'+pt+' · '+rl+' · about '+pc(blend)+' a year'+ratesAgo()+'</small></div>';
+  const RT=tipBtn('Rates used: '+lastMsg+' Interest assumes each deposit is held to the end of its term. Returns are after withholding tax: fixed deposits and unit trusts at the withholding rate, Treasury bills at the rate set below.');
+  let h='<div class="hero"><div class="hh"><div><span>'+((G&&G.A)?'To earn about LKR '+f0(G.T)+', invest':'Amount to invest')+'</span><b>LKR '+f0(sum)+'</b></div><div><span>Net interest after WHT'+RT+'</span><b>LKR '+f0(est)+'</b></div></div><small>'+pt+' · '+rl+' · about '+pc(blend)+' a year'+ratesAgo()+'</small></div>';
   h+='<h3 class="rec">Recommended institutions</h3>';
   {const COL={bank:"var(--c-bank)",fc:"var(--c-fc)",tb:"var(--c-tb)",ut:"var(--c-ut)"};
    const by0={bank:0,fc:0,tb:0,ut:0};p.lines.forEach(l=>by0[l.it.kind]+=l.amt);
@@ -843,20 +860,20 @@ function renderAlloc(amt,m,wf,stdBlend){
   const gI=l=>{const r=taxR(l.it.kind);return r<1?l.int/(1-r):l.int};
   const gTot=rows.reduce((a,l)=>a+gI(l),0);
   h+='<p class="swipe">Swipe sideways to see every column.</p>';
-  h+='<div class="scroll"><table class="rt"><thead><tr><th>Institution</th><th class="n">Amount</th><th class="n">Interest</th><th class="n">Tax</th><th class="n">Net interest</th><th class="n">AER</th><th class="n">Nominal</th></tr></thead><tbody>';
+  h+='<div class="scroll"><table class="rt"><thead><tr><th>Institution</th><th class="n">Amount</th><th class="n">Interest</th><th class="n">WHT</th><th class="n">Net interest</th><th class="n">AER</th><th class="n">Nominal</th></tr></thead><tbody>';
   rows.forEach(l=>{
     const it=l.it,k=it.kind;
     const sub=(k==="bank"||k==="fc"?"Fixed deposit":k==="tb"?"Treasury bill":"Unit trust")+(k==="ut"?(it.asat?" · "+utDate(it.asat):""):" · "+it.term)+(it.sleeve==="liq"?" · early access":"");
     h+='<tr><td data-l="Institution"><b>'+it.name+'</b><small>'+sub+(l.over?' · <span class="warn">above insured limit</span>':'')+'</small></td>'
       +'<td class="n" data-l="Amount (LKR)"><b>'+f0(l.amt)+'</b><small>'+Math.round(l.amt/sum*100)+'%</small></td>'
       +'<td class="n" data-l="Interest (LKR)">'+f0(gI(l))+'</td>'
-      +'<td class="n" data-l="Tax (LKR)">'+f0(gI(l)-l.int)+'</td>'
+      +'<td class="n" data-l="WHT (LKR)">'+f0(gI(l)-l.int)+'</td>'
       +'<td class="n" data-l="Net interest (LKR)"><b>'+f0(l.int)+'</b></td>'
       +'<td class="n" data-l="AER">'+(it.aer!=null?pc(it.aer):'n/a')+'</td>'
       +'<td class="n" data-l="'+(k==="tb"?"Yield":"Nominal")+'">'+(it.nom!=null?pc(it.nom):'n/a')+'</td></tr>';
   });
-  h+='</tbody><tfoot><tr><td data-l="Total"><b>Total</b></td><td class="n" data-l="Amount (LKR)"><b>'+f0(sum)+'</b></td><td class="n" data-l="Interest (LKR)">'+f0(gTot)+'</td><td class="n" data-l="Tax (LKR)">'+f0(gTot-est)+'</td><td class="n" data-l="Net interest (LKR)"><b>'+f0(est)+'</b></td><td class="n" colspan="2" data-l="After tax">about '+pc(blend)+' a year</td></tr></tfoot></table></div>';
-  h+='<p class="note">All amounts are in LKR. Interest is before tax; net interest is what you keep after tax. AER and nominal are published rates before tax. Treasury bills show their auction yield. Fixed deposit and unit trust returns are after '+(+$("wf").value||0)+'% tax, and Treasury bills after '+(+$("wt").value||0)+'%. Unit trust returns are not guaranteed.</p>';
+  h+='</tbody><tfoot><tr><td data-l="Total"><b>Total</b></td><td class="n" data-l="Amount (LKR)"><b>'+f0(sum)+'</b></td><td class="n" data-l="Interest (LKR)">'+f0(gTot)+'</td><td class="n" data-l="WHT (LKR)">'+f0(gTot-est)+'</td><td class="n" data-l="Net interest (LKR)"><b>'+f0(est)+'</b></td><td class="n" colspan="2" data-l="After WHT">about '+pc(blend)+' a year</td></tr></tfoot></table></div>';
+  h+='<p class="note">All amounts are in LKR. WHT is withholding tax, the tax taken at source. Interest is before WHT; net interest is what you keep after WHT. AER and nominal are published rates before WHT. Treasury bills show their auction yield. Fixed deposit and unit trust returns are after '+(+$("wf").value||0)+'% WHT, and Treasury bills after '+(+$("wt").value||0)+'%. Other income tax may still apply to you. Unit trust returns are not guaranteed.</p>';
   const quiet=/not used|left out|Money you may need|Unit trust prices/;
   p.notes.filter(n=>!quiet.test(n)).forEach(n=>{h+='<p class="hint">'+n+'</p>'});
   const by={bank:0,fc:0,tb:0,ut:0};p.lines.forEach(l=>by[l.it.kind]+=l.amt);
@@ -865,11 +882,11 @@ function renderAlloc(amt,m,wf,stdBlend){
   h+='<details class="how2"><summary>How was this worked out?</summary>'
     +'<ul class="mix">'+mix+'</ul>'
     +'<ol class="steps">'
-    +'<li>We rank what '+rl+' allows by interest after tax, highest first.</li>'
+    +'<li>We rank what '+rl+' allows by interest after withholding tax, highest first.</li>'
     +'<li>No bank or finance company gets more than Rs. '+f0(INSURED)+' (the insured limit).</li>'
     +(lim.fc!=null||lim.ut!=null?'<li>'+(lim.fc!=null?'Finance companies stop at '+lim.fc+'% and need a rating of '+r.fcMin+' or better. ':'')+(lim.ut!=null?'Unit trusts stop at '+lim.ut+'%.':'')+'</li>':'')
     +'<li>Anything left goes to the next best option.</li>'
-    +(p.liq>0?'<li>Early-access money goes to whichever pays most after tax: unit trusts, short deposits or Treasury bills.</li>':'')
+    +(p.liq>0?'<li>Early-access money goes to whichever pays most after withholding tax: unit trusts, short deposits or Treasury bills.</li>':'')
     +'</ol>'
     +'<details class="mini"><summary>What each risk setting allows</summary>'+levelsTable(prof)+'</details>'
     +p.notes.filter(n=>quiet.test(n)).map(n=>'<p class="hint">'+n+'</p>').join("")
@@ -913,13 +930,13 @@ function chatAnswer(k){
     if(tb)t+="Treasury bills take "+pct(tb)+" because "+(by("bank").length?"they pay more than the banks in this plan (best bank here "+pc(Math.max(...by("bank").map(l=>l.it.y)))+")":"the options that pay more are already at their limits")+". ";
     t+="Together this earns about "+pc(A.blend)+" a year.";return t}
   case"early":
-    if(A.p.liq>0)return rs(A.p.liq)+" is kept where it can come back sooner, in whichever pays most after tax: unit trusts (sold at any time without a penalty), 1 to 3 month deposits or short Treasury bills, within your risk limits. Breaking a fixed deposit early usually costs part of the interest, and a Treasury bill sold early gets the market price, so ask the bank or dealer first. Use the button below to keep more money short.";
+    if(A.p.liq>0)return rs(A.p.liq)+" is kept where it can come back sooner, in whichever pays most after withholding tax: unit trusts (sold at any time without a penalty), 1 to 3 month deposits or short Treasury bills, within your risk limits. Breaking a fixed deposit early usually costs part of the interest, and a Treasury bill sold early gets the market price, so ask the bank or dealer first. Use the button below to keep more money short.";
     return"Nothing is kept for early access right now, so all of it is held for "+A.pt+". If you may need money sooner, tap Keep 20% short. That money goes to whichever pays most among unit trusts, short deposits and Treasury bills. Breaking a fixed deposit early usually costs part of the interest.";
   case"ins":return"Fixed deposits in licensed banks and finance companies are covered up to "+rs(INSURED)+" per depositor per institution, which is why no more than that is placed in any one place. "+(tb?"Treasury bills ("+rs(tb)+") are government securities and are not part of that scheme. ":"")+(ut?"Unit trusts ("+rs(ut)+") are not covered by deposit insurance. ":"")+"Check the scheme's current terms before you deposit.";
   case"spread":return"The insured limit is "+rs(INSURED)+" per institution, so "+rs(tot)+" needs at least "+Math.ceil(tot/INSURED)+" places to stay fully covered if it were all in deposits. This plan uses "+inst+" banks or companies"+(tb?" plus Treasury bills":"")+(ut?" and unit trusts":"")+".";
   case"ut":return ut?"Unit trusts hold "+rs(ut)+" ("+pct(ut)+") here. Their return is not fixed or guaranteed, can rise or fall, and the money is not covered by deposit insurance. Each dealer states its return on its own basis, so the figures are not like for like with FD rates. The profile caps unit trusts so a fall would only hit part of your money.":"No unit trusts are in this plan"+(A.p.rule.ut===0?" because "+A.p.rule.name+" does not use them.":(pass?", for example because they are switched off above.":", because they need a pass."))+" When used, their return is not fixed or guaranteed and they are not covered by deposit insurance.";
   case"fc":return fc?"Finance companies hold "+rs(fc)+" ("+pct(fc)+"). They are not banks. The credit rating is shown beside each name, and the profile only uses companies rated "+A.p.rule.fcMin+" or better. A rating is an opinion, not a guarantee, and deposits are covered only up to "+rs(INSURED)+" per company.":"No finance companies are in this plan"+(A.p.rule.fc===0?" because "+A.p.rule.name+" does not use them.":(pass?", for example because they are switched off above.":", because they need a pass."))+" When used, only well-rated companies are allowed, and each is limited to "+rs(INSURED)+".";
-  case"tax":return"Fixed deposit and unit trust returns are shown after "+Math.round((+$("wf").value||0))+"% withholding tax. No tax is taken at source on Treasury bills, but the discount is still taxable income, so we take off "+Math.round((+$("wt").value||0))+"% to compare fairly. You can change both rates in Advanced settings. Confirm with the Inland Revenue Department.";
+  case"tax":return"Fixed deposit and unit trust returns are shown after "+Math.round((+$("wf").value||0))+"% withholding tax. No tax is withheld at source on Treasury bills, so they are shown with "+(+$("wt").value||0)+"% tax. A resident’s Treasury bill discount can still count as taxable income, so confirm with the Inland Revenue Department. You can change both rates in Advanced settings.";
   case"confirm":return"Rates change and each provider sets its own terms, so confirm before you deposit. Ask the bank or company for the current rate for your tenure, whether it is quoted as AER or a nominal rate, the minimum amount, what happens if you withdraw early, and whether interest is paid at the end or monthly. You can use the amounts and terms in the plan above when you ask. The “Share on WhatsApp” and “Save as PDF” buttons under the plan help you take it with you.";
   case"cancel":return"Once your pass is active, use “Manage or cancel your subscription” in the pass box at the top of the page. Your pass stays active until the end of the period you paid for. If you cannot see that link, email info@investmeconsultants.com and we will help.";
   case"fresh":return"Rates: "+lastMsg+" If you edited a rate or the T-bill yield, your figure is used.";
@@ -1094,11 +1111,11 @@ function setMode(){
   const u=$("utcard");u.style.border="0";u.style.padding="0";u.style.background="none";
   [...lr.children].forEach(el=>{
     if(el===u)return;
-    const keep=el.classList.contains("lrh")||el.id==="inst"||el.id==="finnote"||(el.tagName==="LABEL"&&el.htmlFor==="inst");
+    const keep=el.classList.contains("lrh")||el.id==="inst"||el.id==="rdesc"||el.id==="finnote"||(el.tagName==="LABEL"&&el.htmlFor==="inst");
     if(!keep)el.style.display=ut?"none":"";
   });
   u.style.display=ut?"":"none";
-  $("finnote").style.display=KIND==="fin"?"":"none";
+  $("finnote").style.display="none";$("ratesnote").style.display="none";updateDesc();
 }
 let MANUAL=null;
 async function loadManual(){try{const r=await fetch("../manual_rates.json?t="+Date.now());if(r.ok)MANUAL=await r.json()}catch(e){}}
