@@ -1,75 +1,75 @@
 {
- "fetched_at": "2026-12-14T06:22:37+00:00",
+ "fetched_at": "2026-12-14T09:00:21+00:00",
  "finance": {
   "People's Leasing and Finance": {
    "rates": {
     "1": {
-     "rate": 8.83,
+     "rate": 8.3,
      "basis": "AER",
-     "nominal": 8.5
+     "nominal": 8.0
     },
     "3": {
-     "rate": 10.47,
+     "rate": 9.94,
      "basis": "AER",
-     "nominal": 10.09
+     "nominal": 9.59
     },
     "100d": {
-     "rate": 10.46,
+     "rate": 9.92,
      "basis": "AER",
-     "nominal": 10.09
+     "nominal": 9.59
     },
     "6": {
-     "rate": 11.17,
+     "rate": 10.64,
      "basis": "AER",
-     "nominal": 10.88
+     "nominal": 10.38
     },
     "12": {
-     "rate": 11.5,
+     "rate": 11.0,
      "basis": "AER",
-     "nominal": 11.5
+     "nominal": 11.0
     },
     "13": {
-     "rate": 10.2,
+     "rate": 9.71,
      "basis": "AER",
-     "nominal": 10.25
+     "nominal": 9.75
     },
     "15": {
-     "rate": 10.12,
+     "rate": 9.63,
      "basis": "AER",
-     "nominal": 10.25
+     "nominal": 9.75
     },
     "18": {
-     "rate": 10.24,
+     "rate": 9.76,
      "basis": "AER",
-     "nominal": 10.5
+     "nominal": 10.0
     },
     "24": {
-     "rate": 11.57,
+     "rate": 11.13,
      "basis": "AER",
-     "nominal": 12.25
+     "nominal": 11.75
     },
     "30": {
-     "rate": 11.44,
+     "rate": 11.02,
      "basis": "AER",
-     "nominal": 12.45
+     "nominal": 11.95
     },
     "36": {
-     "rate": 11.19,
+     "rate": 10.79,
      "basis": "AER",
-     "nominal": 12.5
+     "nominal": 12.0
     },
     "48": {
-     "rate": 10.74,
+     "rate": 10.37,
      "basis": "AER",
-     "nominal": 12.6
+     "nominal": 12.1
     },
     "60": {
-     "rate": 10.53,
+     "rate": 10.19,
      "basis": "AER",
-     "nominal": 13.0
+     "nominal": 12.5
     }
    },
-   "read_at": "2026-12-14T06:22:37+00:00",
+   "read_at": "2026-12-14T09:00:21+00:00",
    "stale": false,
    "error": null,
    "rating": "Fitch A(lka)",
@@ -138,7 +138,7 @@
      "nominal": 12.75
     }
    },
-   "read_at": "2026-12-14T06:22:37+00:00",
+   "read_at": "2026-12-14T09:00:21+00:00",
    "stale": false,
    "error": null,
    "rating": "Fitch A-(lka)",
@@ -192,7 +192,7 @@
      "nominal": 13.5
     }
    },
-   "read_at": "2026-12-14T06:22:37+00:00",
+   "read_at": "2026-12-14T09:00:21+00:00",
    "stale": false,
    "error": null,
    "rating": "LRA BBB+",
@@ -251,7 +251,7 @@
      "nominal": 13.7
     }
    },
-   "read_at": "2026-12-14T06:22:37+00:00",
+   "read_at": "2026-12-14T09:00:21+00:00",
    "stale": false,
    "error": null,
    "rating": "LRA A+",
@@ -300,7 +300,7 @@
      "nominal": 14.0
     }
    },
-   "read_at": "2026-12-14T06:22:37+00:00",
+   "read_at": "2026-12-14T09:00:21+00:00",
    "stale": false,
    "error": null,
    "rating": "Fitch A(lka)",
@@ -354,9 +354,9 @@
      "nominal": 13.0
     }
    },
-   "read_at": "2026-12-13T21:26:19+00:00",
-   "stale": true,
-   "error": "No usable rates table found",
+   "read_at": "2026-12-14T09:00:21+00:00",
+   "stale": false,
+   "error": null,
    "rating": "",
    "source": "https://www.dialogfinance.lk/rates-and-charges.php"
   },
@@ -420,7 +420,7 @@
      "nominal": 13.0
     }
    },
-   "read_at": "2026-12-14T06:22:37+00:00",
+   "read_at": "2026-12-14T09:00:21+00:00",
    "stale": false,
    "error": null,
    "rating": "Fitch BBB(lka)",
@@ -489,7 +489,7 @@
      "nominal": 14.5
     }
    },
-   "read_at": "2026-12-14T06:22:37+00:00",
+   "read_at": "2026-12-14T09:00:21+00:00",
    "stale": false,
    "error": null,
    "rating": "Fitch A(lka)",
@@ -543,7 +543,7 @@
      "nominal": 11.25
     }
    },
-   "read_at": "2026-12-14T06:22:37+00:00",
+   "read_at": "2026-12-14T09:00:21+00:00",
    "stale": false,
    "error": null,
    "rating": "Fitch A(lka)",
@@ -617,7 +617,7 @@
      "nominal": 15.0
     }
    },
-   "read_at": "2026-12-14T06:22:37+00:00",
+   "read_at": "2026-12-14T09:00:21+00:00",
    "stale": false,
    "error": null,
    "rating": "",
@@ -686,7 +686,7 @@
      "nominal": 16.0
     }
    },
-   "read_at": "2026-12-14T06:22:37+00:00",
+   "read_at": "2026-12-14T09:00:21+00:00",
    "stale": false,
    "error": null,
    "rating": "",
