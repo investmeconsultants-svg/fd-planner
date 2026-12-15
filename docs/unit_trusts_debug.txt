@@ -3,8 +3,4 @@
 == First Capital|Fixed Income Fund, First Capital|Money Market Fund ==
   https://firstcapital.lk/products/unit-trusts/: 6435 characters, read Fixed Income Fund, Money Market Fund
 == Asia Securities|Money Market Fund ==
-  https://www.asiasecurities.lk/main-service/wealth-management/money-market-fund failed to load: Page.goto: Timeout 30000ms exceeded.
-Call log:
-  - navigating to "https://www.asiasecurities.lk/main
-  https://www.asiasecurities.lk/main-service/wealth-management/money-market-fund: 0 characters, read nothing
-    start: 
+  https://www.asiasecurities.lk/main-service/wealth-management/money-market-fund: 4446 characters, read Money Market Fund
