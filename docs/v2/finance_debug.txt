@@ -3,8 +3,8 @@
        row: TENOR / PERIOD | MATURITY INTEREST | MONTHLY INTEREST
        row: RATE | A.E.R | RATE | A.E.R
        row: 1 Month | 8.00% | 8.30% | — | —
-== LB Finance == ok, 12 tenures
-   nominal read for 12 of 12 tenures
+== LB Finance == ok, 13 tenures
+   nominal read for 13 of 13 tenures
        row: Period |  | Normal |  |  | Senior | 
        row: Monthly | A.E.R | Maturity | A.E.R | Monthly | A.E.R | Maturity | A.E.R
        row: 1 Month | N/A | N/A | 9.00% | 9.38% | N/A | N/A | 9.00% | 9.38%
