@@ -199,6 +199,7 @@ th{font-weight:600;color:var(--mute);font-size:13px}
 td input{width:76px;text-align:right;padding:4px 6px}
 .warn{color:var(--warn);font-size:13px}
 .note{font-size:13px;color:var(--mute);margin-top:16px}
+details.ndrop{margin-top:14px}details.ndrop>summary{font-size:13px}details.ndrop .note{margin-top:6px}
 h2{font:600 20px/1.2 Newsreader,Georgia,serif;margin:22px 0 8px}
 .pass{margin-bottom:20px}
 .pass .row{display:flex;gap:8px;margin-top:10px}
@@ -289,7 +290,7 @@ h2{font:600 20px/1.2 Newsreader,Georgia,serif;margin:22px 0 8px}
 <input id="tbm" type="number" step="0.05" min="0" value="0">
 <label for="wf">Withholding tax on FDs and unit trusts (%)<button class="i" type="button" aria-label="More information" data-tip="The same rate is taken off fixed deposit and unit trust returns. T-bill interest has no withholding tax, because none is withheld at source on Treasury bills. Confirm the rate with the Inland Revenue Department.">i</button></label>
 <input id="wf" type="number" step="0.5" value="10">
-<label for="wt">Withholding tax on Treasury bills (%)<button class="i" type="button" aria-label="More information" data-tip="No tax is withheld at source on Treasury bills, so this is 0 and the plan compares withholding tax only. A resident’s discount can still count as taxable income (Inland Revenue notice PN/IT/2024-03). Enter a rate here if you want to include it. Confirm with the Inland Revenue Department.">i</button></label>
+<label for="wt">WHT on Treasury bills (%)<button class="i" type="button" aria-label="More information" data-tip="For Treasury bills and bonds, no withholding tax (WHT) is deducted. The interest you earn must be declared in your personal income tax return and is taxed at your applicable income tax rate. For a T-bill, the return is the face value received at maturity minus the purchase price. A gain from selling before maturity may be subject to capital gains tax, which is 15% for individuals since 3 June 2026. Confirm with the Inland Revenue Department. This box is 0 because no WHT is deducted. Enter a rate only if you want to test a different figure.">i</button></label>
 <input id="wt" type="number" step="0.5" value="0">
 </details>
 <button id="rf" type="button" style="margin-top:14px;width:100%;padding:9px;border:1px solid var(--fd);border-radius:6px;background:var(--fd);color:var(--on);font:inherit;font-weight:600;cursor:pointer">Refresh live rates</button>
@@ -315,7 +316,7 @@ h2{font:600 20px/1.2 Newsreader,Georgia,serif;margin:22px 0 8px}
 <div id="tgtbox" style="display:none"><label for="target">Expected earning over the period (LKR)<button class="i" type="button" aria-label="More information" data-tip="The interest you expect to earn over the period you choose. The plan works out how much you need to invest, using the risk level you chose at the highest return it allows.">i</button></label>
 <input id="target" class="big-in" type="text" inputmode="numeric" autocomplete="off" value="1,000,000"><span class="echo" id="techo"></span></div>
 <div><label for="mon">For how long?</label>
-<select id="mon"><option value="1">1 month</option><option value="3">3 months</option><option value="100d">100 days</option><option value="6">6 months</option><option value="200d">200 days</option><option value="9">9 months</option><option value="12" selected>12 months</option><option value="13">13 months</option><option value="15">15 months</option><option value="18">18 months</option><option value="24">24 months</option><option value="25">25 months</option><option value="30">30 months</option><option value="36">36 months</option><option value="48">48 months</option><option value="60">60 months</option></select></div>
+<select id="mon"><option value="1">1 month</option><option value="3">3 months</option><option value="100d">100 days</option><option value="6">6 months</option><option value="200d">200 days</option><option value="9">9 months</option><option value="300d">300 days</option><option value="12" selected>12 months</option><option value="13">13 months</option><option value="400d">400 days</option><option value="15">15 months</option><option value="500d">500 days</option><option value="18">18 months</option><option value="24">24 months</option><option value="25">25 months</option><option value="30">30 months</option><option value="36">36 months</option><option value="48">48 months</option><option value="60">60 months</option></select></div>
 <div><label for="aprof">How much risk suits you?<button class="i" type="button" aria-label="More information" data-tip="Low risk: banks (not development banks) and Treasury bills only. Medium risk: adds finance companies rated A- or better (up to 30%) and unit trusts (up to 10%). High risk: finance companies rated BBB- or better (up to 40%) and unit trusts (up to 25%). You can also choose one product only: fixed deposits, unit trusts or Treasury bills.">i</button></label>
 <select id="aprof"><optgroup label="By risk level"><option value="conservative">Low risk</option><option value="balanced" selected>Medium risk</option><option value="aggressive">High risk</option></optgroup><optgroup label="One product only"><option value="fdonly">Fixed deposits only</option><option value="utonly">Unit trusts only</option><option value="tbonly">Treasury bills only</option></optgroup></select></div>
 <div><label for="liq">Might you need some of it early?<button class="i" type="button" aria-label="More information" data-tip="Money you may need before the end is kept where it can come back sooner: unit trusts (sold at any time without a penalty), 1 to 3 month deposits or short Treasury bills, whichever pays most after withholding tax, within your risk limits. This usually earns a little less. It only applies when your period is longer than about 3 months.">i</button></label>
@@ -355,6 +356,7 @@ h2{font:600 20px/1.2 Newsreader,Georgia,serif;margin:22px 0 8px}
 <details><summary>How do I cancel?</summary><p>Once your pass is active, use “Manage or cancel your subscription” in the pass box at the top. Your pass stays active until the end of the period you paid for.</p></details>
 <details><summary>Can I use my pass on another phone?</summary><p>A pass works on one device at a time. To move it to a new device, email us and we will help.</p></details>
 <details><summary>Where do the rates come from?</summary><p>Directly from the official websites of each bank and finance company and from Central Bank Treasury bill auctions, collected in one place and refreshed about every hour. A provider may quote a different rate when you apply, so always confirm before you deposit.</p></details>
+<details><summary>How are Treasury bills taxed?</summary><p>For Treasury bills and bonds, no withholding tax (WHT) is deducted. The interest you earn must be declared in your personal income tax return and is taxed at your applicable income tax rate. For a T-bill, the return is the face value received at maturity minus the purchase price. A gain from selling before maturity may be subject to capital gains tax, which is 15% for individuals since 3 June 2026. Confirm with the Inland Revenue Department.</p></details>
 <details><summary>Is my money covered?</summary><p>Fixed deposits in licensed banks and finance companies are covered up to Rs. 1,100,000 per depositor per institution. Treasury bills are government securities. Unit trusts are not covered by deposit insurance and their returns are not fixed.</p></details>
 </section>
 <footer class="foot">© 2026 InvestMe Consultants. All rights reserved. The planner, its code, text and design may not be copied or resold. Pass codes are for one person and may not be shared or resold.<br><a href="terms.html">Terms and disclaimer</a> · <a href="#faq">Questions</a> · <a href="mailto:info@investmeconsultants.com">info@investmeconsultants.com</a></footer>
@@ -379,7 +381,7 @@ const SNAP={"People's Bank": [7.71, 7.9, 8.75], "Seylan": [9.31, 9.99, 10.0], "N
 let DATA={};
 function initData(){DATA={};BANK_NAMES.forEach(n=>{DATA[n]=SNAP[n]?{snap:true,rates:{3:{rate:SNAP[n][0],basis:"AER"},6:{rate:SNAP[n][1],basis:"AER"},12:{rate:SNAP[n][2],basis:"AER"}}}:{rates:{}}});}
 initData();
-const TL={"1":"1-month","3":"3-month","100d":"100-day","6":"6-month","200d":"200-day","9":"9-month","12":"12-month","13":"13-month","15":"15-month","18":"18-month","24":"24-month","25":"25-month","30":"30-month","36":"36-month","48":"48-month","60":"60-month"};
+const TL={"1":"1-month","3":"3-month","100d":"100-day","6":"6-month","200d":"200-day","9":"9-month","300d":"300-day","12":"12-month","13":"13-month","400d":"400-day","15":"15-month","500d":"500-day","18":"18-month","24":"24-month","25":"25-month","30":"30-month","36":"36-month","48":"48-month","60":"60-month"};
 const OVR={};Object.keys(TL).forEach(k=>OVR[k]={});
 const BASE={conservative:.4,balanced:.5,aggressive:.6};
 const $=id=>document.getElementById(id);
@@ -480,11 +482,12 @@ async function tryCode(code,quiet){
 function fresh(d){const t=d&&d.read_at?new Date(d.read_at).getTime():NaN;return !isNaN(t)&&(Date.now()-t)/36e5<6}
 function get(n,m){const d=(KIND==="fin"?FDATA:DATA)[n],o=OVR[m][n];const r=d.rates&&d.rates[m];
   if(o!=null)return{rate:o,basis:"edited",status:"Edited by you"};
+  if(r&&r.manual&&!d.fin)return{rate:r.rate,basis:r.basis,status:"Typed "+(r.as_of||"")+", "+r.basis};
   if(r&&d.fin&&(d.kind==="live"||(d.kind==="stale"&&fresh(d))))return{rate:r.rate,basis:r.basis,status:"Live, "+r.basis+(d.rating?", "+d.rating:"")};
   if(r&&d.fin&&d.kind==="stale")return{rate:r.rate,basis:r.basis,status:"Old read "+(d.read_at||"").slice(0,10)+", "+r.basis+(d.rating?", "+d.rating:"")};
   if(r&&d.fin)return{rate:r.rate,basis:r.basis,status:"Typed "+(d.read_at||"date not set")+(d.oldManual?" (old)":"")+", "+r.basis+(d.rating?", "+d.rating:"")};
-  if(r)return{rate:r.rate,basis:r.basis,status:d.manual?(d.oldManual?"Old read "+(d.read_at||"").slice(0,10)+", ":"Live, ")+r.basis:(d.stale&&!fresh(d))?"Old read "+(d.read_at||"").slice(0,10)+", "+r.basis:(d.snap?"Snapshot, ":"Live, ")+r.basis};
-  return{rate:null,status:d.pending?"Reading...":(d.fin?"No rate typed yet":(d.error||"Not read yet"))}}
+  if(r)return{rate:r.rate,basis:r.basis,status:d.manual?"Typed "+(d.read_at||"")+(d.oldManual?" (old)":"")+", "+r.basis:(d.stale&&!fresh(d))?"Old read "+(d.read_at||"").slice(0,10)+", "+r.basis:(d.snap?"Snapshot, ":"Live, ")+r.basis};
+  const any=d.rates&&Object.keys(d.rates).length;return{rate:null,status:d.pending?"Reading...":(any?"No rate for this period":(d.fin?"No rate typed yet":(d.error||"Not read yet")))}}
 function yearsOf(m){return String(m).endsWith("d")?parseInt(m)/365:(+m)/12}
 function periodText(m){if(String(m).endsWith("d"))return parseInt(m)+" days";const n=+m;return n+(n===1?" month":" months")}
 function longNote(m,base){
@@ -723,7 +726,8 @@ function allocate(amt,prof,m,wf,liqPct,allow0){
     const flat=[].concat(...pools).filter(x=>x.sleeve==="main");
     const tb=flat.filter(x=>x.kind==="tb"&&left>=MIN_TB).sort((a,b)=>b.y-a.y)[0];
     const bk=flat.filter(x=>x.kind==="bank"&&((st.used[x.base]||0)>0||left>=(x.min||MIN_FD_DEFAULT))).sort((a,b)=>b.y-a.y)[0];
-    const pick=tb||bk;
+    const special=String(m).endsWith("d"); /* 100 to 500 day deposits: only a few banks offer them, so never push money past the insured limit */
+    const pick=special?tb:(tb||bk);
     if(pick){
       const ex=st.lines.find(l=>l.it.key===pick.key);
       /* flag only the part that really goes past Rs. 1,100,000 at this bank */
@@ -735,8 +739,16 @@ function allocate(amt,prof,m,wf,liqPct,allow0){
       if(over)notes.push("Rs. "+f0(excess)+" sits above the insured limit of Rs. "+f0(INSURED)+" in "+pick.name+". "+(pass?"Choose a higher risk level or tick more products to spread it.":"A pass unlocks more institutions to spread it."));
       left=0;
     }else{
-      const nb=!flat.some(x=>x.kind==="bank");
-      notes.push("Rs. "+f0(left)+" could not be placed. "+(nb&&useBank?"No bank has a "+periodText(m)+" rate loaded. Try 3, 6 or 12 months.":"Choose a different risk level or tick more products."));
+      const bf=flat.filter(x=>x.kind==="bank"),nb=!bf.length;
+      let why;
+      if(nb&&useBank)why="No bank has a "+periodText(m)+" rate loaded. Try 3, 6 or 12 months.";
+      else if(special&&bf.length){
+        const mins=bf.map(x=>x.min||MIN_FD_DEFAULT),mn=Math.min(...mins),names=bf.map(x=>x.base||x.name).join(" and ");
+        why=(!st.lines.length&&left<mn)
+          ?"The "+(TL[m]||periodText(m))+" rate at "+names+" needs at least Rs. "+f0(mn)+". Try a larger amount, or choose 3, 6 or 12 months."
+          :"Only "+names+" publish"+(bf.length===1?"es":"")+" a "+(TL[m]||periodText(m))+" rate, and a bank is covered only up to Rs. "+f0(INSURED)+". Choose 3, 6 or 12 months to spread the rest.";
+      }else why="Choose a different risk level or tick more products.";
+      notes.push("Rs. "+f0(left)+" could not be placed. "+why);
     }
   }
   st.lines.forEach(l=>{l.int=l.it.sleeve==="liq"?l.amt*l.it.y/100*t:l.amt*l.it.gf});
@@ -873,7 +885,9 @@ function renderAlloc(amt,m,wf,stdBlend){
       +'<td class="n" data-l="'+(k==="tb"?"Yield":"Nominal")+'">'+(it.nom!=null?pc(it.nom):'n/a')+'</td></tr>';
   });
   h+='</tbody><tfoot><tr><td data-l="Total"><b>Total</b></td><td class="n" data-l="Amount (LKR)"><b>'+f0(sum)+'</b></td><td class="n" data-l="Interest (LKR)">'+f0(gTot)+'</td><td class="n" data-l="WHT (LKR)">'+f0(gTot-est)+'</td><td class="n" data-l="Net interest (LKR)"><b>'+f0(est)+'</b></td><td class="n" colspan="2" data-l="After WHT">about '+pc(blend)+' a year</td></tr></tfoot></table></div>';
-  h+='<p class="note">All amounts are in LKR. WHT is withholding tax, the tax taken at source. Interest is before WHT; net interest is what you keep after WHT. AER and nominal are published rates before WHT. Treasury bills show their auction yield. Fixed deposit and unit trust returns are after '+(+$("wf").value||0)+'% WHT, and Treasury bills after '+(+$("wt").value||0)+'%. Other income tax may still apply to you. Unit trust returns are not guaranteed.</p>';
+  h+='<details class="ndrop"><summary>Notes and tax</summary><p class="note">All amounts are in LKR. WHT is withholding tax, the tax taken at source. Interest is before WHT; net interest is what you keep after WHT. AER and nominal are published rates before WHT. Treasury bills show their auction yield. Fixed deposit and unit trust returns are after '+(+$("wf").value||0)+'% WHT, and Treasury bills after '+(+$("wt").value||0)+'%. Other income tax may still apply to you. Unit trust returns are not guaranteed.</p>';
+  if(p.lines.some(l=>l.it.kind==="tb"))h+='<p class="hint">Treasury bills: no WHT is deducted. The interest must be declared in your personal income tax return and is taxed at your applicable income tax rate. The return is the face value received at maturity minus the purchase price.</p>';
+  h+='</details>';
   const quiet=/not used|left out|Money you may need|Unit trust prices/;
   p.notes.filter(n=>!quiet.test(n)).forEach(n=>{h+='<p class="hint">'+n+'</p>'});
   const by={bank:0,fc:0,tb:0,ut:0};p.lines.forEach(l=>by[l.it.kind]+=l.amt);
@@ -1119,7 +1133,17 @@ function setMode(){
 }
 let MANUAL=null;
 async function loadManual(){try{const r=await fetch("../manual_rates.json?t="+Date.now());if(r.ok)MANUAL=await r.json()}catch(e){}}
-function mergeManual(){if(!MANUAL||!MANUAL.banks)return;Object.entries(MANUAL.banks).forEach(([n,b])=>{if(!DATA[n])return;const live=DATA[n].rates&&Object.values(DATA[n].rates).some(x=>x)&&(!DATA[n].stale||fresh(DATA[n]));if(!live)DATA[n]={rates:b.rates||{},manual:true,read_at:b.as_of,oldManual:(Date.now()-new Date(b.as_of))/864e5>7}})}
+function mergeManual(){
+  if(!MANUAL||!MANUAL.banks)return;
+  Object.entries(MANUAL.banks).forEach(([n,b])=>{
+    if(!DATA[n])return;
+    const d=DATA[n];
+    const live=d.rates&&Object.values(d.rates).some(x=>x)&&(!d.stale||fresh(d));
+    if(!live){DATA[n]={rates:b.rates||{},manual:true,read_at:b.as_of,oldManual:(Date.now()-new Date(b.as_of))/864e5>7};return}
+    /* the bank has fresh live rates: keep them, and add only the periods it did not publish (for example special 100 to 500 day deposits) */
+    Object.entries(b.rates||{}).forEach(([k,v])=>{if(!(d.rates&&d.rates[k]))d.rates[k]=Object.assign({},v,{manual:true,as_of:b.as_of})});
+  });
+}
 function apply(s,mode){
   Object.entries(s.banks||{}).forEach(([n,b])=>{if(!DATA[n])return;DATA[n]={rates:b.rates||{},error:b.error,stale:b.stale,read_at:b.read_at};});
   if(mode==="static"){
