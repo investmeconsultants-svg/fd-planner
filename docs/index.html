@@ -2,14 +2,15 @@
 <!-- © 2026 InvestMe Consultants. All rights reserved. This page, its code, text and design may not be copied, scraped, reproduced or resold without written permission. -->
 <html lang="en">
 <head>
+<meta name="robots" content="noindex, nofollow">
 <meta name="author" content="InvestMe Consultants">
 <meta name="copyright" content="© 2026 InvestMe Consultants. All rights reserved.">
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<link rel="icon" type="image/png" href="favicon.png">
-<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" type="image/png" href="../favicon.png">
+<link rel="manifest" href="../manifest.webmanifest">
 <meta name="theme-color" content="#0f5e73">
-<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<link rel="apple-touch-icon" href="../apple-touch-icon.png">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="FD planner">
@@ -257,7 +258,7 @@ h2{font:600 20px/1.2 Newsreader,Georgia,serif;margin:22px 0 8px}
 </head>
 <body>
 <main>
-<div class="brand"><img src="logo.jpg" alt="InvestMe Consultants" width="103" height="72"><h1>InvestMe Fixed Income Planner</h1></div>
+<div class="brand"><img src="../logo.jpg" alt="InvestMe Consultants" width="103" height="72"><h1>InvestMe Fixed Income Planner</h1></div>
 <p class="sub">Enter your investment amount or your expected earning. See the best way to spread your money across banks, Treasury bills and more.</p>
 
 <section class="card pass" id="passbox" aria-label="Pass">
@@ -942,6 +943,7 @@ const CHAT_Q=[
  {k:"ut",q:"How risky are unit trusts?"},
  {k:"fc",q:"How safe are finance companies?"},
  {k:"tax",q:"What about tax?"},
+ {k:"tbmin",q:"Minimum for Treasury bills?"},
  {k:"fresh",q:"How fresh are these rates?"},
  {k:"confirm",q:"How do I confirm with the bank?"},
  {k:"cancel",q:"How do I cancel my pass?"},
@@ -951,6 +953,7 @@ const CHAT_Q=[
  {k:"banks",q:"Banks only",act:1},
  {k:"all",q:"Use everything",act:1}
 ];
+const TB_MIN_INFO={"BOC":"Rs. 10,000 face value","HNB Securities":"Rs. 250,000","CAL":"Rs. 500,000","Commercial Bank":"the yield depends on the amount, with different yields below Rs. 100,000, from Rs. 100,000 up to Rs. 1,000,000, and Rs. 1,000,000 and above","DFCC":"Rs. 5,000,000 at the primary auction, in multiples of Rs. 1,000,000"};
 function rs(n){return "Rs. "+f0(n)}
 function chatAnswer(k){
   const A=window._A;
@@ -974,6 +977,13 @@ function chatAnswer(k){
   case"ut":return ut?"Unit trusts hold "+rs(ut)+" ("+pct(ut)+") here. Their return is not fixed or guaranteed, can rise or fall, and the money is not covered by deposit insurance. Each dealer states its return on its own basis, so the figures are not like for like with FD rates. The profile caps unit trusts so a fall would only hit part of your money.":"No unit trusts are in this plan"+(A.p.rule.ut===0?" because "+A.p.rule.name+" does not use them.":(pass?", for example because they are switched off above.":", because they need a pass."))+" When used, their return is not fixed or guaranteed and they are not covered by deposit insurance.";
   case"fc":return fc?"Finance companies hold "+rs(fc)+" ("+pct(fc)+"). They are not banks. The credit rating is shown beside each name, and the profile only uses companies rated "+A.p.rule.fcMin+" or better. A rating is an opinion, not a guarantee, and deposits are covered only up to "+rs(INSURED)+" per company.":"No finance companies are in this plan"+(A.p.rule.fc===0?" because "+A.p.rule.name+" does not use them.":(pass?", for example because they are switched off above.":", because they need a pass."))+" When used, only well-rated companies are allowed, and each is limited to "+rs(INSURED)+".";
   case"tax":return"Fixed deposit and unit trust returns are shown after "+Math.round((+$("wf").value||0))+"% withholding tax. No tax is withheld at source on Treasury bills, so they are shown with "+(+$("wt").value||0)+"% tax. A resident’s Treasury bill discount can still count as taxable income, so confirm with the Inland Revenue Department. You can change both rates in Advanced settings.";
+  case"tbmin":{
+    let t="There are two ways to buy Treasury bills. At the weekly primary auction the minimum bid is Rs. 5,000,000, then multiples of Rs. 1,000,000, placed through a primary dealer or a bank. In the secondary market, where smaller amounts are usually bought, the Central Bank sets no minimum, so each bank or dealer sets its own. ";
+    const lst=Object.keys(TB_MIN_INFO);
+    if(lst.length)t+="Minimums noted for some providers: "+lst.map(n=>n+", "+TB_MIN_INFO[n]).join("; ")+". ";
+    t+="Many do not publish a secondary-market minimum, so ask the bank or dealer before you rely on one. This planner assumes at least "+rs(MIN_TB)+" for a Treasury bill line. ";
+    if(tb)t+="Your plan puts "+rs(tb)+" in Treasury bills.";
+    return t}
   case"confirm":return"Rates change and each provider sets its own terms, so confirm before you deposit. Ask the bank or company for the current rate for your tenure, whether it is quoted as AER or a nominal rate, the minimum amount, what happens if you withdraw early, and whether interest is paid at the end or monthly. You can use the amounts and terms in the plan above when you ask. The “Share on WhatsApp” and “Save as PDF” buttons under the plan help you take it with you.";
   case"cancel":return"Once your pass is active, use “Manage or cancel your subscription” in the pass box at the top of the page. Your pass stays active until the end of the period you paid for. If you cannot see that link, email info@investmeconsultants.com and we will help.";
   case"fresh":return"Rates: "+lastMsg+" If you edited a rate or the T-bill yield, your figure is used.";
@@ -1008,7 +1018,7 @@ function chatRow(kind,text){
   box.scrollTop=box.scrollHeight;return r;
 }
 function chatLock(on){chatBusy=on;document.querySelectorAll("#cq button").forEach(x=>x.disabled=on)}
-const HELP_TEXT_CHAT="I can help with questions about your plan, such as why it is split this way, what happens if you need money early, insurance, tax, finance companies, unit trusts and how fresh the rates are. You can also say “banks only”, “lower the risk” or “keep 20% short”. Tap a question below.";
+const HELP_TEXT_CHAT="I can help with questions about your plan, such as why it is split this way, what happens if you need money early, insurance, tax, Treasury bill minimums, finance companies, unit trusts and how fresh the rates are. You can also say “banks only”, “lower the risk” or “keep 20% short”. Tap a question below.";
 function chatReply(label,k){
   if(chatBusy)return;
   chatLock(true);
@@ -1029,6 +1039,7 @@ function chatAsk(k){chatReply(CHAT_Q.find(x=>x.k===k).q,k)}
 function chatMatch(t){
   t=t.toLowerCase();
   const has=(...w)=>w.some(x=>t.includes(x));
+  if(has("minimum","smallest","least amount","min amount")&&has("bill","tbill","treasury"))return"tbmin";
   if(has("banks only","only bank","only banks"))return"banks";
   if(has("everything","all products","use all"))return"all";
   if(has("lower the risk","less risk","safer","lower risk","reduce risk","more safe","conservative"))return"lower";
@@ -1083,9 +1094,9 @@ function buildFin(){
   if(KIND==="fin")NAMES=FIN_NAMES;
 }
 async function loadFin(){
-  try{const r=await fetch("v2/finance_rates.json?t="+Date.now());if(r.ok)FIN=await r.json()}catch(e){}
-  try{const r=await fetch("v2/finance_live.json?t="+Date.now());if(r.ok)FLIVE=await r.json()}catch(e){}
-  try{const r=await fetch("v2/finance_special.json?t="+Date.now());if(r.ok)SPECIAL=await r.json()}catch(e){}
+  try{const r=await fetch("finance_rates.json?t="+Date.now());if(r.ok)FIN=await r.json()}catch(e){}
+  try{const r=await fetch("finance_live.json?t="+Date.now());if(r.ok)FLIVE=await r.json()}catch(e){}
+  try{const r=await fetch("finance_special.json?t="+Date.now());if(r.ok)SPECIAL=await r.json()}catch(e){}
   buildFin();await loadUT();await loadTB();
 }
 function finMsg(){
@@ -1097,9 +1108,9 @@ function finMsg(){
 
 let TBSAVED=null,TBLIVE=null,TBEDIT=false;
 async function loadTB(){
-  try{const r=await fetch("tbill_auction_saved.json?t="+Date.now());if(r.ok)TBSAVED=await r.json()}catch(e){}
+  try{const r=await fetch("../tbill_auction_saved.json?t="+Date.now());if(r.ok)TBSAVED=await r.json()}catch(e){}
   TBLIVE=null;
-  if(pass){try{const r=await fetch("tbill_auction_live.json?t="+Date.now());if(r.ok)TBLIVE=await r.json()}catch(e){}}
+  if(pass){try{const r=await fetch("../tbill_auction_live.json?t="+Date.now());if(r.ok)TBLIVE=await r.json()}catch(e){}}
 }
 function tbData(){
   const l=pass&&TBLIVE&&TBLIVE.latest;
@@ -1124,9 +1135,9 @@ function applyTB(){
 }
 let UT=null,UTLIVE=null;
 async function loadUT(){
-  try{const r=await fetch("unit_trusts.json?t="+Date.now());if(r.ok)UT=await r.json()}catch(e){}
+  try{const r=await fetch("../unit_trusts.json?t="+Date.now());if(r.ok)UT=await r.json()}catch(e){}
   UTLIVE=null;
-  if(pass){try{const r=await fetch("unit_trusts_live.json?t="+Date.now());if(r.ok)UTLIVE=await r.json()}catch(e){}}
+  if(pass){try{const r=await fetch("../unit_trusts_live.json?t="+Date.now());if(r.ok)UTLIVE=await r.json()}catch(e){}}
 }
 function utDate(s){if(!s)return"";const d=new Date(s);return isNaN(d)?s:d.toLocaleDateString("en-GB",{day:"numeric",month:"short",year:"numeric"})}
 function renderUT(){
@@ -1155,7 +1166,7 @@ function setMode(){
   $("finnote").style.display="none";$("ratesnote").style.display="none";updateDesc();
 }
 let MANUAL=null;
-async function loadManual(){try{const r=await fetch("manual_rates.json?t="+Date.now());if(r.ok)MANUAL=await r.json()}catch(e){}}
+async function loadManual(){try{const r=await fetch("../manual_rates.json?t="+Date.now());if(r.ok)MANUAL=await r.json()}catch(e){}}
 function mergeManual(){
   if(!MANUAL||!MANUAL.banks)return;
   Object.entries(MANUAL.banks).forEach(([n,b])=>{
@@ -1180,7 +1191,7 @@ function apply(s,mode){
 async function poll(force){
   if(!pass){lastMsg="Free preview. These are saved snapshot rates, not live.";run();return}
   let s=null,mode="";
-  try{const r=await fetch("rates.json?t="+Date.now());if(r.ok){s=await r.json();mode="static"}}catch(e){}
+  try{const r=await fetch("../rates.json?t="+Date.now());if(r.ok){s=await r.json();mode="static"}}catch(e){}
   if(!s){try{const r=await fetch("/api/state"+(force?"?refresh=1":""));if(r.ok){s=await r.json();mode="live"}}catch(e){}}
   if(!s){lastMsg="Live data is not available yet, so the saved snapshot is shown.";run();return}
   await loadFin();apply(s,mode);await loadManual();mergeManual();recheck();renderPass();run();
@@ -1234,7 +1245,7 @@ buildChat();
 (async function start(){
   loadInputs();renderPass();run();
   await loadFin();setInterval(()=>{if(pass){loadFin().then(run);const c=stored();if(c)claim(c).then(x=>{if(x.ok===false)endPass(x.msg)})}},36e5);
-  try{const r=await fetch("pass_public.json?t="+Date.now());if(r.ok)pubKey=await r.json()}catch(e){}
+  try{const r=await fetch("../pass_public.json?t="+Date.now());if(r.ok)pubKey=await r.json()}catch(e){}
   try{const r=await fetch("pass_server.json?t="+Date.now());if(r.ok){const j=await r.json();PASS_API=String(j.url||"");SUBSCRIBE_URL=String(j.subscribe||"");MANAGE_URL=String(j.manage||"")}}catch(e){}
   const c=stored();
   if(c)await tryCode(c,true);
@@ -1244,7 +1255,7 @@ buildChat();
   }catch(e){}
   renderPass();poll(false);
 })();
-if("serviceWorker" in navigator&&location.protocol.indexOf("http")===0)navigator.serviceWorker.register("sw.js").catch(()=>{});
+if("serviceWorker" in navigator&&location.protocol.indexOf("http")===0)navigator.serviceWorker.register("../sw.js").catch(()=>{});
 </script>
 </body>
 </html>
