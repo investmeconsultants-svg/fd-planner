@@ -744,7 +744,7 @@ function allocate(amt,prof,m,wf,liqPct,allow0){
       if(nb&&useBank)why="No bank has a "+periodText(m)+" rate loaded. Try 3, 6 or 12 months.";
       else if(special&&bf.length){
         const mins=bf.map(x=>x.min||MIN_FD_DEFAULT),mn=Math.min(...mins),names=bf.map(x=>x.base||x.name).join(" and ");
-        why=(!st.lines.length&&left<mn)
+        why=(left<mn)
           ?"The "+(TL[m]||periodText(m))+" rate at "+names+" needs at least Rs. "+f0(mn)+". Try a larger amount, or choose 3, 6 or 12 months."
           :"Only "+names+" publish"+(bf.length===1?"es":"")+" a "+(TL[m]||periodText(m))+" rate, and a bank is covered only up to Rs. "+f0(INSURED)+". Choose 3, 6 or 12 months to spread the rest.";
       }else why="Choose a different risk level or tick more products.";
@@ -853,7 +853,8 @@ function renderAlloc(amt,m,wf,stdBlend){
   const G=window._goal;
   const rl=p.rule.name;
   const RT=tipBtn('Rates used: '+lastMsg+' Interest assumes each deposit is held to the end of its term. Returns are after withholding tax: fixed deposits and unit trusts at the withholding rate, Treasury bills at the rate set below.');
-  let h='<div class="hero"><div class="hh"><div><span>'+((G&&G.A)?'To earn about LKR '+f0(G.T)+', invest':'Amount to invest')+'</span><b>LKR '+f0(sum)+'</b></div><div><span>Net interest after WHT'+RT+'</span><b>LKR '+f0(est)+'</b></div></div><small>'+pt+' · '+rl+' · about '+pc(blend)+' a year'+ratesAgo()+'</small></div>';
+  let h='<div class="hero"><div class="hh"><div><span>'+((G&&G.A)?'To earn about LKR '+f0(G.T)+', invest':'Amount to invest')+'</span><b>LKR '+f0((G&&G.A)?sum:Math.max(sum,amt))+'</b></div><div><span>Net interest after WHT'+RT+'</span><b>LKR '+f0(est)+'</b></div></div><small>'+pt+' · '+rl+' · about '+pc(blend)+' a year'+ratesAgo()+'</small></div>';
+  {const un=(G&&G.A)?0:amt-sum;if(un>=1){const nn=p.notes.find(n=>/could not be placed/.test(n));h+='<p class="warn">Only LKR '+f0(sum)+' of your LKR '+f0(amt)+' is placed in this plan, so the net interest above is for LKR '+f0(sum)+' only. '+(nn?nn.replace(/^Rs\. [\d,]+ could not be placed\. /,''):'Choose a different period or risk level to place the rest.')+'</p>'}}
   h+='<h3 class="rec">Recommended institutions</h3>';
   {const COL={bank:"var(--c-bank)",fc:"var(--c-fc)",tb:"var(--c-tb)",ut:"var(--c-ut)"};
    const by0={bank:0,fc:0,tb:0,ut:0};p.lines.forEach(l=>by0[l.it.kind]+=l.amt);
@@ -888,7 +889,7 @@ function renderAlloc(amt,m,wf,stdBlend){
   h+='<details class="ndrop"><summary>Notes and tax</summary><p class="note">All amounts are in LKR. WHT is withholding tax, the tax taken at source. Interest is before WHT; net interest is what you keep after WHT. AER and nominal are published rates before WHT. Treasury bills show their auction yield. Fixed deposit and unit trust returns are after '+(+$("wf").value||0)+'% WHT, and Treasury bills after '+(+$("wt").value||0)+'%. Other income tax may still apply to you. Unit trust returns are not guaranteed.</p>';
   if(p.lines.some(l=>l.it.kind==="tb"))h+='<p class="hint">Treasury bills: no WHT is deducted. The interest must be declared in your personal income tax return and is taxed at your applicable income tax rate. The return is the face value received at maturity minus the purchase price.</p>';
   h+='</details>';
-  const quiet=/not used|left out|Money you may need|Unit trust prices/;
+  const quiet=/could not be placed|not used|left out|Money you may need|Unit trust prices/;
   p.notes.filter(n=>!quiet.test(n)).forEach(n=>{h+='<p class="hint">'+n+'</p>'});
   const by={bank:0,fc:0,tb:0,ut:0};p.lines.forEach(l=>by[l.it.kind]+=l.amt);
   const r=p.rule,lim={fc:r.fc>0?Math.round(r.fc*100):null,ut:(r.ut>0&&r.ut<1)?Math.round(r.ut*100):null};
