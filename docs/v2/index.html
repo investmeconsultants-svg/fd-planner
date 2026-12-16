@@ -120,6 +120,7 @@ table.rt th.n,table.rt td.n{text-align:right;white-space:nowrap;padding-left:10p
 table.rt td:first-child{min-width:170px}
 table.rt td small{display:block;color:var(--mute);font-size:12.5px;line-height:1.35;margin-top:2px}
 table.rt td small.why{font-style:italic}
+
 table.rt tfoot td{border-top:2px solid var(--ink);border-bottom:0;font-size:15px}
 table.lv tr.cur td{background:rgba(15,94,115,.08)}
 .lc{text-align:left;margin:14px 0 8px;padding:16px;border:1px solid var(--line);border-radius:12px;background:var(--panel);color:var(--ink)}
@@ -154,7 +155,7 @@ table.rt td:first-child{white-space:normal;word-break:break-word}
 table.rt th.n,table.rt td.n{padding-left:6px}
 table.rt td:first-child,table.rt th:first-child{position:sticky;left:0;z-index:1;background:var(--panel);width:185px;min-width:150px;max-width:210px;padding-right:8px;box-shadow:6px 0 6px -6px rgba(0,0,0,.18)}
 table.rt td:first-child b{display:block;line-height:1.25}
-table.rt td:first-child small{white-space:nowrap}
+table.rt td:first-child small{white-space:normal;max-width:260px}
 table.rt tfoot td:first-child{background:var(--panel)}
 .scroll{-webkit-overflow-scrolling:touch}
 
@@ -293,7 +294,7 @@ h2{font:600 20px/1.2 Newsreader,Georgia,serif;margin:22px 0 8px}
 <label for="wt">WHT on Treasury bills (%)<button class="i" type="button" aria-label="More information" data-tip="For Treasury bills and bonds, no withholding tax (WHT) is deducted. The interest you earn must be declared in your personal income tax return and is taxed at your applicable income tax rate. For a T-bill, the return is the face value received at maturity minus the purchase price. A gain from selling before maturity may be subject to capital gains tax, which is 15% for individuals since 3 June 2026. Confirm with the Inland Revenue Department. This box is 0 because no WHT is deducted. Enter a rate only if you want to test a different figure.">i</button></label>
 <input id="wt" type="number" step="0.5" value="0">
 </details>
-<button id="rf" type="button" style="margin-top:14px;width:100%;padding:9px;border:1px solid var(--fd);border-radius:6px;background:var(--fd);color:var(--on);font:inherit;font-weight:600;cursor:pointer">Refresh live rates</button>
+
 <p class="hint" id="jmsg">Starting...</p>
 
 </section>
@@ -326,7 +327,7 @@ h2{font:600 20px/1.2 Newsreader,Georgia,serif;margin:22px 0 8px}
 <p class="hint"><label class="ck"><input type="checkbox" id="a_bank" checked> Banks</label> <label class="ck"><input type="checkbox" id="a_tb" checked> Treasury bills</label> <label class="ck"><input type="checkbox" id="a_fc" checked> Finance companies</label> <label class="ck"><input type="checkbox" id="a_ut" checked> Unit trusts</label></p></details>
 <div id="aout"></div>
 <div class="more" id="liverates"><h2 class="lrh">Live rates</h2>
-<label for="inst">View live rates for<button class="i" type="button" aria-label="More information" data-tip="Rates are read from the bank, finance company and dealer websites. A pass shows the last updated time. Without a pass you see saved snapshot rates, which may be old.">i</button></label>
+<label for="inst">View live rates for<button class="i" type="button" aria-label="More information" data-tip="Rates are taken from published bank, finance company and dealer rates. A pass shows the last updated time. Without a pass you see saved snapshot rates, which may be old.">i</button></label>
 <select id="inst"><option value="bank" selected>Banks</option><option value="fin">Finance companies</option><option value="ut">Authorised Primary Dealers (unit trusts)</option></select>
 <p class="hint" id="rdesc"></p>
 <p class="hint" id="finnote" style="display:none!important">Finance companies are not banks. Check each company’s credit rating and deposit insurance cover before depositing.</p>
@@ -344,7 +345,7 @@ h2{font:600 20px/1.2 Newsreader,Georgia,serif;margin:22px 0 8px}
 <p class="hint" id="longnote" style="display:none!important"></p>
 <h2 id="rh">Today’s rates</h2>
 <div class="scroll"><table id="rates"></table></div>
-<p class="hint" id="ratesnote" style="display:none!important">Rates are shown as AER, the yearly rate after compounding.<button class="i" type="button" aria-label="More information" data-tip="Where a bank publishes an AER for the tenure, the AER is used; where only a nominal rate is published, the AER is worked out from it. Rows marked Snapshot are rates read from the bank pages earlier and are replaced as live reads finish. Nominal is the simple yearly rate that pays the same at maturity as the AER; it is the figure the bank or company publishes where one was read, otherwise it is worked out from the AER. Net interest is for the tenure you pick, paid at maturity, after withholding tax. Check any rate with the bank before depositing. Deposit insurance covers up to Rs. 1,100,000 per depositor per institution. This is an illustration, not financial advice.">i</button></p>
+<p class="hint" id="ratesnote" style="display:none!important">Rates are shown as AER, the yearly rate after compounding.<button class="i" type="button" aria-label="More information" data-tip="Where a bank publishes an AER for the tenure, the AER is used; where only a nominal rate is published, the AER is worked out from it. Rows marked Snapshot are saved rates from an earlier update and are replaced at the next update. Nominal is the simple yearly rate that pays the same at maturity as the AER; it is the figure the bank or company publishes where one was read, otherwise it is worked out from the AER. Net interest is for the tenure you pick, paid at maturity, after withholding tax. Check any rate with the bank before depositing. Deposit insurance covers up to Rs. 1,100,000 per depositor per institution. This is an illustration, not financial advice.">i</button></p>
 </div>
 </section>
 </div>
@@ -355,7 +356,7 @@ h2{font:600 20px/1.2 Newsreader,Georgia,serif;margin:22px 0 8px}
 <details><summary>What do I get with a pass?</summary><p>Live rates for all banks, finance companies and unit trusts, with the last updated time shown, plus the latest weekly Treasury bill auction. A pass lasts 2 months and renews until you cancel.</p></details>
 <details><summary>How do I cancel?</summary><p>Once your pass is active, use “Manage or cancel your subscription” in the pass box at the top. Your pass stays active until the end of the period you paid for.</p></details>
 <details><summary>Can I use my pass on another phone?</summary><p>A pass works on one device at a time. To move it to a new device, email us and we will help.</p></details>
-<details><summary>Where do the rates come from?</summary><p>Directly from the official websites of each bank and finance company and from Central Bank Treasury bill auctions, collected in one place, with the last updated time shown. A provider may quote a different rate when you apply, so always confirm before you deposit.</p></details>
+<details><summary>Where do the rates come from?</summary><p>From the published rates of each bank and finance company and from Central Bank Treasury bill auctions, collected in one place, with the last updated time shown. A provider may quote a different rate when you apply, so always confirm before you deposit.</p></details>
 <details><summary>How are Treasury bills taxed?</summary><p>For Treasury bills and bonds, no withholding tax (WHT) is deducted. The interest you earn must be declared in your personal income tax return and is taxed at your applicable income tax rate. For a T-bill, the return is the face value received at maturity minus the purchase price. A gain from selling before maturity may be subject to capital gains tax, which is 15% for individuals since 3 June 2026. Confirm with the Inland Revenue Department.</p></details>
 <details><summary>Is my money covered?</summary><p>Fixed deposits in licensed banks and finance companies are covered up to Rs. 1,100,000 per depositor per institution. Treasury bills are government securities. Unit trusts are not covered by deposit insurance and their returns are not fixed.</p></details>
 </section>
@@ -441,7 +442,6 @@ function renderPass(){
   $("pout").style.display=on?"":"none";
   $("lost").style.display=on?"none":"";
   $("pmanage").style.display=(on&&MANAGE_URL)?"":"none";if(MANAGE_URL)$("pmlink").href=MANAGE_URL;
-  $("rf").style.display=on?"":"none";
 }
 function endPass(msg){pass=null;save("");initData();lastMsg="Free preview. These are saved snapshot rates, not live.";renderPass();$("pmsg").textContent=msg||"";run()}
 function recheck(){if(pass&&pass.end<nowMs())endPass("Your pass expired on "+pass.exp+". Enter a new code to unlock live rates.")}
@@ -504,18 +504,18 @@ function growth(r,t){ /* total interest per 1 rupee for the tenure; AER; and the
   if(r.basis==="nominal"){const g=r.rate/100*t;return{g,aer:(Math.pow(1+g,1/t)-1)*100,nom:r.rate}}
   const g=Math.pow(1+r.rate/100,t)-1;return{g,aer:r.rate,nom:(r.nominal==null?null:r.nominal)}
 }
-const DESC_TIP="Where a bank publishes an AER for the tenure, the AER is used; where only a nominal rate is published, the AER is worked out from it. Rows marked Snapshot are rates read from the bank pages earlier and are replaced as live reads finish. Nominal is the simple yearly rate that pays the same at maturity as the AER; it is the figure the bank or company publishes where one was read, otherwise it is worked out from the AER. Net interest is for the tenure you pick, paid at maturity, after withholding tax. Check any rate with the bank before depositing. Deposit insurance covers up to Rs. 1,100,000 per depositor per institution. This is an illustration, not financial advice.";
+const DESC_TIP="Where a bank publishes an AER for the tenure, the AER is used; where only a nominal rate is published, the AER is worked out from it. Rows marked Snapshot are saved rates from an earlier update and are replaced at the next update. Nominal is the simple yearly rate that pays the same at maturity as the AER; it is the figure the bank or company publishes where one was read, otherwise it is worked out from the AER. Net interest is for the tenure you pick, paid at maturity, after withholding tax. Check any rate with the bank before depositing. Deposit insurance covers up to Rs. 1,100,000 per depositor per institution. This is an illustration, not financial advice.";
 const DESC_TIP_UT="Each dealer states its return on its own basis (for example a 30-day annualised return or a year-to-date return), so the figures are not like for like with a fixed deposit AER or with each other. Returns can rise or fall and are not guaranteed. The plan above applies your withholding tax setting to unit trust returns. Read the fund’s fact sheet first. This is an illustration, not financial advice.";
-function slWhen(d){const t=d instanceof Date?d:new Date(/[zZ]|[+-]\d\d:?\d\d$/.test(String(d))?d:String(d)+"Z");if(isNaN(t))return"";return t.toLocaleString("en-GB",{day:"numeric",month:"short",hour:"2-digit",minute:"2-digit",hour12:false,timeZoneName:"short"})}
+function slWhen(d){const t=d instanceof Date?d:new Date(/[zZ]|[+-]\d\d:?\d\d$/.test(String(d))?d:String(d)+"Z");if(isNaN(t))return"";return t.toLocaleString("en-GB",{day:"numeric",month:"short",year:"numeric",hour:"2-digit",minute:"2-digit",hour12:false,timeZoneName:"short"})}
 function updateDesc(){
   const el=$("rdesc");if(!el)return;
-  const t=KIND==="ut"?"Unit trust returns are read from the primary dealers’ websites. They are not fixed or guaranteed, and unit trusts are not covered by deposit insurance.":
-    KIND==="fin"?"Finance company rates are read from each company’s website and shown as AER, the yearly rate after compounding. Finance companies are not banks, so check each company’s credit rating and deposit insurance cover (Rs. 1,100,000 per depositor per company) before depositing.":
-    "Bank rates are read from each bank’s website and shown as AER, the yearly rate after compounding. Check any rate with the bank before depositing.";
+  const t=KIND==="ut"?"Unit trust returns are taken from the dealers’ published returns. They are not fixed or guaranteed, and unit trusts are not covered by deposit insurance.":
+    KIND==="fin"?"Finance company rates are taken from each company’s published rates and shown as AER, the yearly rate after compounding. Finance companies are not banks, so check each company’s credit rating and deposit insurance cover (Rs. 1,100,000 per depositor per company) before depositing.":
+    "Bank rates are taken from each bank’s published rates and shown as AER, the yearly rate after compounding. Check any rate with the bank before depositing.";
   let when="";
   if(pass){const src=KIND==="ut"?(UTLIVE&&UTLIVE.fetched_at):KIND==="fin"?(FLIVE&&FLIVE.fetched_at):window.RATES_AT;const w=src?slWhen(src):"";when=w?"Last updated: "+w:"Last updated: not available yet"}
   else when="Free preview: saved rates, not live. A pass shows the last updated time.";
-  el.innerHTML=escH(t)+tipBtn(KIND==="ut"?DESC_TIP_UT:DESC_TIP)+'<br><b>'+escH(when)+'</b>';
+  el.innerHTML='<b>'+escH(when)+'</b>'+(pass?'<br>Market rates are updated twice a day.':'')+'<details class="ndrop"><summary>About these rates</summary><p class="note">'+escH(t)+'</p><p class="note">'+escH(KIND==="ut"?DESC_TIP_UT:DESC_TIP)+'</p></details>';
 }
 function escH(t){return String(t).replace(/&/g,"&amp;").replace(/</g,"&lt;")}
 function run(){
@@ -683,7 +683,7 @@ function allocate(amt,prof,m,wf,liqPct,allow0){
     }
     if(useUT){
       const fl=utFunds();
-      fl.forEach(f=>out.push({key:"ut|"+f.name+"|"+sleeve,name:f.name,kind:"ut",label:"Unit trust"+(f.basis?", "+f.basis:""),asat:f.asat,term:"No fixed term",y:f.ret*(1-wf),gf:f.ret/100*hz*(1-wf),aer:null,nom:f.ret,cap:st.utCap,sleeve}));
+      fl.forEach(f=>out.push({key:"ut|"+f.name+"|"+sleeve,name:f.name,kind:"ut",label:"Unit trust"+(f.basis?", "+f.basis:""),basis:f.basis||"",asat:f.asat,term:"No fixed term",y:f.ret*(1-wf),gf:f.ret/100*hz*(1-wf),aer:null,nom:f.ret,cap:st.utCap,sleeve}));
     }
     return out;
   }
@@ -892,18 +892,21 @@ function renderAlloc(amt,m,wf,stdBlend){
   const gI=l=>{const r=taxR(l.it.kind);return r<1?l.int/(1-r):l.int};
   const gTot=rows.reduce((a,l)=>a+gI(l),0);
   h+='<p class="swipe">Swipe sideways to see every column.</p>';
-  const onlyTB=rows.length>0&&rows.every(r=>r.it.kind==="tb");
-  h+='<div class="scroll"><table class="rt"><thead><tr><th>Institution</th><th class="n">Amount</th><th class="n">Interest</th><th class="n">WHT</th><th class="n">Net interest</th>'+(onlyTB?'':'<th class="n">AER</th>')+'<th class="n">'+(onlyTB?'Yield':rows.some(r=>r.it.kind==="tb")?'Nominal / yield':'Nominal')+'</th></tr></thead><tbody>';
+  const rtype=r=>r.it.kind==="tb"?"yield":r.it.kind==="ut"?"return":"nominal";
+  const tset=[...new Set(rows.map(rtype))];
+  const onlyTB=rows.length>0&&rows.every(r=>r.it.kind!=="bank"&&r.it.kind!=="fc");
+  const rateHead=tset.length===1?tset[0].charAt(0).toUpperCase()+tset[0].slice(1):"Quoted rate";
+  h+='<div class="scroll"><table class="rt"><thead><tr><th>Institution</th><th class="n">Amount</th><th class="n">Interest</th><th class="n">WHT</th><th class="n">Net interest</th>'+(onlyTB?'':'<th class="n">AER</th>')+'<th class="n">'+rateHead+'</th></tr></thead><tbody>';
   rows.forEach(l=>{
     const it=l.it,k=it.kind;
-    const sub=(k==="bank"||k==="fc"?"Fixed deposit":k==="tb"?"Treasury bill":"Unit trust")+(k==="ut"?(it.asat?" · "+utDate(it.asat):""):" · "+it.term)+(it.sleeve==="liq"?" · early access":"");
+    const sub=(k==="bank"||k==="fc"?"Fixed deposit":k==="tb"?"Treasury bill":"Unit trust")+(k==="ut"?(it.basis?" · "+String(it.basis).replace(/annualized/i,"annualised")+" return":"")+(it.asat?" · "+utDate(it.asat):""):" · "+it.term)+(it.sleeve==="liq"?" · early access":"");
     h+='<tr><td data-l="Institution"><b>'+it.name+'</b><small>'+sub+(l.over?' · <span class="warn">above insured limit</span>':'')+'</small></td>'
       +'<td class="n" data-l="Amount (LKR)"><b>'+f0(l.amt)+'</b><small>'+Math.round(l.amt/sum*100)+'%</small></td>'
       +'<td class="n" data-l="Interest (LKR)">'+f0(gI(l))+'</td>'
       +'<td class="n" data-l="WHT (LKR)">'+f0(gI(l)-l.int)+'</td>'
       +'<td class="n" data-l="Net interest (LKR)"><b>'+f0(l.int)+'</b></td>'
       +(onlyTB?'':'<td class="n" data-l="AER">'+(it.aer!=null?pc(it.aer):'n/a')+'</td>')
-      +'<td class="n" data-l="'+(it.kind==="tb"?"Yield":"Nominal")+'">'+(it.nom!=null?pc(it.nom)+(it.kind==="tb"&&!onlyTB?" yield":""):'n/a')+'</td></tr>';
+      +'<td class="n" data-l="'+rateHead+'">'+(it.nom!=null?pc(it.nom)+(tset.length>1?" "+(it.kind==="tb"?"yield":it.kind==="ut"?"return":"nominal"):""):'n/a')+'</td></tr>';
   });
   h+='</tbody><tfoot><tr><td data-l="Total"><b>Total</b></td><td class="n" data-l="Amount (LKR)"><b>'+f0(sum)+'</b></td><td class="n" data-l="Interest (LKR)">'+f0(gTot)+'</td><td class="n" data-l="WHT (LKR)">'+f0(gTot-est)+'</td><td class="n" data-l="Net interest (LKR)"><b>'+f0(est)+'</b></td><td class="n" colspan="'+(onlyTB?1:2)+'" data-l="After WHT">about '+pc(blend)+' a year</td></tr></tfoot></table></div>';
   h+='<details class="ndrop"><summary>Notes and tax</summary><p class="note">All amounts are in LKR. WHT is withholding tax, the tax taken at source. Interest is before WHT; net interest is what you keep after WHT. AER and nominal are published rates before WHT. Treasury bills show their auction yield. Fixed deposit and unit trust returns are after '+(+$("wf").value||0)+'% WHT, and Treasury bills after '+(+$("wt").value||0)+'%. Other income tax may still apply to you. Unit trust returns are not guaranteed.</p>';
@@ -1087,9 +1090,9 @@ async function loadFin(){
   buildFin();await loadUT();await loadTB();
 }
 function finMsg(){
-  if(!pass)return"Free preview: finance company rates are typed snapshots. A pass shows rates read automatically from each company website .";
+  if(!pass)return"Free preview: finance company rates are typed snapshots. A pass shows the latest published rates and the last updated time.";
   const f=FLIVE&&FLIVE.fetched_at;
-  return"Finance company rates are read from their websites"+(f?". Last updated: "+slWhen(f)+".":".");
+  return"Finance company rates are taken from published rates"+(f?". Last updated: "+slWhen(f)+".":".");
 }
 
 
@@ -1137,7 +1140,7 @@ function renderUT(){
   rows.sort((a,b)=>(b.ret==null?-1:b.ret)-(a.ret==null?-1:a.ret));
   $("utt").innerHTML='<tr><th>Fund</th><th>Return (% a year)</th><th>Basis and date</th></tr>'+rows.map(x=>'<tr><td>'+x.f.name+'<br><span class="hint" style="margin:0">'+x.f.dealer+'</span></td><td>'+(x.ret!=null?x.ret.toFixed(2)+'%':'-')+'</td><td'+(x.ret==null?' class="warn"':'')+'>'+(x.ret!=null?x.st+', '+x.basis+(x.asat?', as at '+utDate(x.asat):''):x.st)+'</td></tr>').join("");
   const f=UTLIVE&&UTLIVE.fetched_at;
-  $("jmsg").textContent=pass?("Unit trust returns are read from the dealer websites"+(f?" (last check "+f.slice(0,16).replace("T"," ")+" UTC)":"")+"."):"Free preview: saved unit trust returns. A pass shows returns read automatically.";
+  $("jmsg").textContent=pass?("Unit trust returns are taken from the dealers’ published returns"+(f?". Last updated: "+slWhen(f):"")+"."):"Free preview: saved unit trust returns. A pass shows the last updated time.";
 }
 function setMode(){
   const ut=KIND==="ut",lr=$("liverates");
@@ -1170,7 +1173,7 @@ function apply(s,mode){
   if(mode==="static"){
     const t=new Date(s.fetched_at),hrs=(Date.now()-t)/36e5;window.RATES_AT=t;
     if(!isNaN(t))latest=Math.max(latest,t.getTime());
-    lastMsg="Last updated: "+slWhen(t)+"."+(hrs>30?" These rates are more than 30 hours old, so check the update job.":"");
+    lastMsg="Last updated: "+slWhen(t)+". Market rates are updated twice a day."+(hrs>30?" These rates are more than 30 hours old, so check the update job.":"");
     return}
   if(s.running){BANK_NAMES.forEach(n=>{if(!(s.banks||{})[n])DATA[n].pending=true});lastMsg="Reading banks: "+s.done+" of "+s.total+" done.";}
   else lastMsg=s.fetched_at?"Live rates read "+s.fetched_at.replace("T"," ")+".":"Waiting for the first read.";
@@ -1190,7 +1193,7 @@ $("tb").addEventListener("input",()=>{TBEDIT=true});
 ["amt","target"].forEach(id=>$(id).addEventListener("input",()=>fmtInput($(id))));
 ["amt","risk","mon","tb","tbm","wf","wt"].forEach(id=>$(id).addEventListener("input",run));
 $("inst").addEventListener("change",()=>{KIND=$("inst").value;NAMES=KIND==="fin"?FIN_NAMES:BANK_NAMES;setMode();run()});
-$("rf").addEventListener("click",()=>poll(true));
+
 $("pgo").addEventListener("click",async()=>{
   $("pmsg").textContent="Checking...";
   if(await tryCode($("pcode").value,false))poll(false);
