@@ -1,46 +1,35 @@
 {
- "note": "Rates typed in by hand for banks whose websites block the automatic reader. Change the rate numbers and the as_of date when the bank changes its rates. A bank listed here is used only when the automatic reader has no fresh rates for it.",
- "banks": {
-  "Commercial Bank": {
-   "as_of": "2026-11-29",
-   "rates": {
-    "1": {"rate": 8.30, "basis": "AER"},
-    "3": {"rate": 9.31, "basis": "AER"},
-    "6": {"rate": 9.99, "basis": "AER"},
-    "12": {"rate": 10.00, "basis": "AER"},
-    "24": {"rate": 10.45, "basis": "AER"},
-    "36": {"rate": 10.38, "basis": "AER"},
-    "48": {"rate": 10.30, "basis": "AER"},
-    "60": {"rate": 10.20, "basis": "AER"}
-   }
-  },
-  "Nations Trust": {
-   "as_of": "2026-11-29",
-   "rates": {
-    "1": {"rate": 8.30, "basis": "AER"},
-    "3": {"rate": 9.31, "basis": "AER"},
-    "6": {"rate": 9.99, "basis": "AER"},
-    "12": {"rate": 10.00, "basis": "AER"},
-    "24": {"rate": 10.45, "basis": "AER"},
-    "36": {"rate": 9.96, "basis": "AER"},
-    "48": {"rate": 9.54, "basis": "AER"},
-    "60": {"rate": 9.34, "basis": "AER"}
-   }
-  },
-  "Sampath": {
-   "as_of": "2026-11-29",
-   "rates": {
-    "1": {"rate": 8.30, "basis": "AER"},
-    "3": {"rate": 9.31, "basis": "AER"},
-    "100d": {"rate": 10.37, "basis": "AER"},
-    "6": {"rate": 9.99, "basis": "AER"},
-    "200d": {"rate": 10.23, "basis": "AER"},
-    "12": {"rate": 10.00, "basis": "AER"},
-    "24": {"rate": 10.68, "basis": "AER"},
-    "36": {"rate": 9.97, "basis": "AER"},
-    "48": {"rate": 10.30, "basis": "AER"},
-    "60": {"rate": 10.20, "basis": "AER"}
-   }
+  "banks": {
+    "Commercial Bank": {
+      "as_of": "2026-12-16",
+      "rates": {
+        "1": {"rate": 8.30, "basis": "AER", "nominal": 8.00},
+        "3": {"rate": 9.31, "basis": "AER", "nominal": 9.00},
+        "6": {"rate": 9.99, "basis": "AER", "nominal": 9.75},
+        "12": {"rate": 10.00, "basis": "AER", "nominal": 10.00},
+        "24": {"rate": 10.45, "basis": "AER", "nominal": 11.00},
+        "36": {"rate": 10.38, "basis": "AER", "nominal": 11.50},
+        "48": {"rate": 10.30, "basis": "AER", "nominal": 12.00},
+        "60": {"rate": 10.20, "basis": "AER", "nominal": 12.50},
+        "100d": {"rate": 11.45, "basis": "AER", "nominal": 11.00, "min": 500000},
+        "200d": {"rate": 10.75, "basis": "AER", "nominal": 10.50, "min": 500000},
+        "300d": {"rate": 11.11, "basis": "AER", "nominal": 11.00, "min": 500000},
+        "400d": {"rate": 10.45, "basis": "AER", "nominal": 10.50, "min": 500000},
+        "500d": {"rate": 10.31, "basis": "AER", "nominal": 10.50, "min": 500000}
+      }
+    },
+    "Nations Trust": {
+      "as_of": "2026-12-16",
+      "rates": {
+        "1": {"rate": 8.30, "basis": "AER", "nominal": 8.00},
+        "3": {"rate": 9.31, "basis": "AER", "nominal": 9.00},
+        "6": {"rate": 9.99, "basis": "AER", "nominal": 9.75},
+        "12": {"rate": 10.00, "basis": "AER", "nominal": 10.00},
+        "24": {"rate": 10.45, "basis": "AER", "nominal": 11.00},
+        "36": {"rate": 9.96, "basis": "AER", "nominal": 11.00},
+        "48": {"rate": 9.54, "basis": "AER", "nominal": 11.00},
+        "60": {"rate": 9.34, "basis": "AER", "nominal": 11.25}
+      }
+    }
   }
- }
 }
