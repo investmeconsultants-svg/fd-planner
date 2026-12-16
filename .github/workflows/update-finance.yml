@@ -2,7 +2,8 @@ name: Update finance rates
 
 on:
   schedule:
-    - cron: "25 * * * *"
+    - cron: "7 5 * * *"       # 05:07 UTC
+    - cron: "7 12 * * *"      # 12:07 UTC
   workflow_dispatch:
 
 permissions:

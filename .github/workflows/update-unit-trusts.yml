@@ -2,7 +2,8 @@ name: Update unit trust rates
 
 on:
   schedule:
-    - cron: "40 * * * *"
+    - cron: "27 5 * * *"      # 05:27 UTC
+    - cron: "27 12 * * *"     # 12:27 UTC
   workflow_dispatch:
 
 permissions:
