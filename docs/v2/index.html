@@ -2,15 +2,14 @@
 <!-- © 2026 InvestMe Consultants. All rights reserved. This page, its code, text and design may not be copied, scraped, reproduced or resold without written permission. -->
 <html lang="en">
 <head>
-<meta name="robots" content="noindex, nofollow">
 <meta name="author" content="InvestMe Consultants">
 <meta name="copyright" content="© 2026 InvestMe Consultants. All rights reserved.">
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<link rel="icon" type="image/png" href="../favicon.png">
-<link rel="manifest" href="../manifest.webmanifest">
+<link rel="icon" type="image/png" href="favicon.png">
+<link rel="manifest" href="manifest.webmanifest">
 <meta name="theme-color" content="#0f5e73">
-<link rel="apple-touch-icon" href="../apple-touch-icon.png">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="FD planner">
@@ -258,7 +257,7 @@ h2{font:600 20px/1.2 Newsreader,Georgia,serif;margin:22px 0 8px}
 </head>
 <body>
 <main>
-<div class="brand"><img src="../logo.jpg" alt="InvestMe Consultants" width="103" height="72"><h1>InvestMe Fixed Income Planner</h1></div>
+<div class="brand"><img src="logo.jpg" alt="InvestMe Consultants" width="103" height="72"><h1>InvestMe Fixed Income Planner</h1></div>
 <p class="sub">Enter your investment amount or your expected earning. See the best way to spread your money across banks, Treasury bills and more.</p>
 
 <section class="card pass" id="passbox" aria-label="Pass">
@@ -271,7 +270,7 @@ h2{font:600 20px/1.2 Newsreader,Georgia,serif;margin:22px 0 8px}
 </div>
 <div class="buy" id="buy">
 <a class="btn" id="buysub" href="#" style="display:none">Subscribe by card (renews every 2 months)</a>
-<a class="btn wa" id="buywa" href="#" target="_blank" rel="noopener">Buy a 2-month pass on WhatsApp</a>
+<a class="btn wa" id="buywa" href="#" target="_blank" rel="noopener">Buy a 3-month pass on WhatsApp</a>
 <a class="btn ghost" id="buymail" href="#">Or email us</a>
 </div>
 <p class="hint" id="pmsg" role="status"></p>
@@ -353,7 +352,7 @@ h2{font:600 20px/1.2 Newsreader,Georgia,serif;margin:22px 0 8px}
 <h2 class="top" style="font-size:20px">Questions and answers</h2>
 <details><summary>What does this planner do?</summary><p>It compares fixed deposit, Treasury bill and unit trust rates in Sri Lanka and shows a way to spread your money for the highest return from today’s published rates, within the risk level you choose. Professional rate terminals cost thousands a year, so this puts the same kind of comparison in one place for individuals. It is information, not financial advice.</p></details>
 <details><summary>How does the planner decide how much goes where?</summary><p>You choose a risk setting: Low, Medium or High, or one product only. The setting decides which products are allowed. The planner then ranks the allowed options by interest after withholding tax and fills from the top, never putting more than Rs. 1,100,000 in one bank or finance company, and never more than the setting allows in finance companies and unit trusts. Anything left goes to the next best option. The plan shows each institution, the amount, the interest, the AER and the nominal rate.</p></details>
-<details><summary>What do I get with a pass?</summary><p>Live rates for all banks, finance companies and unit trusts, with the last updated time shown, plus the latest weekly Treasury bill auction. A pass lasts 2 months and renews until you cancel.</p></details>
+<details><summary>What do I get with a pass?</summary><p>Live rates for all banks, finance companies and unit trusts, with the last updated time shown, plus the latest weekly Treasury bill auction. A pass lasts 3 months and renews every 3 months until you cancel. You can cancel at any time.</p></details>
 <details><summary>How do I cancel?</summary><p>Once your pass is active, use “Manage or cancel your subscription” in the pass box at the top. Your pass stays active until the end of the period you paid for.</p></details>
 <details><summary>Can I use my pass on another phone?</summary><p>A pass works on one device at a time. To move it to a new device, email us and we will help.</p></details>
 <details><summary>Where do the rates come from?</summary><p>From the published rates of each bank and finance company and from Central Bank Treasury bill auctions, collected in one place, with the last updated time shown. A provider may quote a different rate when you apply, so always confirm before you deposit.</p></details>
@@ -372,9 +371,9 @@ h2{font:600 20px/1.2 Newsreader,Georgia,serif;margin:22px 0 8px}
 <script>
 const INSURED=1100000;
 const FREE_BANKS=3;
-const HELP_TEXT="One 2-month pass unlocks live rates for all banks, finance companies and unit trusts. To buy one, subscribe by card below, or message us on WhatsApp or email info@investmeconsultants.com and we will send the price and how to pay.";
+const HELP_TEXT="One 3-month pass unlocks live rates for all banks, finance companies and unit trusts. To buy one, subscribe by card below, or message us on WhatsApp or email info@investmeconsultants.com and we will send the price and how to pay.";
 const WA_NUMBER="447835840210",CONTACT_EMAIL="info@investmeconsultants.com";
-const BUY_TEXT="Hello InvestMe Consultants, I would like to buy a 2-month pass for the InvestMe Fixed Income Planner. Please send me the price and how to pay.";
+const BUY_TEXT="Hello InvestMe Consultants, I would like to buy a 3-month pass for the InvestMe Fixed Income Planner. Please send me the price and how to pay.";
 const STORE_KEY="fd_pass_code";
 const BANK_NAMES=["People's Bank", "NSB", "Commercial Bank", "HNB", "Sampath", "NDB", "DFCC", "Seylan", "Nations Trust", "Pan Asia", "Union Bank", "Cargills Bank", "SDB", "RDB"];
 let NAMES=BANK_NAMES,KIND="bank",FIN=null,FLIVE=null,FIN_NAMES=[],FDATA={};
@@ -438,7 +437,7 @@ function renderPass(){
   $("buy").style.display=on?"none":"flex";
   $("buysub").style.display=(!on&&SUBSCRIBE_URL)?"":"none";if(SUBSCRIBE_URL)$("buysub").href=SUBSCRIBE_URL;
   $("buywa").href="https://wa.me/"+WA_NUMBER+"?text="+encodeURIComponent(BUY_TEXT);
-  $("buymail").href="mailto:"+CONTACT_EMAIL+"?subject="+encodeURIComponent("2-month pass for the InvestMe Fixed Income Planner")+"&body="+encodeURIComponent(BUY_TEXT);
+  $("buymail").href="mailto:"+CONTACT_EMAIL+"?subject="+encodeURIComponent("3-month pass for the InvestMe Fixed Income Planner")+"&body="+encodeURIComponent(BUY_TEXT);
   $("pout").style.display=on?"":"none";
   $("lost").style.display=on?"none":"";
   $("pmanage").style.display=(on&&MANAGE_URL)?"":"none";if(MANAGE_URL)$("pmlink").href=MANAGE_URL;
@@ -1084,9 +1083,9 @@ function buildFin(){
   if(KIND==="fin")NAMES=FIN_NAMES;
 }
 async function loadFin(){
-  try{const r=await fetch("finance_rates.json?t="+Date.now());if(r.ok)FIN=await r.json()}catch(e){}
-  try{const r=await fetch("finance_live.json?t="+Date.now());if(r.ok)FLIVE=await r.json()}catch(e){}
-  try{const r=await fetch("finance_special.json?t="+Date.now());if(r.ok)SPECIAL=await r.json()}catch(e){}
+  try{const r=await fetch("v2/finance_rates.json?t="+Date.now());if(r.ok)FIN=await r.json()}catch(e){}
+  try{const r=await fetch("v2/finance_live.json?t="+Date.now());if(r.ok)FLIVE=await r.json()}catch(e){}
+  try{const r=await fetch("v2/finance_special.json?t="+Date.now());if(r.ok)SPECIAL=await r.json()}catch(e){}
   buildFin();await loadUT();await loadTB();
 }
 function finMsg(){
@@ -1098,9 +1097,9 @@ function finMsg(){
 
 let TBSAVED=null,TBLIVE=null,TBEDIT=false;
 async function loadTB(){
-  try{const r=await fetch("../tbill_auction_saved.json?t="+Date.now());if(r.ok)TBSAVED=await r.json()}catch(e){}
+  try{const r=await fetch("tbill_auction_saved.json?t="+Date.now());if(r.ok)TBSAVED=await r.json()}catch(e){}
   TBLIVE=null;
-  if(pass){try{const r=await fetch("../tbill_auction_live.json?t="+Date.now());if(r.ok)TBLIVE=await r.json()}catch(e){}}
+  if(pass){try{const r=await fetch("tbill_auction_live.json?t="+Date.now());if(r.ok)TBLIVE=await r.json()}catch(e){}}
 }
 function tbData(){
   const l=pass&&TBLIVE&&TBLIVE.latest;
@@ -1125,9 +1124,9 @@ function applyTB(){
 }
 let UT=null,UTLIVE=null;
 async function loadUT(){
-  try{const r=await fetch("../unit_trusts.json?t="+Date.now());if(r.ok)UT=await r.json()}catch(e){}
+  try{const r=await fetch("unit_trusts.json?t="+Date.now());if(r.ok)UT=await r.json()}catch(e){}
   UTLIVE=null;
-  if(pass){try{const r=await fetch("../unit_trusts_live.json?t="+Date.now());if(r.ok)UTLIVE=await r.json()}catch(e){}}
+  if(pass){try{const r=await fetch("unit_trusts_live.json?t="+Date.now());if(r.ok)UTLIVE=await r.json()}catch(e){}}
 }
 function utDate(s){if(!s)return"";const d=new Date(s);return isNaN(d)?s:d.toLocaleDateString("en-GB",{day:"numeric",month:"short",year:"numeric"})}
 function renderUT(){
@@ -1156,7 +1155,7 @@ function setMode(){
   $("finnote").style.display="none";$("ratesnote").style.display="none";updateDesc();
 }
 let MANUAL=null;
-async function loadManual(){try{const r=await fetch("../manual_rates.json?t="+Date.now());if(r.ok)MANUAL=await r.json()}catch(e){}}
+async function loadManual(){try{const r=await fetch("manual_rates.json?t="+Date.now());if(r.ok)MANUAL=await r.json()}catch(e){}}
 function mergeManual(){
   if(!MANUAL||!MANUAL.banks)return;
   Object.entries(MANUAL.banks).forEach(([n,b])=>{
@@ -1181,7 +1180,7 @@ function apply(s,mode){
 async function poll(force){
   if(!pass){lastMsg="Free preview. These are saved snapshot rates, not live.";run();return}
   let s=null,mode="";
-  try{const r=await fetch("../rates.json?t="+Date.now());if(r.ok){s=await r.json();mode="static"}}catch(e){}
+  try{const r=await fetch("rates.json?t="+Date.now());if(r.ok){s=await r.json();mode="static"}}catch(e){}
   if(!s){try{const r=await fetch("/api/state"+(force?"?refresh=1":""));if(r.ok){s=await r.json();mode="live"}}catch(e){}}
   if(!s){lastMsg="Live data is not available yet, so the saved snapshot is shown.";run();return}
   await loadFin();apply(s,mode);await loadManual();mergeManual();recheck();renderPass();run();
@@ -1235,7 +1234,7 @@ buildChat();
 (async function start(){
   loadInputs();renderPass();run();
   await loadFin();setInterval(()=>{if(pass){loadFin().then(run);const c=stored();if(c)claim(c).then(x=>{if(x.ok===false)endPass(x.msg)})}},36e5);
-  try{const r=await fetch("../pass_public.json?t="+Date.now());if(r.ok)pubKey=await r.json()}catch(e){}
+  try{const r=await fetch("pass_public.json?t="+Date.now());if(r.ok)pubKey=await r.json()}catch(e){}
   try{const r=await fetch("pass_server.json?t="+Date.now());if(r.ok){const j=await r.json();PASS_API=String(j.url||"");SUBSCRIBE_URL=String(j.subscribe||"");MANAGE_URL=String(j.manage||"")}}catch(e){}
   const c=stored();
   if(c)await tryCode(c,true);
@@ -1245,7 +1244,7 @@ buildChat();
   }catch(e){}
   renderPass();poll(false);
 })();
-if("serviceWorker" in navigator&&location.protocol.indexOf("http")===0)navigator.serviceWorker.register("../sw.js").catch(()=>{});
+if("serviceWorker" in navigator&&location.protocol.indexOf("http")===0)navigator.serviceWorker.register("sw.js").catch(()=>{});
 </script>
 </body>
 </html>
