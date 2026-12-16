@@ -575,7 +575,7 @@ function run2(){
     const nm=x.n.replace(/"/g,"");
     const aerV=x.rate!=null?(x.basis==="nominal"?+x.aer.toFixed(2):+(+x.rate).toFixed(2)):null;
     const nomV=x.rate!=null?(x.nom!=null?+(+x.nom).toFixed(2):+(((Math.pow(1+aerV/100,t)-1)/t)*100).toFixed(2)):null;
-    return '<tr><td>'+x.n+'</td><td>'+(x.rate!=null?'<input type="number" step="0.05" value="'+aerV+'" data-b="'+nm+'" data-k="aer" aria-label="'+x.n+' AER">':'-')+'</td><td>'+(x.rate!=null?'<input type="number" step="0.05" value="'+nomV+'" data-b="'+nm+'" data-k="nom" aria-label="'+x.n+' nominal rate">':'-')+'</td><td'+(x.rate==null?' class="warn"':'')+'>'+(x.basis==="nominal"?x.status.replace("nominal","AER"):x.status)+'</td></tr>'}).join("")+(pass||NAMES.length<=FREE_BANKS?"":'<tr class="locked"><td colspan="4">'+(NAMES.length-FREE_BANKS)+(KIND==="fin"?' more companies are':' more banks and live hourly rates are')+' unlocked with a pass.</td></tr>');
+    return '<tr><td>'+x.n+'</td><td>'+(x.rate!=null?'<input type="number" step="0.05" value="'+aerV+'" data-b="'+nm+'" data-k="aer" aria-label="'+x.n+' AER">':'-')+'</td><td>'+(x.rate!=null?'<input type="number" step="0.05" value="'+nomV+'" data-b="'+nm+'" data-k="nom" aria-label="'+x.n+' nominal rate">':'-')+'</td><td'+(x.rate==null?' class="warn"':'')+'>'+(x.basis==="nominal"?x.status.replace("nominal","AER"):x.status)+'</td></tr>'}).join("")+(pass||NAMES.length<=FREE_BANKS?"":'<tr class="locked"><td colspan="4">'+(NAMES.length-FREE_BANKS)+(KIND==="fin"?' more companies are':' more banks and live rates are')+' unlocked with a pass.</td></tr>');
   document.querySelectorAll("#rates input").forEach(i=>i.onchange=()=>{
     const v=+i.value||0;
     /* AER and nominal are linked: nominal = ((1+AER)^t - 1)/t. The stored value is always the AER. */
@@ -892,7 +892,8 @@ function renderAlloc(amt,m,wf,stdBlend){
   const gI=l=>{const r=taxR(l.it.kind);return r<1?l.int/(1-r):l.int};
   const gTot=rows.reduce((a,l)=>a+gI(l),0);
   h+='<p class="swipe">Swipe sideways to see every column.</p>';
-  h+='<div class="scroll"><table class="rt"><thead><tr><th>Institution</th><th class="n">Amount</th><th class="n">Interest</th><th class="n">WHT</th><th class="n">Net interest</th><th class="n">AER</th><th class="n">Nominal</th></tr></thead><tbody>';
+  const onlyTB=rows.length>0&&rows.every(r=>r.it.kind==="tb");
+  h+='<div class="scroll"><table class="rt"><thead><tr><th>Institution</th><th class="n">Amount</th><th class="n">Interest</th><th class="n">WHT</th><th class="n">Net interest</th>'+(onlyTB?'':'<th class="n">AER</th>')+'<th class="n">'+(onlyTB?'Yield':rows.some(r=>r.it.kind==="tb")?'Nominal / yield':'Nominal')+'</th></tr></thead><tbody>';
   rows.forEach(l=>{
     const it=l.it,k=it.kind;
     const sub=(k==="bank"||k==="fc"?"Fixed deposit":k==="tb"?"Treasury bill":"Unit trust")+(k==="ut"?(it.asat?" · "+utDate(it.asat):""):" · "+it.term)+(it.sleeve==="liq"?" · early access":"");
@@ -901,10 +902,10 @@ function renderAlloc(amt,m,wf,stdBlend){
       +'<td class="n" data-l="Interest (LKR)">'+f0(gI(l))+'</td>'
       +'<td class="n" data-l="WHT (LKR)">'+f0(gI(l)-l.int)+'</td>'
       +'<td class="n" data-l="Net interest (LKR)"><b>'+f0(l.int)+'</b></td>'
-      +'<td class="n" data-l="AER">'+(it.aer!=null?pc(it.aer):'n/a')+'</td>'
-      +'<td class="n" data-l="'+(k==="tb"?"Yield":"Nominal")+'">'+(it.nom!=null?pc(it.nom):'n/a')+'</td></tr>';
+      +(onlyTB?'':'<td class="n" data-l="AER">'+(it.aer!=null?pc(it.aer):'n/a')+'</td>')
+      +'<td class="n" data-l="'+(it.kind==="tb"?"Yield":"Nominal")+'">'+(it.nom!=null?pc(it.nom)+(it.kind==="tb"&&!onlyTB?" yield":""):'n/a')+'</td></tr>';
   });
-  h+='</tbody><tfoot><tr><td data-l="Total"><b>Total</b></td><td class="n" data-l="Amount (LKR)"><b>'+f0(sum)+'</b></td><td class="n" data-l="Interest (LKR)">'+f0(gTot)+'</td><td class="n" data-l="WHT (LKR)">'+f0(gTot-est)+'</td><td class="n" data-l="Net interest (LKR)"><b>'+f0(est)+'</b></td><td class="n" colspan="2" data-l="After WHT">about '+pc(blend)+' a year</td></tr></tfoot></table></div>';
+  h+='</tbody><tfoot><tr><td data-l="Total"><b>Total</b></td><td class="n" data-l="Amount (LKR)"><b>'+f0(sum)+'</b></td><td class="n" data-l="Interest (LKR)">'+f0(gTot)+'</td><td class="n" data-l="WHT (LKR)">'+f0(gTot-est)+'</td><td class="n" data-l="Net interest (LKR)"><b>'+f0(est)+'</b></td><td class="n" colspan="'+(onlyTB?1:2)+'" data-l="After WHT">about '+pc(blend)+' a year</td></tr></tfoot></table></div>';
   h+='<details class="ndrop"><summary>Notes and tax</summary><p class="note">All amounts are in LKR. WHT is withholding tax, the tax taken at source. Interest is before WHT; net interest is what you keep after WHT. AER and nominal are published rates before WHT. Treasury bills show their auction yield. Fixed deposit and unit trust returns are after '+(+$("wf").value||0)+'% WHT, and Treasury bills after '+(+$("wt").value||0)+'%. Other income tax may still apply to you. Unit trust returns are not guaranteed.</p>';
   if(p.lines.some(l=>l.it.kind==="tb"))h+='<p class="hint">Treasury bills: no WHT is deducted. The interest must be declared in your personal income tax return and is taxed at your applicable income tax rate. The return is the face value received at maturity minus the purchase price.</p>';
   h+='</details>';
