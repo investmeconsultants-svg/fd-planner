@@ -326,7 +326,7 @@ h2{font:600 20px/1.2 Newsreader,Georgia,serif;margin:22px 0 8px}
 <p class="hint"><label class="ck"><input type="checkbox" id="a_bank" checked> Banks</label> <label class="ck"><input type="checkbox" id="a_tb" checked> Treasury bills</label> <label class="ck"><input type="checkbox" id="a_fc" checked> Finance companies</label> <label class="ck"><input type="checkbox" id="a_ut" checked> Unit trusts</label></p></details>
 <div id="aout"></div>
 <div class="more" id="liverates"><h2 class="lrh">Live rates</h2>
-<label for="inst">View live rates for<button class="i" type="button" aria-label="More information" data-tip="Rates update about every hour with a pass, read from the bank, finance company and dealer websites. Without a pass you see saved snapshot rates, which may be old.">i</button></label>
+<label for="inst">View live rates for<button class="i" type="button" aria-label="More information" data-tip="Rates are read from the bank, finance company and dealer websites. A pass shows the last updated time. Without a pass you see saved snapshot rates, which may be old.">i</button></label>
 <select id="inst"><option value="bank" selected>Banks</option><option value="fin">Finance companies</option><option value="ut">Authorised Primary Dealers (unit trusts)</option></select>
 <p class="hint" id="rdesc"></p>
 <p class="hint" id="finnote" style="display:none!important">Finance companies are not banks. Check each company’s credit rating and deposit insurance cover before depositing.</p>
@@ -352,10 +352,10 @@ h2{font:600 20px/1.2 Newsreader,Georgia,serif;margin:22px 0 8px}
 <h2 class="top" style="font-size:20px">Questions and answers</h2>
 <details><summary>What does this planner do?</summary><p>It compares fixed deposit, Treasury bill and unit trust rates in Sri Lanka and shows a way to spread your money for the highest return from today’s published rates, within the risk level you choose. Professional rate terminals cost thousands a year, so this puts the same kind of comparison in one place for individuals. It is information, not financial advice.</p></details>
 <details><summary>How does the planner decide how much goes where?</summary><p>You choose a risk setting: Low, Medium or High, or one product only. The setting decides which products are allowed. The planner then ranks the allowed options by interest after withholding tax and fills from the top, never putting more than Rs. 1,100,000 in one bank or finance company, and never more than the setting allows in finance companies and unit trusts. Anything left goes to the next best option. The plan shows each institution, the amount, the interest, the AER and the nominal rate.</p></details>
-<details><summary>What do I get with a pass?</summary><p>Live rates for all banks, finance companies and unit trusts, refreshed about every hour, plus the latest weekly Treasury bill auction. A pass lasts 2 months and renews until you cancel.</p></details>
+<details><summary>What do I get with a pass?</summary><p>Live rates for all banks, finance companies and unit trusts, with the last updated time shown, plus the latest weekly Treasury bill auction. A pass lasts 2 months and renews until you cancel.</p></details>
 <details><summary>How do I cancel?</summary><p>Once your pass is active, use “Manage or cancel your subscription” in the pass box at the top. Your pass stays active until the end of the period you paid for.</p></details>
 <details><summary>Can I use my pass on another phone?</summary><p>A pass works on one device at a time. To move it to a new device, email us and we will help.</p></details>
-<details><summary>Where do the rates come from?</summary><p>Directly from the official websites of each bank and finance company and from Central Bank Treasury bill auctions, collected in one place and refreshed about every hour. A provider may quote a different rate when you apply, so always confirm before you deposit.</p></details>
+<details><summary>Where do the rates come from?</summary><p>Directly from the official websites of each bank and finance company and from Central Bank Treasury bill auctions, collected in one place, with the last updated time shown. A provider may quote a different rate when you apply, so always confirm before you deposit.</p></details>
 <details><summary>How are Treasury bills taxed?</summary><p>For Treasury bills and bonds, no withholding tax (WHT) is deducted. The interest you earn must be declared in your personal income tax return and is taxed at your applicable income tax rate. For a T-bill, the return is the face value received at maturity minus the purchase price. A gain from selling before maturity may be subject to capital gains tax, which is 15% for individuals since 3 June 2026. Confirm with the Inland Revenue Department.</p></details>
 <details><summary>Is my money covered?</summary><p>Fixed deposits in licensed banks and finance companies are covered up to Rs. 1,100,000 per depositor per institution. Treasury bills are government securities. Unit trusts are not covered by deposit insurance and their returns are not fixed.</p></details>
 </section>
@@ -478,15 +478,15 @@ async function tryCode(code,quiet){
 }
 
 /* ---------- planner ---------- */
-/* a read less than 6 hours old still counts as live, even if the latest hourly run missed this bank */
-function fresh(d){const t=d&&d.read_at?new Date(d.read_at).getTime():NaN;return !isNaN(t)&&(Date.now()-t)/36e5<6}
+/* a read less than 30 hours old still counts as live, even if the latest run missed this bank */
+function fresh(d){const t=d&&d.read_at?new Date(d.read_at).getTime():NaN;return !isNaN(t)&&(Date.now()-t)/36e5<30}
 function get(n,m){const d=(KIND==="fin"?FDATA:DATA)[n],o=OVR[m][n];const r=d.rates&&d.rates[m];
   if(o!=null)return{rate:o,basis:"edited",status:"Edited by you"};
-  if(r&&r.manual&&!d.fin)return{rate:r.rate,basis:r.basis,status:"Typed "+(r.as_of||"")+", "+r.basis};
+  if(r&&r.manual&&!d.fin)return{rate:r.rate,basis:r.basis,status:(r.as_of&&(Date.now()-new Date(r.as_of))/864e5>7?"Old read "+r.as_of+", ":"Live, ")+r.basis};
   if(r&&d.fin&&(d.kind==="live"||(d.kind==="stale"&&fresh(d))))return{rate:r.rate,basis:r.basis,status:"Live, "+r.basis+(d.rating?", "+d.rating:"")};
   if(r&&d.fin&&d.kind==="stale")return{rate:r.rate,basis:r.basis,status:"Old read "+(d.read_at||"").slice(0,10)+", "+r.basis+(d.rating?", "+d.rating:"")};
-  if(r&&d.fin)return{rate:r.rate,basis:r.basis,status:"Typed "+(d.read_at||"date not set")+(d.oldManual?" (old)":"")+", "+r.basis+(d.rating?", "+d.rating:"")};
-  if(r)return{rate:r.rate,basis:r.basis,status:d.manual?"Typed "+(d.read_at||"")+(d.oldManual?" (old)":"")+", "+r.basis:(d.stale&&!fresh(d))?"Old read "+(d.read_at||"").slice(0,10)+", "+r.basis:(d.snap?"Snapshot, ":"Live, ")+r.basis};
+  if(r&&d.fin)return{rate:r.rate,basis:r.basis,status:(d.oldManual?"Old read "+(d.read_at||"")+", ":"Live, ")+r.basis+(d.rating?", "+d.rating:"")};
+  if(r)return{rate:r.rate,basis:r.basis,status:d.manual?(d.oldManual?"Old read "+(d.read_at||"")+", ":"Live, ")+r.basis:(d.stale&&!fresh(d))?"Old read "+(d.read_at||"").slice(0,10)+", "+r.basis:(d.snap?"Snapshot, ":"Live, ")+r.basis};
   const any=d.rates&&Object.keys(d.rates).length;return{rate:null,status:d.pending?"Reading...":(any?"No rate for this period":(d.fin?"No rate typed yet":(d.error||"Not read yet")))}}
 function yearsOf(m){return String(m).endsWith("d")?parseInt(m)/365:(+m)/12}
 function periodText(m){if(String(m).endsWith("d"))return parseInt(m)+" days";const n=+m;return n+(n===1?" month":" months")}
@@ -1086,9 +1086,9 @@ async function loadFin(){
   buildFin();await loadUT();await loadTB();
 }
 function finMsg(){
-  if(!pass)return"Free preview: finance company rates are typed snapshots. A pass shows rates read automatically from each company website about every hour.";
+  if(!pass)return"Free preview: finance company rates are typed snapshots. A pass shows rates read automatically from each company website .";
   const f=FLIVE&&FLIVE.fetched_at;
-  return"Finance company rates are read automatically from their websites"+(f?" (last check "+f.slice(0,16).replace("T"," ")+" UTC)":"")+" and refreshed about every hour.";
+  return"Finance company rates are read automatically from their websites"+(f?" (last check "+f.slice(0,16).replace("T"," ")+" UTC)":"")+".";
 }
 
 
@@ -1136,7 +1136,7 @@ function renderUT(){
   rows.sort((a,b)=>(b.ret==null?-1:b.ret)-(a.ret==null?-1:a.ret));
   $("utt").innerHTML='<tr><th>Fund</th><th>Return (% a year)</th><th>Basis and date</th></tr>'+rows.map(x=>'<tr><td>'+x.f.name+'<br><span class="hint" style="margin:0">'+x.f.dealer+'</span></td><td>'+(x.ret!=null?x.ret.toFixed(2)+'%':'-')+'</td><td'+(x.ret==null?' class="warn"':'')+'>'+(x.ret!=null?x.st+', '+x.basis+(x.asat?', as at '+utDate(x.asat):''):x.st)+'</td></tr>').join("");
   const f=UTLIVE&&UTLIVE.fetched_at;
-  $("jmsg").textContent=pass?("Unit trust returns are read from the dealer websites"+(f?" (last check "+f.slice(0,16).replace("T"," ")+" UTC)":"")+" and refreshed about every hour."):"Free preview: saved unit trust returns. A pass shows returns read automatically about every hour.";
+  $("jmsg").textContent=pass?("Unit trust returns are read from the dealer websites"+(f?" (last check "+f.slice(0,16).replace("T"," ")+" UTC)":"")+"."):"Free preview: saved unit trust returns. A pass shows returns read automatically.";
 }
 function setMode(){
   const ut=KIND==="ut",lr=$("liverates");
@@ -1169,7 +1169,7 @@ function apply(s,mode){
   if(mode==="static"){
     const t=new Date(s.fetched_at),hrs=(Date.now()-t)/36e5;window.RATES_AT=t;
     if(!isNaN(t))latest=Math.max(latest,t.getTime());
-    lastMsg="Rates read automatically on "+t.toLocaleString()+" (updated about every hour)."+(hrs>6?" These rates are more than 6 hours old, so check the update job.":"");
+    lastMsg="Rates read automatically on "+t.toLocaleString()+"."+(hrs>30?" These rates are more than 30 hours old, so check the update job.":"");
     return}
   if(s.running){BANK_NAMES.forEach(n=>{if(!(s.banks||{})[n])DATA[n].pending=true});lastMsg="Reading banks: "+s.done+" of "+s.total+" done.";}
   else lastMsg=s.fetched_at?"Live rates read "+s.fetched_at.replace("T"," ")+".":"Waiting for the first read.";
