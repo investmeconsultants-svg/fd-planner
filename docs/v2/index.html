@@ -727,7 +727,7 @@ function allocate(amt,prof,m,wf,liqPct,allow0){
     const tb=flat.filter(x=>x.kind==="tb"&&left>=MIN_TB).sort((a,b)=>b.y-a.y)[0];
     const bk=flat.filter(x=>x.kind==="bank"&&((st.used[x.base]||0)>0||left>=(x.min||MIN_FD_DEFAULT))).sort((a,b)=>b.y-a.y)[0];
     const special=String(m).endsWith("d"); /* 100 to 500 day deposits: only a few banks offer them, so never push money past the insured limit */
-    const pick=special?tb:(tb||bk);
+    const pick=tb||bk;
     if(pick){
       const ex=st.lines.find(l=>l.it.key===pick.key);
       /* flag only the part that really goes past Rs. 1,100,000 at this bank */
@@ -839,7 +839,25 @@ function renderAlloc(amt,m,wf,stdBlend){
   const box=$("aout");
   const allow={bank:$("a_bank").checked,fc:$("a_fc").checked,tb:$("a_tb").checked,ut:$("a_ut").checked};
   const prof=$("aprof").value;
-  const p=allocate(amt,prof,m,wf,+$("liq").value||0,allow);
+  let p=allocate(amt,prof,m,wf,+$("liq").value||0,allow);
+  let fbNote="";
+  if(String(m).endsWith("d")&&!(window._goal&&window._goal.A)){
+    const placed0=p.lines.reduce((s,l)=>s+l.amt,0);
+    if(Math.floor(amt/1000)*1000-placed0>=1000){
+      const d0=parseInt(m);
+      const cands=[...$("mon").options].map(o=>o.value).filter(v=>!String(v).endsWith("d")&&+v>=3).map(v=>({v,d:Math.abs(yearsOf(v)*365-d0)})).sort((a,b)=>a.d-b.d||(+a.v)-(+b.v));
+      for(const c of cands.slice(0,4)){
+        const p2=allocate(amt,prof,c.v,wf,+$("liq").value||0,allow);
+        const pl2=p2.lines.reduce((s,l)=>s+l.amt,0);
+        if(pl2>=Math.floor(amt/1000)*1000-999&&pl2>placed0){
+          const nn=p.notes.find(x=>/could not be placed/.test(x))||"";
+          const mm=nn.match(/(The [^]*?needs at least Rs\. [\d,]+\.)/);
+          fbNote=(mm?mm[1]+" ":"The "+periodText(m)+" rate is not available for this amount. ")+"This plan uses "+periodText(c.v)+" instead, the closest period the other banks offer. The interest shown is for "+periodText(c.v)+".";
+          p=p2;m=c.v;break;
+        }
+      }
+    }
+  }
   const pt=periodText(m);
   window._A=null;
   if(window._goal&&window._goal.err){box.innerHTML='<p class="warn">'+window._goal.err+'</p>';return}
@@ -854,6 +872,7 @@ function renderAlloc(amt,m,wf,stdBlend){
   const rl=p.rule.name;
   const RT=tipBtn('Rates used: '+lastMsg+' Interest assumes each deposit is held to the end of its term. Returns are after withholding tax: fixed deposits and unit trusts at the withholding rate, Treasury bills at the rate set below.');
   let h='<div class="hero"><div class="hh"><div><span>'+((G&&G.A)?'To earn about LKR '+f0(G.T)+', invest':'Amount to invest')+'</span><b>LKR '+f0((G&&G.A)?sum:Math.max(sum,amt))+'</b></div><div><span>Net interest after WHT'+RT+'</span><b>LKR '+f0(est)+'</b></div></div><small>'+pt+' · '+rl+' · about '+pc(blend)+' a year'+ratesAgo()+'</small></div>';
+  if(fbNote)h+='<p class="warn">'+fbNote+'</p>';
   {const un=(G&&G.A)?0:amt-sum;if(un>=1){const nn=p.notes.find(n=>/could not be placed/.test(n));h+='<p class="warn">Only LKR '+f0(sum)+' of your LKR '+f0(amt)+' is placed in this plan, so the net interest above is for LKR '+f0(sum)+' only. '+(nn?nn.replace(/^Rs\. [\d,]+ could not be placed\. /,''):'Choose a different period or risk level to place the rest.')+'</p>'}}
   h+='<h3 class="rec">Recommended institutions</h3>';
   {const COL={bank:"var(--c-bank)",fc:"var(--c-fc)",tb:"var(--c-tb)",ut:"var(--c-ut)"};
