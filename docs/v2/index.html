@@ -271,11 +271,10 @@ h2{font:600 20px/1.2 Newsreader,Georgia,serif;margin:22px 0 8px}
 </div>
 <div class="buy" id="buy">
 <a class="btn" id="buysub" href="#" style="display:none">Subscribe by card (renews every 3 months)</a>
-<a class="btn wa" id="buywa" href="#" target="_blank" rel="noopener">Buy a 3-month pass on WhatsApp</a>
 <a class="btn ghost" id="buymail" href="#">Or email us</a>
 </div>
 <p class="hint" id="pmsg" role="status"></p>
-<details class="mini" id="lost" style="width:100%;text-align:center"><summary>Lost your code?</summary><p class="hint">Message us on WhatsApp or email with the email address you paid with, and we will send your code again.</p></details>
+<details class="mini" id="lost" style="width:100%;text-align:center"><summary>Lost your code?</summary><p class="hint">Email us at info@investmeconsultants.com with the email address you paid with, and we will send your code again.</p></details>
 <button class="btn ghost" id="pout" type="button" style="display:none;margin-top:8px">Remove code from this device</button>
 </section>
 
@@ -372,8 +371,8 @@ h2{font:600 20px/1.2 Newsreader,Georgia,serif;margin:22px 0 8px}
 <script>
 const INSURED=1100000;
 const FREE_BANKS=3;
-const HELP_TEXT="One 3-month pass unlocks live rates for all banks, finance companies and unit trusts. To buy one, subscribe by card below, or message us on WhatsApp or email info@investmeconsultants.com and we will send the price and how to pay.";
-const WA_NUMBER="447835840210",CONTACT_EMAIL="info@investmeconsultants.com";
+const HELP_TEXT="One 3-month pass unlocks live rates for all banks, finance companies and unit trusts. To buy one, subscribe by card below, or email info@investmeconsultants.com and we will send the price and how to pay.";
+const CONTACT_EMAIL="info@investmeconsultants.com";
 const BUY_TEXT="Hello InvestMe Consultants, I would like to buy a 3-month pass for the InvestMe Fixed Income Planner. Please send me the price and how to pay.";
 const STORE_KEY="fd_pass_code";
 const BANK_NAMES=["People's Bank", "NSB", "Commercial Bank", "HNB", "Sampath", "NDB", "DFCC", "Seylan", "Nations Trust", "Pan Asia", "Union Bank", "Cargills Bank", "SDB", "RDB"];
@@ -437,7 +436,6 @@ function renderPass(){
   $("prow").style.display=on?"none":"flex";
   $("buy").style.display=on?"none":"flex";
   $("buysub").style.display=(!on&&SUBSCRIBE_URL)?"":"none";if(SUBSCRIBE_URL)$("buysub").href=SUBSCRIBE_URL;
-  $("buywa").href="https://wa.me/"+WA_NUMBER+"?text="+encodeURIComponent(BUY_TEXT);
   $("buymail").href="mailto:"+CONTACT_EMAIL+"?subject="+encodeURIComponent("3-month pass for the InvestMe Fixed Income Planner")+"&body="+encodeURIComponent(BUY_TEXT);
   $("pout").style.display=on?"":"none";
   $("lost").style.display=on?"none":"";
