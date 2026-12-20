@@ -39,11 +39,9 @@
        row: 1 Month | – | – | 7.50% | 7.76%
 == Siyapatha Finance == ok, 9 tenures
    read from page text (no table)
-== PMF == ok, 13 tenures
-   nominal read for 13 of 13 tenures
-       row: Period | Monthly | AER | Maturity | AER
-       row: 1 Month |  |  | 10.00% | 10.47%
-       row: 3 Months | 10.00% | 10.47% | 10.25% | 10.65%
+== PMF == FAILED, kept old read: Page failed to load: Page.goto: Timeout 60000ms exceeded.
+Call log:
+  - navigating to "https://pmf.lk/en/fixed-deposit/",
 == Softlogic Finance == ok, 12 tenures
    nominal read for 12 of 12 tenures
        row: Period | Normal | AER | Senior Citizens | AER
