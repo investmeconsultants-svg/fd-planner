@@ -1,5 +1,5 @@
 {
- "fetched_at": "2026-12-21T05:40:35+00:00",
+ "fetched_at": "2026-12-21T09:23:52+00:00",
  "banks": {
   "People's Bank": {
    "rates": {
@@ -63,7 +63,7 @@
    "error": "No FD rates found on the page",
    "url": "https://www.peoplesbank.lk/interest-rates/",
    "read_at": "2026-12-18T05:24:22+00:00",
-   "tried_at": "2026-12-21T05:40:35+00:00",
+   "tried_at": "2026-12-21T09:23:52+00:00",
    "stale": true
   },
   "NSB": {
@@ -109,8 +109,8 @@
    },
    "error": null,
    "url": "https://www.nsb.lk/rates-tarriffs/rupee-deposit-rates/",
-   "read_at": "2026-12-21T05:40:35+00:00",
-   "tried_at": "2026-12-21T05:40:35+00:00"
+   "read_at": "2026-12-21T09:23:52+00:00",
+   "tried_at": "2026-12-21T09:23:52+00:00"
   },
   "Commercial Bank": {
    "rates": {
@@ -166,7 +166,7 @@
    "error": "No FD rates found on the page",
    "url": "https://www.combank.lk/business-banking/domestic-banking/fixed-deposits",
    "read_at": "2026-12-18T12:22:35+00:00",
-   "tried_at": "2026-12-21T05:40:35+00:00",
+   "tried_at": "2026-12-21T09:23:52+00:00",
    "stale": true
   },
   "HNB": {
@@ -230,8 +230,8 @@
    },
    "error": null,
    "url": "https://www.hnb.lk/interest-rates/fixed-deposits",
-   "read_at": "2026-12-21T05:40:35+00:00",
-   "tried_at": "2026-12-21T05:40:35+00:00"
+   "read_at": "2026-12-21T09:23:52+00:00",
+   "tried_at": "2026-12-21T09:23:52+00:00"
   },
   "Sampath": {
    "rates": {
@@ -300,11 +300,10 @@
      "nominal": 10.0
     }
    },
-   "error": "No FD rates found on the page",
+   "error": null,
    "url": "https://www.sampath.lk/personal-banking/term-deposit-accounts/regular-deposits/Fixed-Deposits?category=personal_banking",
-   "read_at": "2026-12-16T11:56:23+00:00",
-   "tried_at": "2026-12-21T05:40:35+00:00",
-   "stale": true
+   "read_at": "2026-12-21T09:23:52+00:00",
+   "tried_at": "2026-12-21T09:23:52+00:00"
   },
   "NDB": {
    "rates": {
@@ -360,8 +359,8 @@
    },
    "error": null,
    "url": "https://www.ndbbank.com/rates/interest-rates-on-deposits#fixeddeposits",
-   "read_at": "2026-12-21T05:40:35+00:00",
-   "tried_at": "2026-12-21T05:40:35+00:00"
+   "read_at": "2026-12-21T09:23:52+00:00",
+   "tried_at": "2026-12-21T09:23:52+00:00"
   },
   "DFCC": {
    "rates": {
@@ -425,7 +424,7 @@
    "error": "No FD rates found on the page",
    "url": "https://www.dfcc.lk/rates-and-tariff?tab=fixed_deposits",
    "read_at": "2026-12-16T15:24:47+00:00",
-   "tried_at": "2026-12-21T05:40:35+00:00",
+   "tried_at": "2026-12-21T09:23:52+00:00",
    "stale": true
   },
   "Seylan": {
@@ -480,8 +479,8 @@
    },
    "error": null,
    "url": "https://www.seylan.lk/interest-rates",
-   "read_at": "2026-12-21T05:40:35+00:00",
-   "tried_at": "2026-12-21T05:40:35+00:00"
+   "read_at": "2026-12-21T09:23:52+00:00",
+   "tried_at": "2026-12-21T09:23:52+00:00"
   },
   "Nations Trust": {
    "rates": {
@@ -537,7 +536,7 @@
    "error": "No FD rates found on the page",
    "url": "https://www.nationstrust.com/deposit-interest-rates",
    "read_at": "2026-12-18T12:22:35+00:00",
-   "tried_at": "2026-12-21T05:40:35+00:00",
+   "tried_at": "2026-12-21T09:23:52+00:00",
    "stale": true
   },
   "Pan Asia": {
@@ -602,7 +601,7 @@
    "error": "No FD rates found on the page",
    "url": "https://www.pabcbank.com/corporate-banking/fixed-deposits/fixed-deposits-3/#cRate",
    "read_at": "2026-12-18T12:22:35+00:00",
-   "tried_at": "2026-12-21T05:40:35+00:00",
+   "tried_at": "2026-12-21T09:23:52+00:00",
    "stale": true
   },
   "Union Bank": {
@@ -654,8 +653,8 @@
    },
    "error": null,
    "url": "https://www.unionb.com/interest-rates/fixed-deposits/",
-   "read_at": "2026-12-21T05:40:35+00:00",
-   "tried_at": "2026-12-21T05:40:35+00:00"
+   "read_at": "2026-12-21T09:23:52+00:00",
+   "tried_at": "2026-12-21T09:23:52+00:00"
   },
   "Cargills Bank": {
    "rates": {
@@ -734,8 +733,8 @@
    },
    "error": null,
    "url": "https://www.cargillsbank.com/deposit-interest-rates",
-   "read_at": "2026-12-21T05:40:35+00:00",
-   "tried_at": "2026-12-21T05:40:35+00:00"
+   "read_at": "2026-12-21T09:23:52+00:00",
+   "tried_at": "2026-12-21T09:23:52+00:00"
   },
   "SDB": {
    "rates": {
@@ -802,8 +801,8 @@
    },
    "error": null,
    "url": "https://www.sdb.lk/en/rates",
-   "read_at": "2026-12-21T05:40:35+00:00",
-   "tried_at": "2026-12-21T05:40:35+00:00"
+   "read_at": "2026-12-21T09:23:52+00:00",
+   "tried_at": "2026-12-21T09:23:52+00:00"
   },
   "RDB": {
    "rates": {
@@ -870,8 +869,8 @@
    },
    "error": null,
    "url": "https://www.rdb.lk/interest-rates/",
-   "read_at": "2026-12-21T05:40:35+00:00",
-   "tried_at": "2026-12-21T05:40:35+00:00"
+   "read_at": "2026-12-21T09:23:52+00:00",
+   "tried_at": "2026-12-21T09:23:52+00:00"
   }
  }
 }
