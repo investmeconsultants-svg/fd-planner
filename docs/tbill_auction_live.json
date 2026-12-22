@@ -1,6 +1,15 @@
 {
- "fetched_at": "2026-12-22T09:38:16+00:00",
+ "fetched_at": "2026-12-22T09:54:11+00:00",
  "history": [
+  {
+   "date": "2026-12-22",
+   "yields": {
+    "91": 9.32,
+    "182": 9.43,
+    "364": 9.95
+   },
+   "source": "https://www.treasury.gov.lk/api/file/2aba1ca2-b682-486a-bead-2384d3ee2de0"
+  },
   {
    "date": "2026-12-16",
    "yields": {
@@ -66,13 +75,13 @@
   }
  ],
  "latest": {
-  "date": "2026-12-16",
+  "date": "2026-12-22",
   "yields": {
-   "91": 9.34,
+   "91": 9.32,
    "182": 9.43,
    "364": 9.95
   },
-  "source": "https://www.treasury.gov.lk/api/file/6dcc0aea-47cf-47a0-8b59-d1c28676b521"
+  "source": "https://www.treasury.gov.lk/api/file/2aba1ca2-b682-486a-bead-2384d3ee2de0"
  },
  "stale": false
 }
