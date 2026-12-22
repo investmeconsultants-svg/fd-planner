@@ -1,34 +1,79 @@
 {
   "banks": {
     "Commercial Bank": {
-      "as_of": "2026-12-16",
+      "as_of": "2026-12-22",
       "rates": {
-        "1": {"rate": 8.30, "basis": "AER", "nominal": 8.00},
-        "3": {"rate": 9.31, "basis": "AER", "nominal": 9.00},
+        "1": {"rate": 8.3, "basis": "AER", "nominal": 8.0},
+        "3": {"rate": 9.31, "basis": "AER", "nominal": 9.0},
         "6": {"rate": 9.99, "basis": "AER", "nominal": 9.75},
-        "12": {"rate": 10.00, "basis": "AER", "nominal": 10.00},
-        "24": {"rate": 10.45, "basis": "AER", "nominal": 11.00},
-        "36": {"rate": 10.38, "basis": "AER", "nominal": 11.50},
-        "48": {"rate": 10.30, "basis": "AER", "nominal": 12.00},
-        "60": {"rate": 10.20, "basis": "AER", "nominal": 12.50},
-        "100d": {"rate": 11.45, "basis": "AER", "nominal": 11.00, "min": 500000},
-        "200d": {"rate": 10.75, "basis": "AER", "nominal": 10.50, "min": 500000},
-        "300d": {"rate": 11.11, "basis": "AER", "nominal": 11.00, "min": 500000},
-        "400d": {"rate": 10.45, "basis": "AER", "nominal": 10.50, "min": 500000},
-        "500d": {"rate": 10.31, "basis": "AER", "nominal": 10.50, "min": 500000}
+        "12": {"rate": 10.0, "basis": "AER", "nominal": 10.0},
+        "24": {"rate": 10.45, "basis": "AER", "nominal": 11.0},
+        "36": {"rate": 10.38, "basis": "AER", "nominal": 11.5},
+        "48": {"rate": 10.3, "basis": "AER", "nominal": 12.0},
+        "60": {"rate": 10.2, "basis": "AER", "nominal": 12.5},
+        "100d": {"rate": 11.45, "basis": "AER", "nominal": 11.0, "min": 500000},
+        "200d": {"rate": 10.75, "basis": "AER", "nominal": 10.5, "min": 500000},
+        "300d": {"rate": 11.11, "basis": "AER", "nominal": 11.0, "min": 500000},
+        "400d": {"rate": 10.45, "basis": "AER", "nominal": 10.5, "min": 500000},
+        "500d": {"rate": 10.31, "basis": "AER", "nominal": 10.5, "min": 500000}
       }
     },
     "Nations Trust": {
-      "as_of": "2026-12-16",
+      "as_of": "2026-12-22",
       "rates": {
-        "1": {"rate": 8.30, "basis": "AER", "nominal": 8.00},
-        "3": {"rate": 9.31, "basis": "AER", "nominal": 9.00},
+        "1": {"rate": 8.3, "basis": "AER", "nominal": 8.0},
+        "3": {"rate": 9.31, "basis": "AER", "nominal": 9.0},
         "6": {"rate": 9.99, "basis": "AER", "nominal": 9.75},
-        "12": {"rate": 10.00, "basis": "AER", "nominal": 10.00},
-        "24": {"rate": 10.45, "basis": "AER", "nominal": 11.00},
-        "36": {"rate": 9.96, "basis": "AER", "nominal": 11.00},
-        "48": {"rate": 9.54, "basis": "AER", "nominal": 11.00},
+        "12": {"rate": 10.0, "basis": "AER", "nominal": 10.0},
+        "24": {"rate": 10.45, "basis": "AER", "nominal": 11.0},
+        "36": {"rate": 9.96, "basis": "AER", "nominal": 11.0},
+        "48": {"rate": 9.54, "basis": "AER", "nominal": 11.0},
         "60": {"rate": 9.34, "basis": "AER", "nominal": 11.25}
+      }
+    },
+    "DFCC": {
+      "as_of": "2026-12-22",
+      "rates": {
+        "1": {"rate": 7.75, "basis": "nominal", "nominal": 7.75},
+        "3": {"rate": 9.5, "basis": "nominal", "nominal": 9.5},
+        "6": {"rate": 9.75, "basis": "nominal", "nominal": 9.75},
+        "12": {"rate": 10.0, "basis": "nominal", "nominal": 10.0},
+        "24": {"rate": 11.0, "basis": "nominal", "nominal": 11.0},
+        "36": {"rate": 11.25, "basis": "nominal", "nominal": 11.25},
+        "48": {"rate": 12.0, "basis": "nominal", "nominal": 12.0},
+        "60": {"rate": 12.5, "basis": "nominal", "nominal": 12.5},
+        "100d": {"rate": 11.72, "basis": "nominal", "nominal": 11.72},
+        "200d": {"rate": 11.8, "basis": "nominal", "nominal": 11.8}
+      }
+    },
+    "Pan Asia": {
+      "as_of": "2026-12-22",
+      "rates": {
+        "1": {"rate": 8.3, "basis": "AER", "nominal": 8.0},
+        "3": {"rate": 9.31, "basis": "AER", "nominal": 9.0},
+        "6": {"rate": 9.73, "basis": "AER", "nominal": 9.5},
+        "12": {"rate": 9.0, "basis": "AER", "nominal": 9.0},
+        "13": {"rate": 10.95, "basis": "AER", "nominal": 11.0},
+        "24": {"rate": 10.45, "basis": "AER", "nominal": 11.0},
+        "30": {"rate": 11.49, "basis": "AER", "nominal": 12.5},
+        "36": {"rate": 9.56, "basis": "AER", "nominal": 10.5},
+        "48": {"rate": 9.54, "basis": "AER", "nominal": 11.0},
+        "60": {"rate": 10.53, "basis": "AER", "nominal": 13.0}
+      }
+    },
+    "People's Bank": {
+      "as_of": "2026-12-22",
+      "rates": {
+        "1": {"rate": 7.23, "basis": "AER", "nominal": 7.0},
+        "3": {"rate": 7.71, "basis": "AER", "nominal": 7.5},
+        "6": {"rate": 7.9, "basis": "AER", "nominal": 7.75},
+        "12": {"rate": 8.75, "basis": "AER", "nominal": 8.75},
+        "13": {"rate": 4.25, "basis": "nominal", "nominal": 4.25},
+        "15": {"rate": 4.25, "basis": "nominal", "nominal": 4.25},
+        "24": {"rate": 9.09, "basis": "AER", "nominal": 9.5},
+        "36": {"rate": 9.14, "basis": "AER", "nominal": 10.0},
+        "48": {"rate": 9.16, "basis": "AER", "nominal": 10.5},
+        "60": {"rate": 9.16, "basis": "AER", "nominal": 11.0}
       }
     }
   }
