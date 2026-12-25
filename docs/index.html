@@ -351,7 +351,7 @@ h2{font:600 20px/1.2 Newsreader,Georgia,serif;margin:22px 0 8px}
 <h2 class="top" style="font-size:20px">Questions and answers</h2>
 <details><summary>What does this planner do?</summary><p>It compares fixed deposit, Treasury bill and unit trust rates in Sri Lanka and shows a way to spread your money for the highest return from today’s published rates, within the risk level you choose. Professional rate terminals cost thousands a year, so this puts the same kind of comparison in one place for individuals. It is information, not financial advice.</p></details>
 <details><summary>How does the planner decide how much goes where?</summary><p>You choose a risk setting: Low, Medium or High, or one product only. The setting decides which products are allowed. The planner then ranks the allowed options by interest after withholding tax and fills from the top, never putting more than Rs. 1,100,000 in one bank or finance company, and never more than the setting allows in finance companies and unit trusts. Anything left goes to the next best option. The plan shows each institution, the amount, the interest, the AER and the nominal rate.</p></details>
-<details><summary>What do I get with a pass?</summary><p>Live rates for all banks, finance companies and unit trusts, with the last updated time shown, plus the latest weekly Treasury bill auction. A pass lasts 3 months and renews every 3 months until you cancel. You can cancel at any time.</p></details>
+<details><summary>What do I get with a pass?</summary><p>Your full investment plan across all banks, finance companies, Treasury bills and unit trusts, using live rates with the last updated time shown, plus the latest weekly Treasury bill auction. A pass lasts 2 months and renews every 2 months until you cancel. You can cancel at any time.</p></details>
 <details><summary>How do I cancel?</summary><p>Once your pass is active, use “Manage or cancel your subscription” in the pass box at the top. Your pass stays active until the end of the period you paid for.</p></details>
 <details><summary>Can I use my pass on another phone?</summary><p>A pass works on one device at a time. To move it to a new device, email us and we will help.</p></details>
 <details><summary>Where do the rates come from?</summary><p>From the published rates of each bank and finance company and from Central Bank Treasury bill auctions, collected in one place, with the last updated time shown. A provider may quote a different rate when you apply, so always confirm before you deposit.</p></details>
@@ -370,9 +370,9 @@ h2{font:600 20px/1.2 Newsreader,Georgia,serif;margin:22px 0 8px}
 <script>
 const INSURED=1100000;
 const FREE_BANKS=3;
-const HELP_TEXT="One 3-month pass unlocks live rates for all banks, finance companies and unit trusts. To buy one, subscribe by card below, or email info@investmeconsultants.com and we will send the price and how to pay. The subscription renews every 3 months and you can cancel at any time.";
+const HELP_TEXT="One 2-month pass unlocks your full investment plan, with live rates for all banks, finance companies and unit trusts. To buy one, subscribe by card below, or email info@investmeconsultants.com and we will send the price and how to pay. The subscription renews every 2 months and you can cancel at any time.";
 const CONTACT_EMAIL="info@investmeconsultants.com";
-const BUY_TEXT="Hello InvestMe Consultants, I would like to buy a 3-month pass for the InvestMe Fixed Income Planner. Please send me the price and how to pay.";
+const BUY_TEXT="Hello InvestMe Consultants, I would like to buy a 2-month pass for the InvestMe Fixed Income Planner. Please send me the price and how to pay.";
 const STORE_KEY="fd_pass_code";
 const BANK_NAMES=["People's Bank", "NSB", "Commercial Bank", "HNB", "Sampath", "NDB", "DFCC", "Seylan", "Nations Trust", "Pan Asia", "Union Bank", "Cargills Bank", "SDB", "RDB"];
 let NAMES=BANK_NAMES,KIND="bank",FIN=null,FLIVE=null,FIN_NAMES=[],FDATA={};
@@ -435,7 +435,7 @@ function renderPass(){
   $("prow").style.display=on?"none":"flex";
   $("buy").style.display=on?"none":"flex";
   $("buysub").style.display=(!on&&SUBSCRIBE_URL)?"":"none";if(SUBSCRIBE_URL)$("buysub").href=SUBSCRIBE_URL;
-  $("buymail").href="mailto:"+CONTACT_EMAIL+"?subject="+encodeURIComponent("3-month pass for the InvestMe Fixed Income Planner")+"&body="+encodeURIComponent(BUY_TEXT);
+  $("buymail").href="mailto:"+CONTACT_EMAIL+"?subject="+encodeURIComponent("2-month pass for the InvestMe Fixed Income Planner")+"&body="+encodeURIComponent(BUY_TEXT);
   $("pout").style.display=on?"":"none";
   $("lost").style.display=on?"none":"";
   $("pmanage").style.display=(on&&MANAGE_URL)?"":"none";if(MANAGE_URL)$("pmlink").href=MANAGE_URL;
