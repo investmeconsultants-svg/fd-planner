@@ -306,6 +306,19 @@ h2{font:600 20px/1.2 Newsreader,Georgia,serif;margin:22px 0 8px}
 #radar .rwatch b{font-size:16px}
 #radar .rok{margin:10px 0 0;padding:10px 12px;border-radius:8px;border-left:4px solid var(--ok);background:rgba(47,125,90,.12)}
 #radar .rno{margin:10px 0 0;color:var(--mute)}
+
+#chatfab{background:#c10402;color:#fff;border:2px solid #fff;padding:14px 22px;font-size:16px;box-shadow:0 8px 24px rgba(0,0,0,.35);animation:fabPulse 1.8s ease-out 1.5s 4}
+#chatfab:hover{filter:brightness(1.1)}
+#chatfab:focus-visible{outline:2px solid #fff;outline-offset:2px;box-shadow:0 0 0 4px #c10402}
+#chatbubble b{color:#c10402}
+#chatfab svg{width:22px;height:22px}
+@keyframes fabPulse{0%{box-shadow:0 8px 24px rgba(0,0,0,.35),0 0 0 0 rgba(193,4,2,.6)}100%{box-shadow:0 8px 24px rgba(0,0,0,.35),0 0 0 20px rgba(193,4,2,0)}}
+@media(max-width:640px){#chatfab span{display:inline;font-size:15px}#chatfab{padding:12px 18px;right:12px;bottom:12px}}
+@media(prefers-reduced-motion:reduce){#chatfab{animation:none}}
+#chatbubble{position:fixed;right:18px;bottom:84px;z-index:59;max-width:230px;padding:10px 14px;border-radius:12px;background:var(--panel);color:var(--ink);border:1px solid var(--line);box-shadow:0 8px 24px rgba(0,0,0,.25);font-size:14.5px;line-height:1.35}
+#chatbubble::after{content:"";position:absolute;right:30px;bottom:-7px;width:12px;height:12px;background:var(--panel);border-right:1px solid var(--line);border-bottom:1px solid var(--line);transform:rotate(45deg)}
+#chatbubble[hidden]{display:none}
+@media print{#chatbubble{display:none!important}}
 </style>
 </head>
 <body>
@@ -402,7 +415,7 @@ h2{font:600 20px/1.2 Newsreader,Georgia,serif;margin:22px 0 8px}
 </div>
 <section class="card" id="myfds" aria-label="My investments">
 <div class="toprow"><h2 class="top" style="font-size:20px">My investments</h2></div>
-<p class="hint">Keep track of your fixed deposits, Treasury bills and unit trusts and get a calendar reminder before each one matures. Your entries are saved only on this device. We do not receive or store them.</p>
+<p class="hint">Keep track of your fixed deposits, Treasury bills and unit trusts and get a calendar reminder before each one matures. Your entries are saved only on this device. We do not receive or store them. <button type="button" class="linkbtn" onclick="openChat()">Questions? Ask our assistant</button></p>
 <form class="fdform" id="fdform" autocomplete="off">
 <div><label for="fdtype">Type</label><select id="fdtype"><option value="fd">Fixed deposit</option><option value="tb">T-bill</option><option value="ut">Unit trust</option></select></div>
 <div><label for="fdbank">Bank or company</label><input id="fdbank" type="text" maxlength="60" placeholder="Bank name" required></div>
@@ -440,6 +453,7 @@ h2{font:600 20px/1.2 Newsreader,Georgia,serif;margin:22px 0 8px}
 <footer class="foot">© 2026 InvestMe Consultants. All rights reserved. The planner, its code, text and design may not be copied or resold. Pass codes are for one person and may not be shared or resold.<br><a href="terms.html">Terms and disclaimer</a> · <a href="#faq">Questions</a> · <a href="mailto:info@investmeconsultants.com">info@investmeconsultants.com</a></footer>
 </main>
 <button id="chatfab" type="button" aria-expanded="false" aria-controls="chatpanel"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12a8 8 0 0 1-11.6 7.1L4 20l1-4.6A8 8 0 1 1 21 12z"/></svg><span>Ask a question</span></button>
+<div id="chatbubble" role="status" hidden>Have a question about the planner or your plan? <b>Ask here.</b></div>
 <div id="chatpanel" role="dialog" aria-label="Ask about your plan" hidden>
 <div class="chead"><span class="cav big" aria-hidden="true">IM</span><div class="ct"><b>InvestMe Assistant</b><small><i class="dot"></i>Automated. Answers from your plan</small></div><button type="button" id="cclose" aria-label="Close chat">×</button></div>
 <div id="cmsg" role="log" aria-live="polite"></div>
@@ -1528,6 +1542,15 @@ if("serviceWorker" in navigator&&location.protocol.indexOf("http")===0)navigator
   });
   var w=$("wf");if(w)w.addEventListener("input",render);var w2=$("wt");if(w2)w2.addEventListener("input",render);
   render();if(!clk)clk=setInterval(tick,1000);
+})();
+</script>
+<script>
+(function(){
+  var b=document.getElementById("chatbubble"),f=document.getElementById("chatfab");if(!b||!f)return;
+  var seen=false;try{seen=localStorage.getItem("im_chat_hint")==="1"}catch(e){}
+  function hide(){b.hidden=true;try{localStorage.setItem("im_chat_hint","1")}catch(e){}}
+  f.addEventListener("click",hide);
+  if(!seen){setTimeout(function(){var p=document.getElementById("chatpanel");if(p&&p.hidden){b.hidden=false;setTimeout(hide,9000)}},3500)}
 })();
 </script>
 </body>
