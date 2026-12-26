@@ -393,8 +393,6 @@ header.site{margin:0 0 16px}
 .pstat{font:600 18px/1.25 Newsreader,Georgia,serif;margin:0 0 4px}
 #pstat::before{content:"";display:inline-block;width:9px;height:9px;border-radius:50%;background:var(--red);margin-right:8px;vertical-align:1px}
 #pstat.on::before{background:var(--ok)}
-#buysub,#buysub:hover{background:var(--red);border-color:var(--red)}
-#buysub:hover{background:var(--red2);border-color:var(--red2)}
 #lost{text-align:left!important}
 .btn{border-radius:10px;padding:11px 16px;transition:filter .15s,transform .15s}
 .btn:hover{filter:brightness(1.08)}
@@ -429,6 +427,17 @@ table.rt th,table.lv th{text-transform:none}
 #cform input::placeholder{color:var(--mute);opacity:1}
 #cform button{height:50px;padding:0 22px;font-size:16px;background:var(--red);color:#fff}
 #cform button:hover{filter:brightness(1.08)}
+
+.tabs{display:flex;gap:6px;margin:0 0 16px;border-bottom:2px solid var(--line)}
+.tabs button{appearance:none;background:none;border:0;border-bottom:3px solid transparent;margin:0 0 -2px;padding:10px 18px;font-weight:600;font-size:16px;line-height:1.2;font-family:inherit;color:var(--mute);cursor:pointer;border-radius:8px 8px 0 0;min-height:44px}
+.tabs button:hover{color:var(--ink)}
+.tabs button[aria-selected="true"]{color:#c30101;border-bottom-color:#c30101}
+.tabs button:focus-visible{outline:3px solid #02675f;outline-offset:-3px}
+.tabs .tcount{display:inline-block;min-width:20px;margin-left:6px;padding:1px 7px;border-radius:10px;background:#02675f;color:#fff;font-size:12.5px;font-weight:600;vertical-align:1px}
+.tabs .tcount[hidden]{display:none}
+.tabpane[hidden]{display:none!important}
+@media (max-width:520px){.tabs button{flex:1;padding:10px 8px;font-size:15px}}
+@media print{.tabs{display:none}}
 </style>
 </head>
 <body>
@@ -437,7 +446,11 @@ table.rt th,table.lv th{text-transform:none}
 <div class="topbar" id="tbar" role="status"><span id="tbtxt">You are using the free preview.</span><a href="#passbox" id="tblink">Unlock the full plan</a></div>
 
 
-<div class="grid">
+<nav class="tabs" id="maintabs" role="tablist" aria-label="Planner sections">
+<button type="button" role="tab" id="tab_plan" aria-selected="true" aria-controls="planpane">Planner</button>
+<button type="button" role="tab" id="tab_inv" aria-selected="false" aria-controls="myfds" tabindex="-1">My investments<span class="tcount" id="tabcount" hidden></span></button>
+</nav>
+<div class="grid tabpane" id="planpane" role="tabpanel" aria-labelledby="tab_plan">
 <section class="card side" aria-label="Inputs">
 <section class="pass" id="passbox" aria-label="Pass">
 <div class="pstat" id="pstat">Free preview</div>
@@ -448,7 +461,8 @@ table.rt th,table.lv th{text-transform:none}
 <button class="btn" id="pgo" type="button">Unlock</button>
 </div>
 <div class="buy" id="buy">
-<a class="btn" id="buysub" href="#" style="display:none">Subscribe by card (renews every 2 months)</a>
+<a class="btn" id="buysub" href="#" style="display:none">Subscribe</a>
+<p class="hint" id="buynote" style="display:none;margin:0"><b>Launch offer:</b> 2-month pass, renews until you cancel.</p>
 <a class="btn ghost" id="buymail" href="#">Or email us</a>
 </div>
 <p class="hint" id="pmsg" role="status"></p>
@@ -457,17 +471,7 @@ table.rt th,table.lv th{text-transform:none}
 </section>
 <label for="risk">Risk profile</label>
 <select id="risk"><option value="conservative">Conservative</option><option value="balanced" selected>Balanced</option><option value="aggressive">Aggressive</option></select>
-<details class="mini adv"><summary>Advanced settings</summary>
-<label for="tb">T-bill auction yield (% a year)<button class="i" type="button" aria-label="More information" data-src="tbhint">i</button></label>
-<input id="tb" type="number" step="0.01" value="9.95">
-<p class="hint tiptext" id="tbhint">Enter the yield for the same tenure (91, 182 or 364 days) from the Central Bank auction result.</p>
-<label for="tbm">Dealer margin (points below auction yield)<button class="i" type="button" aria-label="More information" data-tip="The yield above is the Central Bank auction result. A dealer or bank usually quotes its own rate. Enter how many points lower it is, and the plan will use that.">i</button></label>
-<input id="tbm" type="number" step="0.05" min="0" value="0">
-<label for="wf">Withholding tax on FDs and unit trusts (%)<button class="i" type="button" aria-label="More information" data-tip="The same rate is taken off fixed deposit and unit trust returns. T-bill interest has no withholding tax, because none is withheld at source on Treasury bills. Confirm the rate with the Inland Revenue Department.">i</button></label>
-<input id="wf" type="number" step="0.5" value="10">
-<label for="wt">WHT on Treasury bills (%)<button class="i" type="button" aria-label="More information" data-tip="For Treasury bills and bonds, no withholding tax (WHT) is deducted. The interest you earn must be declared in your personal income tax return and is taxed at your applicable income tax rate. For a T-bill, the return is the face value received at maturity minus the purchase price. A gain from selling before maturity may be subject to capital gains tax, which is 15% for individuals since 3 June 2026. Confirm with the Inland Revenue Department. This box is 0 because no WHT is deducted. Enter a rate only if you want to test a different figure.">i</button></label>
-<input id="wt" type="number" step="0.5" value="0">
-</details>
+
 
 <p class="hint" id="jmsg">Starting...</p>
 
@@ -499,6 +503,16 @@ table.rt th,table.lv th{text-transform:none}
 </div>
 <details class="mini"><summary>Choose which products to use</summary>
 <p class="hint"><label class="ck"><input type="checkbox" id="a_bank" checked> Banks</label> <label class="ck"><input type="checkbox" id="a_tb" checked> Treasury bills</label> <label class="ck"><input type="checkbox" id="a_fc" checked> Finance companies</label> <label class="ck"><input type="checkbox" id="a_ut" checked> Unit trusts</label></p></details>
+<div class="ctl" id="taxrow">
+<div id="wfbox"><label for="wf">Withholding tax on interest (%)<button class="i" type="button" aria-label="More information" data-tip="The same rate is taken off fixed deposit and unit trust interest, and the plan shows returns after it. It is set to 10%. Change it if your rate is different, for example if you are exempt. No tax is withheld at source on Treasury bills, so they are shown with no withholding tax. Confirm the rate with the Inland Revenue Department.">i</button></label>
+<input id="wf" type="number" step="0.5" min="0" max="99" value="10">
+<p class="hint" style="margin-top:4px">Fixed deposits and unit trusts. Treasury bills: none withheld.</p></div>
+<div id="tbbox" style="display:none"><label for="tb">Treasury bill rate (% a year)<button class="i" type="button" aria-label="More information" data-src="tbhint">i</button></label>
+<input id="tb" type="number" step="0.01" value="9.95">
+<p class="hint" style="margin-top:4px">Filled in from the latest Central Bank auction. If your dealer quotes a different rate, type it here.</p>
+<p class="hint tiptext" id="tbhint">Enter the yield for the same tenure (91, 182 or 364 days) from the Central Bank auction result.</p></div>
+</div>
+<input id="tbm" type="hidden" value="0"><input id="wt" type="hidden" value="0">
 <div id="aout"></div>
 <div class="more" id="liverates"><h2 class="lrh">Live rates</h2>
 <label for="inst">View live rates for<button class="i" type="button" aria-label="More information" data-tip="Rates are taken from published bank, finance company and dealer rates. A pass shows the last updated time. Without a pass you see saved snapshot rates, which may be old.">i</button></label>
@@ -523,7 +537,7 @@ table.rt th,table.lv th{text-transform:none}
 </div>
 </section>
 </div>
-<section class="card" id="myfds" aria-label="My investments">
+<section class="card tabpane" id="myfds" role="tabpanel" aria-labelledby="tab_inv" aria-label="My investments" hidden>
 <div class="toprow"><h2 class="top" style="font-size:20px">My investments</h2></div>
 <p class="hint">Keep track of your fixed deposits, Treasury bills and unit trusts and get a calendar reminder before each one matures. Your entries are saved only on this device. We do not receive or store them. <button type="button" class="linkbtn" onclick="openChat()">Questions? Ask our assistant</button></p>
 <form class="fdform" id="fdform" autocomplete="off">
@@ -549,6 +563,42 @@ table.rt th,table.lv th{text-transform:none}
 </div>
 <details class="mini fdnote"><summary>How these figures are worked out</summary><p class="hint">Fixed deposit interest is worked out as a simple yearly rate paid at maturity, after the withholding tax rate in the planner. Treasury bill returns use the same method as the planner: the yield over the number of days on a 364-day year, with no withholding tax deducted, so you still declare the interest in your tax return. Both are estimates. Unit trusts have no maturity date, so enter the current value from your statement to see your gain or loss so far. Unit trust returns are not guaranteed and past returns are not a guide to future returns. Your bank&rsquo;s own figures apply. The list is kept in this browser, so back it up if you change phone or clear your browser data.</p></details>
 </section>
+<script>
+(function(){
+  const tp=document.getElementById("tab_plan"),ti=document.getElementById("tab_inv"),pp=document.getElementById("planpane"),mf=document.getElementById("myfds");
+  if(!tp||!ti||!pp||!mf)return;
+  function show(which,push,focus){
+    const inv=which==="inv";
+    pp.hidden=inv;mf.hidden=!inv;
+    tp.setAttribute("aria-selected",inv?"false":"true");ti.setAttribute("aria-selected",inv?"true":"false");
+    tp.tabIndex=inv?-1:0;ti.tabIndex=inv?0:-1;
+    if(push){try{history.replaceState(null,"",location.pathname+location.search+(inv?"#investments":""))}catch(e){}}
+    if(focus)(inv?ti:tp).focus();
+    if(inv){try{window.scrollTo({top:0})}catch(e){}}
+    try{window.dispatchEvent(new Event("resize"))}catch(e){}
+  }
+  tp.addEventListener("click",()=>show("plan",true));
+  ti.addEventListener("click",()=>show("inv",true));
+  [tp,ti].forEach(b=>b.addEventListener("keydown",e=>{
+    if(e.key==="ArrowRight"||e.key==="ArrowLeft"||e.key==="Home"||e.key==="End"){e.preventDefault();show((b===tp?(e.key==="ArrowLeft"||e.key==="Home"?"plan":"inv"):(e.key==="ArrowRight"||e.key==="End"?"inv":"plan")),true,true)}
+  }));
+  window.showInvestments=()=>show("inv",true);
+  window.showPlanner=()=>show("plan",true);
+  function fromHash(){if(/^#investments$/i.test(location.hash))show("inv",false)}
+  window.addEventListener("hashchange",()=>{if(/^#investments$/i.test(location.hash))show("inv",false);else if(!location.hash)show("plan",false)});
+  fromHash();
+  /* count of saved items on the tab: uses the same saved list the tab reads */
+  function cnt(){
+    try{
+      const e=document.getElementById("fdout");if(!e)return;
+      const n=e.querySelectorAll(".fdrow:not(.done)").length,b=document.getElementById("tabcount");
+      if(b){b.textContent=n;b.hidden=n<1}
+    }catch(x){}
+  }
+  try{new MutationObserver(cnt).observe(document.getElementById("fdout"),{childList:true,subtree:true})}catch(e){}
+  cnt();
+})();
+</script>
 <section class="card" id="faq" aria-label="Questions and answers">
 <h2 class="top" style="font-size:20px">Questions and answers</h2>
 <details><summary>What does this planner do?</summary><p>It compares fixed deposit, Treasury bill and unit trust rates in Sri Lanka and shows a way to spread your money to aim for a higher return from today’s published rates, within the risk level you choose. Professional rate terminals cost thousands a year, so this puts the same kind of comparison in one place for individuals. It is information, not financial advice.</p></details>
@@ -632,18 +682,18 @@ function renderPass(){
     const days=Math.max(0,Math.ceil((pass.end-nowMs())/864e5));
     st.textContent="Pass active. Valid until "+pass.exp+" ("+days+" day"+(days===1?"":"s")+" left)."+(/[?&#]owner(=|&|$)/.test(location.search+location.hash)?" [Owner view: "+pass.name+"]":"");
     $("phelp").textContent="";
-    st.classList.toggle("soon",days<=7);if(days<=7)st.textContent+=" Your pass ends soon, so check your subscription.";
+    st.classList.toggle("soon",days<=7);if(days<=7)st.textContent+=pass.sub?" Your pass ends soon, so check your subscription.":" Your pass ends soon.";
   }else{
     st.textContent="Free preview: saved snapshot rates and the top "+FREE_BANKS+" banks.";
     $("phelp").textContent=HELP_TEXT;
   }
   $("prow").style.display=on?"none":"flex";
   $("buy").style.display=on?"none":"flex";
-  $("buysub").style.display=(!on&&SUBSCRIBE_URL)?"":"none";if(SUBSCRIBE_URL)$("buysub").href=SUBSCRIBE_URL;
+  $("buysub").style.display=(!on&&SUBSCRIBE_URL)?"":"none";$("buynote").style.display=$("buysub").style.display;if(SUBSCRIBE_URL)$("buysub").href=SUBSCRIBE_URL;
   $("buymail").href="mailto:"+CONTACT_EMAIL+"?subject="+encodeURIComponent("2-month pass for the InvestMe Fixed Income Planner")+"&body="+encodeURIComponent(BUY_TEXT);
   $("pout").style.display=on?"":"none";
   $("lost").style.display=on?"none":"";
-  $("pmanage").style.display=(on&&MANAGE_URL)?"":"none";if(MANAGE_URL)$("pmlink").href=MANAGE_URL;
+  $("pmanage").style.display=(on&&MANAGE_URL&&pass.sub)?"":"none";if(MANAGE_URL)$("pmlink").href=MANAGE_URL;
 }
 function endPass(msg){pass=null;save("");initData();lastMsg="Free preview. These are saved snapshot rates, not live.";renderPass();$("pmsg").textContent=msg||"";run()}
 function recheck(){if(pass&&pass.end<nowMs())endPass("Your pass expired on "+pass.exp+". Enter a new code to unlock live rates.")}
@@ -655,7 +705,7 @@ async function trySubCode(code,quiet){
   if(c.ok===false){if(!quiet)$("pmsg").textContent=c.msg;else{save("");$("pmsg").textContent=c.msg}return false}
   if(c.ok===null){if(!quiet)$("pmsg").textContent="Could not reach the pass server. Check your connection and try again.";return false}
   try{localStorage.setItem("fd_pass_exp",c.exp)}catch(e){}
-  pass={name:c.name||"Subscriber",exp:c.exp,end:new Date(c.exp+"T23:59:59").getTime()};save(clean);
+  pass={name:c.name||"Subscriber",exp:c.exp,end:new Date(c.exp+"T23:59:59").getTime(),sub:true};save(clean);
   $("pmsg").textContent="";$("pcode").value="";renderPass();return true;
 }
 async function tryCode(code,quiet){
@@ -720,8 +770,10 @@ function updateDesc(){
   el.innerHTML='<b>'+escH(when)+'</b>'+(pass?'<br>Market rates are updated twice a day.':'')+'<details class="ndrop"><summary>About these rates</summary><p class="note">'+escH(t)+'</p><p class="note">'+escH(KIND==="ut"?DESC_TIP_UT:DESC_TIP)+'</p></details>';
 }
 function escH(t){return String(t).replace(/&/g,"&amp;").replace(/</g,"&lt;")}
+function updTBBox(){const b=$("tbbox");if(!b)return;const p=$("aprof").value;b.style.display=($("a_tb").checked&&!!tbTenor()&&p!=="fdonly"&&p!=="utonly")?"":"none";
+  const w=$("wfbox"),tr=$("taxrow");if(w){const onlyTB=p==="tbonly"||($("a_tb").checked&&!$("a_bank").checked&&!$("a_fc").checked&&!$("a_ut").checked);w.style.display=onlyTB?"none":"";if(tr)tr.style.display=(onlyTB&&b.style.display==="none")?"none":""}}
 function run(){
-  updateDesc();
+  updTBBox();updateDesc();
   if(KIND==="ut"){ /* the plan and recommendations stay on screen: they are built from the bank, finance company, Treasury bill and unit trust data, not from the table below */
     const k=KIND,nm=NAMES;KIND="bank";NAMES=BANK_NAMES;
     try{run2()}finally{KIND=k;NAMES=nm}
@@ -1185,7 +1237,7 @@ function chatAnswer(k){
   if(k==="utwhat")return"A unit trust pools money from many investors. A professional manager invests it in things such as bank deposits, Treasury bills or shares, depending on the fund. You own units, and the price of a unit moves with the value of what the fund holds. The return is not fixed or guaranteed, it can rise or fall, and unit trusts are not covered by deposit insurance. Ask “How do I invest in a unit trust?” for the steps.";
   if(k==="utsell")return"You sell your units back to the management company at the fund’s price on the day. Many funds pay within a few working days, but the time differs by fund, and some charge an exit fee. Ask the management company about the timing and fees before you invest, and remember that the price can be lower than what you paid.";
   if(k==="paysafe")return"Payments are handled by Stripe, a widely used payment provider certified to the PCI DSS Level 1 card security standard. You enter your card details on Stripe’s own page, so we never see or store them, and your bank may ask you to confirm the payment with a code. We keep your name, email and pass end date only to run your pass. You can cancel at any time. Pay only through the link in this planner or on our website, and never send card details by WhatsApp or email.";
-  if(k==="pass")return HELP_TEXT+" It renews every 2 months until you cancel, which you can do at any time.";
+  if(k==="pass")return HELP_TEXT+" Launch offer: a 2-month pass that renews until you cancel, which you can do at any time. After the launch offer, passes will be for 1 month.";
   const A=window._A;
   if(!A)return"There is no allocation to explain yet. Check the amount and tenure, and that rates are loaded.";
   const L=A.p.lines,tot=A.sum,by=kd=>L.filter(l=>l.it.kind===kd),sm=a=>a.reduce((x,l)=>x+l.amt,0);
