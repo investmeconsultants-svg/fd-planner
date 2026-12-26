@@ -254,6 +254,32 @@ h2{font:600 20px/1.2 Newsreader,Georgia,serif;margin:22px 0 8px}
 #rates input{width:84px;min-width:0}
 #utcard .note{display:none}
 #rdesc{margin:8px 0 14px;max-width:70ch}
+
+/* My FDs */
+#myfds .fdform{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px 12px;align-items:end;margin-top:10px}
+#myfds .fdform label{margin:0 0 4px}
+#myfds .fdform input,#myfds .fdform select{width:100%}
+#myfds .fdsum{display:flex;flex-wrap:wrap;gap:6px 36px;margin:16px 0 6px;padding:14px 16px;border-radius:10px;background:var(--fd);color:var(--on)}
+#myfds .fdsum div span{display:block;font-size:13px;opacity:.85}
+#myfds .fdsum div b{font:600 22px/1.2 Newsreader,Georgia,serif}
+#myfds .fdrow{border:1px solid var(--line);border-radius:10px;padding:12px 14px;margin-top:10px}
+#myfds .fdrow.soon{border-color:var(--tb);box-shadow:inset 4px 0 0 var(--tb)}
+#myfds .fdrow.done{opacity:.7}
+#myfds .fdtop{display:flex;flex-wrap:wrap;justify-content:space-between;gap:4px 16px}
+#myfds .fdtop b{font-size:16px}
+#myfds .fdgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:6px 14px;margin-top:8px;font-size:14px}
+#myfds .fdgrid span{display:block;color:var(--mute);font-size:12.5px}
+#myfds .fdbar{height:6px;border-radius:3px;background:var(--track);margin-top:10px;overflow:hidden}
+#myfds .fdbar i{display:block;height:100%;background:var(--fd)}
+#myfds .fdact{display:flex;flex-wrap:wrap;gap:6px 14px;margin-top:8px}
+#myfds .fdtl{display:flex;gap:6px;align-items:flex-end;height:110px;margin-top:8px;overflow-x:auto;padding-bottom:2px}
+#myfds .fdtl div{flex:1 0 46px;display:flex;flex-direction:column;justify-content:flex-end;align-items:center;height:100%;font-size:11.5px;color:var(--mute);text-align:center}
+#myfds .fdtl i{display:block;width:70%;min-height:3px;background:var(--c-bank);border-radius:3px 3px 0 0}
+#myfds .fdtl div.has i{background:var(--tb)}
+#myfds .fdtl em{font-style:normal;color:var(--ink);font-size:11.5px;min-height:14px}
+#myfds .fdnote{margin:12px 0 0;padding:10px 12px;border-radius:8px;background:rgba(15,94,115,.08);font-size:14px}
+#myfds .fdempty{color:var(--mute);margin:14px 0 0}
+#myfds .fdtools{display:flex;flex-wrap:wrap;gap:8px 16px;margin-top:16px;align-items:center}
 </style>
 </head>
 <body>
@@ -348,6 +374,29 @@ h2{font:600 20px/1.2 Newsreader,Georgia,serif;margin:22px 0 8px}
 </div>
 </section>
 </div>
+<section class="card" id="myfds" aria-label="My investments">
+<div class="toprow"><h2 class="top" style="font-size:20px">My investments</h2></div>
+<p class="hint">Keep track of your fixed deposits, Treasury bills and unit trusts and get a calendar reminder before each one matures. Your entries are saved only on this device. We do not receive or store them.</p>
+<form class="fdform" id="fdform" autocomplete="off">
+<div><label for="fdtype">Type</label><select id="fdtype"><option value="fd">Fixed deposit</option><option value="tb">Treasury bill</option><option value="ut">Unit trust</option></select></div>
+<div><label for="fdbank">Bank or company</label><input id="fdbank" type="text" maxlength="60" placeholder="For example, Sampath Bank" required></div>
+<div><label for="fdamt" id="fdamtl">Amount (LKR)</label><input id="fdamt" type="text" inputmode="numeric" placeholder="1,000,000" required></div>
+<div id="fdratew"><label for="fdrate" id="fdratel">Rate (% a year)</label><input id="fdrate" type="number" step="0.01" min="0" max="40" placeholder="9.50" required></div>
+<div><label for="fdstart">Start date</label><input id="fdstart" type="date" required></div>
+<div id="fdvalw" hidden><label for="fdval">Current value (LKR), if you know it</label><input id="fdval" type="text" inputmode="numeric" placeholder="Optional"></div>
+<div><label for="fdend" id="fdendl">Maturity date</label><input id="fdend" type="date" required></div>
+<div><button class="btn" type="submit" style="width:100%">Add</button></div>
+</form>
+<p class="hint" id="fdmsg" role="status"></p>
+<div id="fdout"></div>
+<div class="fdtools">
+<button type="button" class="btn ghost" id="fdall" style="display:none">Add all to calendar</button>
+<button type="button" class="linkbtn" id="fdexp" style="display:none">Save my list as a file</button>
+<button type="button" class="linkbtn" id="fdimpb">Load a saved list</button>
+<input type="file" id="fdimp" accept=".json,application/json" hidden>
+</div>
+<p class="hint">Fixed deposit interest is worked out as a simple yearly rate paid at maturity, after the withholding tax rate in the planner. Treasury bill returns use the same method as the planner: the yield over the number of days on a 364-day year, with no withholding tax deducted, so you still declare the interest in your tax return. Both are estimates. Unit trusts have no maturity date, so enter the current value from your statement to see your gain or loss so far. Unit trust returns are not guaranteed and past returns are not a guide to future returns. Your bank&rsquo;s own figures apply. The list is kept in this browser, so save it as a file if you change phone or clear your browser data.</p>
+</section>
 <section class="card" id="faq" aria-label="Questions and answers">
 <h2 class="top" style="font-size:20px">Questions and answers</h2>
 <details><summary>What does this planner do?</summary><p>It compares fixed deposit, Treasury bill and unit trust rates in Sri Lanka and shows a way to spread your money for the highest return from today’s published rates, within the risk level you choose. Professional rate terminals cost thousands a year, so this puts the same kind of comparison in one place for individuals. It is information, not financial advice.</p></details>
@@ -1254,6 +1303,144 @@ buildChat();
   renderPass();poll(false);
 })();
 if("serviceWorker" in navigator&&location.protocol.indexOf("http")===0)navigator.serviceWorker.register("../sw.js").catch(()=>{});
+</script>
+<script>
+(function(){
+  var KEY="im_fds_v1", NEEDS_PASS=false;
+  var mem=[],editing=null;
+  var $=function(id){return document.getElementById(id)};
+  function load(){try{var s=localStorage.getItem(KEY);return s?JSON.parse(s):mem}catch(e){return mem}}
+  function store(a){mem=a;try{localStorage.setItem(KEY,JSON.stringify(a))}catch(e){}}
+  function esc(s){return String(s).replace(/[&<>"']/g,function(c){return{"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]})}
+  function f0(n){return Math.round(n).toLocaleString("en-LK")}
+  function pd(s){var p=s.split("-");return new Date(+p[0],+p[1]-1,+p[2])}
+  function today(){var d=new Date();return new Date(d.getFullYear(),d.getMonth(),d.getDate())}
+  function days(a,b){return Math.round((b-a)/864e5)}
+  function iso(d){return d.getFullYear()+"-"+String(d.getMonth()+1).padStart(2,"0")+"-"+String(d.getDate()).padStart(2,"0")}
+  function fmtD(s){return pd(s).toLocaleDateString("en-GB",{day:"numeric",month:"short",year:"numeric"})}
+  function wht(){var e=$("wf");var v=e?parseFloat(e.value):10;return isNaN(v)?10:Math.min(99,Math.max(0,v))}
+  function whtT(){var e=$("wt");var v=e?parseFloat(e.value):0;return isNaN(v)?0:Math.min(99,Math.max(0,v))}
+  function calc(x){
+    var td=today(),s=pd(x.start);
+    if(x.type==="ut"){var v=x.val>0?x.val:null;return{ut:1,held:days(s,td),val:v,gain:v==null?null:v-x.amt,gp:v==null?null:(v-x.amt)/x.amt*100,left:x.end?days(td,pd(x.end)):null,net:0}}
+    var e=pd(x.end),tot=Math.max(1,days(s,e)),el=Math.min(tot,Math.max(0,days(s,td)));
+    var tb=x.type==="tb",gross=x.amt*x.rate/100*tot/(tb?364:365),k=1-(tb?whtT():wht())/100,net=gross*k;
+    return{tot:tot,left:days(td,e),el:el,net:net,sofar:net*el/tot,mat:x.amt+net,pct:100*el/tot};
+  }
+  function msg(t,bad){var m=$("fdmsg");m.textContent=t||"";m.style.color=bad?"var(--warn)":""}
+  function render(){
+    var a=load().slice().sort(function(p,q){var a1=p.end||"9999-12-31",b1=q.end||"9999-12-31";return a1<b1?-1:a1>b1?1:0});
+    var out=$("fdout"),h="";
+    $("fdall").style.display=a.length?"":"none";$("fdexp").style.display=a.length?"":"none";
+    if(!a.length){out.innerHTML='<p class="fdempty">Nothing added yet. Add your first fixed deposit, Treasury bill or unit trust above.</p>';return}
+    var inv=0,net=0,nextE=null,nextN="",cs=a.map(calc);
+    a.forEach(function(x,i){inv+=x.amt;net+=cs[i].net;if(x.type!=="ut"&&cs[i].left>=0&&(!nextE||x.end<nextE)){nextE=x.end;nextN=x.bank}});
+    h+='<div class="fdsum"><div><span>Total invested</span><b>LKR '+f0(inv)+'</b></div><div><span>Net interest at maturity</span><b>LKR '+f0(net)+'</b></div>'+(nextE?'<div><span>Next to mature</span><b>'+esc(fmtD(nextE))+'</b></div>':'')+'</div>';
+    var tl=timeline(a);h+=tl.html;
+    var grp=tl.group;if(grp)h+='<p class="fdnote">'+grp+'</p>';
+    a.forEach(function(x,i){
+      var c=cs[i];
+      if(c.ut){
+        var up=(editing===x.id);
+        h+='<div class="fdrow"><div class="fdtop"><b>'+esc(x.bank)+' <small style="font-weight:500;color:var(--mute)">Unit trust</small></b><span>'+(c.left==null?"No review date":c.left<0?"Review date passed":c.left===0?"Review today":c.left+" day"+(c.left===1?"":"s")+" to review")+'</span></div>'
+        +'<div class="fdgrid"><div><span>Amount invested</span>LKR '+f0(x.amt)+'</div><div><span>Started</span>'+esc(fmtD(x.start))+'</div><div><span>Held for</span>'+c.held+' day'+(c.held===1?"":"s")+'</div><div><span>Current value</span>'+(c.val==null?"Not entered":"LKR "+f0(c.val))+'</div><div><span>Gain or loss so far</span>'+(c.gain==null?"-":(c.gain>=0?"+":"-")+"LKR "+f0(Math.abs(c.gain))+" ("+(c.gp>=0?"+":"")+c.gp.toFixed(1)+"%)")+'</div></div>'
+        +(up?'<div class="fdact"><input type="text" inputmode="numeric" id="fdnv" placeholder="Current value (LKR)" style="max-width:200px" aria-label="Current value"><button type="button" class="linkbtn" data-sv="'+x.id+'">Save</button><button type="button" class="linkbtn" data-cx="1">Cancel</button></div>':'<div class="fdact"><button type="button" class="linkbtn" data-upd="'+x.id+'">Update value</button>'+(c.left!=null&&c.left>=0?'<button type="button" class="linkbtn" data-ics="'+x.id+'">Remind me</button>':'')+'<button type="button" class="linkbtn" data-rates="1">See today&rsquo;s rates</button><button type="button" class="linkbtn" data-del="'+x.id+'">Remove</button></div>')
+        +'</div>';return;
+      }
+      var st=c.left<0?"Matured":c.left===0?"Matures today":c.left+" day"+(c.left===1?"":"s")+" left";
+      h+='<div class="fdrow'+(c.left<0?" done":c.left<=30?" soon":"")+'"><div class="fdtop"><b>'+esc(x.bank)+(x.type==="tb"?' <small style="font-weight:500;color:var(--mute)">Treasury bill</small>':'')+'</b><span>'+st+'</span></div>'
+      +'<div class="fdgrid"><div><span>Amount</span>LKR '+f0(x.amt)+'</div><div><span>'+(x.type==="tb"?'Yield':'Rate')+'</span>'+x.rate.toFixed(2)+'% a year</div><div><span>Matures</span>'+esc(fmtD(x.end))+'</div><div><span>Interest so far</span>LKR '+f0(c.sofar)+'</div><div><span>Value at maturity</span>LKR '+f0(c.mat)+'</div></div>'
+      +'<div class="fdbar" aria-hidden="true"><i style="width:'+c.pct.toFixed(1)+'%"></i></div>'
+      +'<div class="fdact">'+(c.left>=0?'<button type="button" class="linkbtn" data-ics="'+x.id+'">Remind me</button>':'')
+      +(c.left<=30?'<button type="button" class="linkbtn" data-rates="1">See today&rsquo;s rates</button>':'')
+      +'<button type="button" class="linkbtn" data-del="'+x.id+'">Remove</button></div></div>';
+    });
+    out.innerHTML=h;
+  }
+  function timeline(a){
+    var td=today(),first=new Date(td.getFullYear(),td.getMonth(),1),n=12,map={},last=first;
+    a.forEach(function(x){if(x.type==="ut"||!x.end)return;var e=pd(x.end);if(e<td)return;var k=e.getFullYear()*12+e.getMonth();(map[k]=map[k]||{amt:0,c:0});map[k].amt+=x.amt;map[k].c++;if(e>last)last=e});
+    var span=(last.getFullYear()-first.getFullYear())*12+last.getMonth()-first.getMonth()+1;n=Math.min(36,Math.max(12,span));
+    var mx=0,i,k;for(i=0;i<n;i++){k=first.getFullYear()*12+first.getMonth()+i;if(map[k]&&map[k].amt>mx)mx=map[k].amt}
+    if(!mx)return{html:"",group:""};
+    var h='<div class="fdtl" role="img" aria-label="Amount maturing each month">',g="";
+    for(i=0;i<n;i++){
+      var d=new Date(first.getFullYear(),first.getMonth()+i,1);k=d.getFullYear()*12+d.getMonth();var m=map[k];
+      h+='<div'+(m?' class="has"':'')+'><em>'+(m?(m.amt>=1e6?(m.amt/1e6).toFixed(m.amt%1e6?1:0)+"m":Math.round(m.amt/1e3)+"k"):"")+'</em><i style="height:'+(m?Math.max(6,m.amt/mx*70):3)+'px"></i>'+d.toLocaleDateString("en-GB",{month:"short"})+(d.getMonth()===0||i===0?"<br>"+d.getFullYear():"")+'</div>';
+      if(m&&m.c>1&&!g)g=m.c+' investments mature in '+d.toLocaleDateString("en-GB",{month:"long",year:"numeric"})+', LKR '+f0(m.amt)+' in total. It is a good time to look at today&rsquo;s rates for the whole amount.';
+    }
+    return{html:h+"</div>",group:g};
+  }
+  // calendar
+  function ev(x,stamp){
+    var ut=x.type==="ut",e=pd(x.end),nx=new Date(e.getFullYear(),e.getMonth(),e.getDate()+1);
+    function ymd(d){return d.getFullYear()+String(d.getMonth()+1).padStart(2,"0")+String(d.getDate()).padStart(2,"0")}
+    function al(tr,tx){return"BEGIN:VALARM\r\nACTION:DISPLAY\r\nDESCRIPTION:"+tx+"\r\nTRIGGER:"+tr+"\r\nEND:VALARM\r\n"}
+    var desc=ut?"Your review date for this unit trust is coming up. Check the latest fund prices and rates. Unit trust returns are not guaranteed. https://planner.investmeconsultants.com":"Your "+(x.type==="tb"?"Treasury bill":"fixed deposit")+" matures soon. Check today's rates before you decide. https://planner.investmeconsultants.com";
+    var title=(ut?"Unit trust review: ":x.type==="tb"?"T-bill matures: ":"FD matures: ")+x.bank+" (LKR "+f0(x.amt)+")";
+    return"BEGIN:VEVENT\r\nUID:fd-"+x.id+"@investmeconsultants.com\r\nDTSTAMP:"+stamp+"\r\nDTSTART;VALUE=DATE:"+ymd(e)+"\r\nDTEND;VALUE=DATE:"+ymd(nx)+"\r\nSUMMARY:"+title.replace(/[,;\\]/g," ")+"\r\nDESCRIPTION:"+desc+"\r\nURL:https://planner.investmeconsultants.com\r\n"
+      +al("-P6DT15H",ut?"Unit trust review in 7 days":(x.type==="tb"?"T-bill":"FD")+" matures in 7 days")+al("-PT15H",ut?"Unit trust review tomorrow":(x.type==="tb"?"T-bill":"FD")+" matures tomorrow")+al("PT9H",ut?"Unit trust review today":(x.type==="tb"?"T-bill":"FD")+" matures today")+"END:VEVENT\r\n";
+  }
+  function ics(list,name){
+    var n=new Date(),st=n.getUTCFullYear()+String(n.getUTCMonth()+1).padStart(2,"0")+String(n.getUTCDate()).padStart(2,"0")+"T"+String(n.getUTCHours()).padStart(2,"0")+String(n.getUTCMinutes()).padStart(2,"0")+"00Z";
+    var body="BEGIN:VCALENDAR\r\nVERSION:2.0\r\nPRODID:-//InvestMe Consultants//FD planner//EN\r\nCALSCALE:GREGORIAN\r\n"+list.filter(function(x){return x.end}).map(function(x){return ev(x,st)}).join("")+"END:VCALENDAR\r\n";
+    dl(body,name,"text/calendar");
+  }
+  function dl(text,name,type){
+    var b=new Blob([text],{type:type+";charset=utf-8"}),u=URL.createObjectURL(b),a=document.createElement("a");
+    a.href=u;a.download=name;document.body.appendChild(a);a.click();document.body.removeChild(a);setTimeout(function(){URL.revokeObjectURL(u)},4000);
+  }
+  // events
+  var amt=$("fdamt");
+  amt.addEventListener("input",function(){var d=amt.value.replace(/[^\d]/g,"");amt.value=d?(+d).toLocaleString("en-LK"):""});
+  $("fdval").addEventListener("input",function(){var d=this.value.replace(/[^\d]/g,"");this.value=d?(+d).toLocaleString("en-LK"):""});
+  $("fdstart").value=iso(today());
+  function sw(){var ty=$("fdtype").value,tb=ty==="tb",ut=ty==="ut";$("fdratew").hidden=ut;$("fdvalw").hidden=!ut;$("fdrate").required=!ut;$("fdend").required=!ut;$("fdendl").textContent=ut?"Review date (optional)":"Maturity date";$("fdratel").textContent=tb?"Yield (% a year)":"Rate (% a year)";$("fdbank").placeholder=ut?"Fund name":tb?"For example, Bank of Ceylon":"For example, Sampath Bank";$("fdamtl").textContent=ut?"Amount invested (LKR)":tb?"Amount paid (LKR)":"Amount (LKR)"}
+  $("fdtype").addEventListener("change",sw);
+  $("fdform").addEventListener("submit",function(e){
+    e.preventDefault();
+    var ty=$("fdtype").value,bank=$("fdbank").value.trim(),a=+amt.value.replace(/[^\d]/g,""),r=parseFloat($("fdrate").value),s=$("fdstart").value,en=$("fdend").value,vv=+$("fdval").value.replace(/[^\d]/g,"");
+    if(ty==="ut"){r=0;if(!bank||!a||!s){msg("Fill in the fund name, amount and start date.",1);return}}
+    else if(!bank||!a||isNaN(r)||!s||!en){msg("Fill in every box.",1);return}
+    if(r<0||r>40){msg("Check the rate. It should be between 0 and 40.",1);return}
+    if(en&&pd(en)<=pd(s)){msg(ty==="ut"?"The review date must be after the start date.":"The maturity date must be after the start date.",1);return}
+    var l=load().slice();
+    l.push({id:Date.now().toString(36)+Math.random().toString(36).slice(2,6),bank:bank,amt:a,rate:r,start:s,end:en,type:ty,val:ty==="ut"&&vv>0?vv:null});
+    store(l);$("fdform").reset();sw();$("fdstart").value=iso(today());msg("Added. Tap Remind me to put the maturity date in your calendar.");render();
+  });
+  $("fdout").addEventListener("click",function(e){
+    var t=e.target.closest("button");if(!t)return;
+    if(t.dataset.del){var l=load().filter(function(x){return x.id!==t.dataset.del});store(l);msg("Removed.");render()}
+    else if(t.dataset.ics){var x=load().filter(function(y){return y.id===t.dataset.ics})[0];if(x){ics([x],"fd-reminder.ics");msg("Open the downloaded file to add the reminder to your calendar.")}}
+    else if(t.dataset.upd){editing=t.dataset.upd;render();var f=$("fdnv");if(f){f.addEventListener("input",function(){var d=f.value.replace(/[^\d]/g,"");f.value=d?(+d).toLocaleString("en-LK"):""});f.focus()}}
+    else if(t.dataset.cx){editing=null;render()}
+    else if(t.dataset.sv){var nv=+($("fdnv").value||"").replace(/[^\d]/g,"");var l2=load().map(function(y){if(y.id===t.dataset.sv)y.val=nv>0?nv:null;return y});store(l2);editing=null;msg("Value updated.");render()}
+    else if(t.dataset.rates){var r=$("liverates");if(r)r.scrollIntoView({behavior:"smooth",block:"start"})}
+  });
+  $("fdall").addEventListener("click",function(){
+    var l=load().filter(function(x){return x.end&&pd(x.end)>=today()});
+    if(!l.length){msg("You have no upcoming dates to remind you about.",1);return}
+    ics(l,"my-fd-reminders.ics");msg("Open the downloaded file to add "+l.length+" reminder"+(l.length===1?"":"s")+" to your calendar.");
+  });
+  $("fdexp").addEventListener("click",function(){dl(JSON.stringify({v:1,fds:load()},null,1),"my-fds.json","application/json");msg("Saved. Keep this file somewhere safe. Use Load a saved list to bring it back.")});
+  $("fdimpb").addEventListener("click",function(){$("fdimp").click()});
+  $("fdimp").addEventListener("change",function(ev2){
+    var f=ev2.target.files[0];if(!f)return;var rd=new FileReader();
+    rd.onload=function(){
+      try{
+        var j=JSON.parse(rd.result),inc=(j.fds||j),have=load().slice(),ids={},ok=0;have.forEach(function(x){ids[x.id]=1});
+        inc.forEach(function(x){
+          var D8=/^\d{4}-\d\d-\d\d$/,uu=x&&x.type==="ut";
+          if(x&&x.id&&x.bank&&x.amt>0&&D8.test(x.start)&&(uu?(!x.end||D8.test(x.end)):(isFinite(x.rate)&&D8.test(x.end)))&&!ids[x.id]){have.push({id:String(x.id).slice(0,40),bank:String(x.bank).slice(0,60),amt:+x.amt,rate:uu?0:+x.rate,start:x.start,end:x.end||"",type:uu?"ut":x.type==="tb"?"tb":"fd",val:uu&&x.val>0?+x.val:null});ok++}
+        });
+        store(have);msg(ok?"Loaded "+ok+" FD"+(ok===1?"":"s")+".":"Nothing new to load.");render();
+      }catch(err){msg("That file could not be read.",1)}
+      ev2.target.value="";
+    };rd.readAsText(f);
+  });
+  var w=$("wf");if(w)w.addEventListener("input",render);var w2=$("wt");if(w2)w2.addEventListener("input",render);
+  render();
+})();
 </script>
 </body>
 </html>
