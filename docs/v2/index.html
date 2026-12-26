@@ -256,9 +256,12 @@ h2{font:600 20px/1.2 Newsreader,Georgia,serif;margin:22px 0 8px}
 #rdesc{margin:8px 0 14px;max-width:70ch}
 
 /* My FDs */
-#myfds .fdform{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px 12px;align-items:end;margin-top:10px}
+#myfds .fdform{display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:10px 12px;align-items:start;margin-top:10px}
 #myfds .fdform label{margin:0 0 4px}
-#myfds .fdform input,#myfds .fdform select{width:100%}
+#myfds .fdform input,#myfds .fdform select,#myfds .fdform .btn{width:100%;height:44px;min-height:44px;box-sizing:border-box;margin:0}
+#myfds .fdform label{line-height:1.3;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#myfds .fdform .sp{visibility:hidden}
+@media (min-width:1020px){#myfds .fdform{grid-template-columns:152px minmax(120px,1fr) 130px 100px 150px 150px 72px;gap:10px 8px}#myfds .fdform.ut{grid-template-columns:152px minmax(120px,1fr) 130px 150px 130px 150px 72px}}
 #myfds .fdsum{display:flex;flex-wrap:wrap;gap:6px 36px;margin:16px 0 6px;padding:14px 16px;border-radius:10px;background:var(--fd);color:var(--on)}
 #myfds .fdsum div span{display:block;font-size:13px;opacity:.85}
 #myfds .fdsum div b{font:600 22px/1.2 Newsreader,Georgia,serif}
@@ -379,13 +382,13 @@ h2{font:600 20px/1.2 Newsreader,Georgia,serif;margin:22px 0 8px}
 <p class="hint">Keep track of your fixed deposits, Treasury bills and unit trusts and get a calendar reminder before each one matures. Your entries are saved only on this device. We do not receive or store them.</p>
 <form class="fdform" id="fdform" autocomplete="off">
 <div><label for="fdtype">Type</label><select id="fdtype"><option value="fd">Fixed deposit</option><option value="tb">Treasury bill</option><option value="ut">Unit trust</option></select></div>
-<div><label for="fdbank">Bank or company</label><input id="fdbank" type="text" maxlength="60" placeholder="For example, Sampath Bank" required></div>
+<div><label for="fdbank">Bank or company</label><input id="fdbank" type="text" maxlength="60" placeholder="Bank name" required></div>
 <div><label for="fdamt" id="fdamtl">Amount (LKR)</label><input id="fdamt" type="text" inputmode="numeric" placeholder="1,000,000" required></div>
-<div id="fdratew"><label for="fdrate" id="fdratel">Rate (% a year)</label><input id="fdrate" type="number" step="0.01" min="0" max="40" placeholder="9.50" required></div>
+<div id="fdratew"><label for="fdrate" id="fdratel">Rate (% p.a.)</label><input id="fdrate" type="number" step="0.01" min="0" max="40" placeholder="9.50" required></div>
 <div><label for="fdstart">Start date</label><input id="fdstart" type="date" required></div>
-<div id="fdvalw" hidden><label for="fdval">Current value (LKR), if you know it</label><input id="fdval" type="text" inputmode="numeric" placeholder="Optional"></div>
+<div id="fdvalw" hidden><label for="fdval">Value (LKR)</label><input id="fdval" type="text" inputmode="numeric" placeholder="Optional"></div>
 <div><label for="fdend" id="fdendl">Maturity date</label><input id="fdend" type="date" required></div>
-<div><button class="btn" type="submit" style="width:100%">Add</button></div>
+<div><label class="sp" aria-hidden="true">Add</label><button class="btn" type="submit">Add</button></div>
 </form>
 <p class="hint" id="fdmsg" role="status"></p>
 <div id="fdout"></div>
@@ -1395,7 +1398,7 @@ if("serviceWorker" in navigator&&location.protocol.indexOf("http")===0)navigator
   amt.addEventListener("input",function(){var d=amt.value.replace(/[^\d]/g,"");amt.value=d?(+d).toLocaleString("en-LK"):""});
   $("fdval").addEventListener("input",function(){var d=this.value.replace(/[^\d]/g,"");this.value=d?(+d).toLocaleString("en-LK"):""});
   $("fdstart").value=iso(today());
-  function sw(){var ty=$("fdtype").value,tb=ty==="tb",ut=ty==="ut";$("fdratew").hidden=ut;$("fdvalw").hidden=!ut;$("fdrate").required=!ut;$("fdend").required=!ut;$("fdendl").textContent=ut?"Review date (optional)":"Maturity date";$("fdratel").textContent=tb?"Yield (% a year)":"Rate (% a year)";$("fdbank").placeholder=ut?"Fund name":tb?"For example, Bank of Ceylon":"For example, Sampath Bank";$("fdamtl").textContent=ut?"Amount invested (LKR)":tb?"Amount paid (LKR)":"Amount (LKR)"}
+  function sw(){var ty=$("fdtype").value,tb=ty==="tb",ut=ty==="ut";$("fdform").classList.toggle("ut",ut);$("fdratew").hidden=ut;$("fdvalw").hidden=!ut;$("fdrate").required=!ut;$("fdend").required=!ut;$("fdendl").textContent=ut?"Review date":"Maturity date";$("fdratel").textContent=tb?"Yield (% p.a.)":"Rate (% p.a.)";$("fdbank").placeholder=ut?"Fund name":tb?"Bank or dealer":"Bank name";$("fdamtl").textContent=ut?"Invested (LKR)":tb?"Amount paid (LKR)":"Amount (LKR)"}
   $("fdtype").addEventListener("change",sw);
   $("fdform").addEventListener("submit",function(e){
     e.preventDefault();
