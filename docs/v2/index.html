@@ -622,7 +622,7 @@ function renderPass(){
   st.className="pstat"+(on?" on":"");
   if(on){
     const days=Math.max(0,Math.ceil((pass.end-nowMs())/864e5));
-    st.textContent="Pass active for "+pass.name+". Valid until "+pass.exp+" ("+days+" day"+(days===1?"":"s")+" left).";
+    st.textContent="Pass active. Valid until "+pass.exp+" ("+days+" day"+(days===1?"":"s")+" left)."+(/[?&#]owner(=|&|$)/.test(location.search+location.hash)?" [Owner view: "+pass.name+"]":"");
     $("phelp").textContent="";
     st.classList.toggle("soon",days<=7);if(days<=7)st.textContent+=" Your pass ends soon, so check your subscription.";
   }else{
