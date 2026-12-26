@@ -422,7 +422,7 @@ table.rt th,table.lv th{text-transform:none}
 .foot{color:var(--mute)}
 @media print{.topbar,.chips,body::before{display:none!important}}
 @media (prefers-color-scheme:dark){:root:not([data-theme="light"]) .chead .ct b .lr{color:#ff7a73}:root:not([data-theme="light"]) .chead .ct b .ld{color:var(--ink)}:root:not([data-theme="light"]) .cav i{color:#ff7a73}:root:not([data-theme="light"]) .cav,:root:not([data-theme="light"]) .cav.big{background:var(--panel);border-color:var(--line)}}
-</style>
+.empty{margin:18px 0 6px;padding:18px;border:1px dashed var(--line);border-radius:12px;background:var(--field);color:var(--mute);text-align:center;font-size:15px}</style>
 </head>
 <body>
 <main>
@@ -999,7 +999,7 @@ function saveInputs(){try{const o={};SAVE_IDS.forEach(i=>o[i]=$(i).value);localS
 function loadInputs(){try{const o=JSON.parse(localStorage.getItem(SAVE_KEY)||"null");if(!o)return;SAVE_IDS.forEach(i=>{if(o[i]!=null&&$(i)){$(i).value=o[i];if($(i).value!==String(o[i])&&i!=="amt"&&i!=="target")$(i).selectedIndex=0}});$("risk").value=riskKey($("aprof").value)}catch(e){}}
 function resetInputs(){
   try{localStorage.removeItem(SAVE_KEY)}catch(e){}
-  $("amt").value="10,000,000";$("target").value="1,000,000";$("mon").value="12";$("aprof").value="balanced";$("risk").value="balanced";$("liq").value="0";$("goal").value="earn";
+  $("amt").value="0";$("target").value="1,000,000";$("mon").value="12";$("aprof").value="balanced";$("risk").value="balanced";$("liq").value="0";$("goal").value="earn";
   ["a_bank","a_fc","a_tb","a_ut"].forEach(i=>$(i).checked=true);
   run();
 }
@@ -1031,6 +1031,7 @@ function levelsTable(cur){
 }
 function renderAlloc(amt,m,wf,stdBlend){
   const box=$("aout");
+  if(!(amt>0)&&!(window._goal&&window._goal.A)&&!($("g_target").getAttribute("aria-pressed")==="true"?false:false)){window._A=null;box.innerHTML='<p class="empty">Enter your investment amount above to see your plan.</p>';return}
   const allow={bank:$("a_bank").checked,fc:$("a_fc").checked,tb:$("a_tb").checked,ut:$("a_ut").checked};
   const prof=$("aprof").value;
   let p=allocate(amt,prof,m,wf,+$("liq").value||0,allow);
