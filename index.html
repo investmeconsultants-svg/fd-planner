@@ -357,7 +357,7 @@ h2{font:600 20px/1.2 Newsreader,Georgia,serif;margin:22px 0 8px}
 .cwab{display:inline-block;margin-top:6px;padding:10px 16px;border-radius:999px;background:#128c4a;color:#fff;font-weight:700;font-size:15px;text-decoration:none;align-self:flex-start}
 .cwab:hover{background:#0f7a40}
 .cwa{color:#128c4a;font-weight:700;white-space:nowrap}
-.bub.typed::after{content:'\2588';font-size:.7em;margin-left:2px;color:#9ab;animation:cblink .7s steps(1) infinite}@keyframes cblink{50%{opacity:0}}</style>
+.mrow .bub{white-space:pre-line}.bub.typed::after{content:'\2588';font-size:.7em;margin-left:2px;color:#9ab;animation:cblink .7s steps(1) infinite}@keyframes cblink{50%{opacity:0}}</style>
 </head>
 <body>
 <main>
@@ -1072,6 +1072,8 @@ const CHAT_Q=[
  {k:"ut",q:"How risky are unit trusts?"},
  {k:"fc",q:"How safe are finance companies?"},
  {k:"tax",q:"What about tax?"},
+ {k:"tbbuy",q:"How do I buy Treasury bills?"},
+ {k:"tbdealers",q:"Which primary dealers can I contact?"},
  {k:"tbmin",q:"Minimum for Treasury bills?"},
  {k:"fresh",q:"How fresh are these rates?"},
  {k:"confirm",q:"How do I confirm with the bank?"},
@@ -1084,7 +1086,23 @@ const CHAT_Q=[
 ];
 const TB_MIN_INFO={"BOC":"Rs. 10,000 face value","HNB Securities":"Rs. 250,000","CAL":"Rs. 500,000","Commercial Bank":"the yield depends on the amount, with different yields below Rs. 100,000, from Rs. 100,000 up to Rs. 1,000,000, and Rs. 1,000,000 and above","DFCC":"Rs. 5,000,000 at the primary auction, in multiples of Rs. 1,000,000"};
 function rs(n){return "Rs. "+f0(n)}
+const PD_LIST=[
+ ["Bank of Ceylon (Primary Dealer Unit)","+94 11 244 8830","www.boc.lk","from Rs. 10,000 face value"],
+ ["Capital Alliance PLC (CAL)","+94 11 231 7777","www.cal.lk","from Rs. 500,000 in the secondary market"],
+ ["Commercial Bank (Primary Dealer Unit)","+94 11 233 0406","www.combank.net","yield varies by amount (below Rs. 100,000, up to Rs. 1,000,000, and above)"],
+ ["First Capital Treasuries PLC","+94 11 263 9898","www.firstcapital.lk",""],
+ ["HNB Securities (Acuity)","+94 11 220 6297","www.acuity.lk","from Rs. 250,000"],
+ ["NSB Fund Management Company","+94 11 242 5010","www.nsb.lk/fmc",""],
+ ["People’s Bank (Primary Dealer Unit)","+94 11 220 6783","www.peoplesbank.lk",""],
+ ["Sampath Bank (Primary Dealer Unit)","+94 11 230 5841","www.sampath.lk",""],
+ ["Seylan Bank (Primary Dealer Unit)","+94 11 245 6337","www.seylan.lk",""],
+ ["Wealth Trust Securities PLC","+94 11 267 5091","www.wealthtrust.lk",""]
+];
+function pdText(){
+  return "Primary dealers you can contact (Central Bank of Sri Lanka list, 5 July 2026):\n"+PD_LIST.map(d=>"• "+d[0]+": "+d[1]+", "+d[2]+(d[3]?". Minimum stated: "+d[3]:". Minimum: ask the dealer")).join("\n")+"\nMinimums are what each dealer has stated and can change, and several do not publish one, so ask before you rely on it. The list may include other dealers, so check the Central Bank’s website for the full current list."
+}
 function chatAnswer(k){
+  if(k==="tbdealers")return pdText();
   if(k==="pass")return HELP_TEXT+" It renews every 2 months until you cancel, which you can do at any time.";
   const A=window._A;
   if(!A)return"There is no allocation to explain yet. Check the amount and tenure, and that rates are loaded.";
@@ -1095,6 +1113,7 @@ function chatAnswer(k){
   switch(k){
   case"why":{
     const top=L[0];
+    if(L.length===1)return"All of your "+rs(tot)+" goes into one option, "+top.it.name+", at "+pc(top.it.y)+" a year, because it pays the most of the options available within your limits"+(top.it.kind==="tb"?". Treasury bills are government securities, so the "+rs(INSURED)+" per bank limit does not apply to them":"")+".";
     let t="Your "+rs(tot)+" is spread over "+L.length+" lines. The biggest is "+top.it.name+" with "+rs(top.amt)+" at "+pc(top.it.y)+" a year. ";
     t+="The planner fills the highest-paying options first, but stops at the limits: "+rs(INSURED)+" per bank or company, and the limits your risk setting puts on finance companies and unit trusts. What is left goes to the next best option. ";
     if(tb)t+="Treasury bills take "+pct(tb)+" because "+(by("bank").length?"they pay more than the banks in this plan (best bank here "+pc(Math.max(...by("bank").map(l=>l.it.y)))+")":"the options that pay more are already at their limits")+". ";
@@ -1103,12 +1122,17 @@ function chatAnswer(k){
     if(A.p.liq>0)return rs(A.p.liq)+" is kept where it can come back sooner, in whichever pays most after withholding tax: unit trusts (sold at any time without a penalty), 1 to 3 month deposits or short Treasury bills, within your risk limits. Breaking a fixed deposit early usually costs part of the interest, and a Treasury bill sold early gets the market price, so ask the bank or dealer first. Use the button below to keep more money short.";
     return"Nothing is kept for early access right now, so all of it is held for "+A.pt+". If you may need money sooner, tap Keep 20% short. That money goes to whichever pays most among unit trusts, short deposits and Treasury bills. Breaking a fixed deposit early usually costs part of the interest.";
   case"ins":return"Fixed deposits in licensed banks and finance companies are covered up to "+rs(INSURED)+" per depositor per institution, which is why no more than that is placed in any one place. "+(tb?"Treasury bills ("+rs(tb)+") are government securities and are not part of that scheme. ":"")+(ut?"Unit trusts ("+rs(ut)+") are not covered by deposit insurance. ":"")+"Check the scheme's current terms before you deposit.";
-  case"spread":return"The insured limit is "+rs(INSURED)+" per institution, so "+rs(tot)+" needs at least "+Math.ceil(tot/INSURED)+" places to stay fully covered if it were all in deposits. This plan uses "+inst+" banks or companies"+(tb?" plus Treasury bills":"")+(ut?" and unit trusts":"")+".";
+  case"spread":if(L.length===1)return"Your plan has only one line, "+L[0].it.name+". The "+rs(INSURED)+" limit applies to deposits at each bank or company; Treasury bills are government securities, so it does not apply to them.";return"The insured limit is "+rs(INSURED)+" per institution, so "+rs(tot)+" needs at least "+Math.ceil(tot/INSURED)+" places to stay fully covered if it were all in deposits. This plan uses "+inst+" banks or companies"+(tb?" plus Treasury bills":"")+(ut?" and unit trusts":"")+".";
   case"ut":return ut?"Unit trusts hold "+rs(ut)+" ("+pct(ut)+") here. Their return is not fixed or guaranteed, can rise or fall, and the money is not covered by deposit insurance. Each dealer states its return on its own basis, so the figures are not like for like with FD rates. The profile caps unit trusts so a fall would only hit part of your money.":"No unit trusts are in this plan"+(A.p.rule.ut===0?" because "+A.p.rule.name+" does not use them.":(pass?", for example because they are switched off above.":", because they need a pass."))+" When used, their return is not fixed or guaranteed and they are not covered by deposit insurance.";
   case"fc":return fc?"Finance companies hold "+rs(fc)+" ("+pct(fc)+"). They are not banks. The credit rating is shown beside each name, and the profile only uses companies rated "+A.p.rule.fcMin+" or better. A rating is an opinion, not a guarantee, and deposits are covered only up to "+rs(INSURED)+" per company.":"No finance companies are in this plan"+(A.p.rule.fc===0?" because "+A.p.rule.name+" does not use them.":(pass?", for example because they are switched off above.":", because they need a pass."))+" When used, only well-rated companies are allowed, and each is limited to "+rs(INSURED)+".";
   case"tax":return"Fixed deposit and unit trust returns are shown after "+Math.round((+$("wf").value||0))+"% withholding tax. No tax is withheld at source on Treasury bills, so they are shown with "+(+$("wt").value||0)+"% tax. A resident’s Treasury bill discount can still count as taxable income, so confirm with the Inland Revenue Department. You can change both rates in Advanced settings.";
+  case"tbbuy":{
+    let t="Treasury bills are bought through a primary dealer or a licensed bank, not directly from the planner.\nStep 1: choose a provider, such as a bank’s treasury desk or a primary dealer, and ask for their Treasury bill yields, because they differ.\nStep 2: open a securities account (a CDS or LankaSecure account) in your name through them. This is a one-time step, and many providers ask for your NIC and a local bank account, and some can do it online.\nStep 3: choose how to buy. In the secondary market you buy existing bills at the dealer’s quoted yield, at any time, and smaller amounts are usually possible. At the weekly primary auction you place a bid through a dealer, with a minimum of Rs. 5,000,000 and then multiples of Rs. 1,000,000.\nStep 4: before you pay, ask for the yield, the price you pay, the face value and the maturity date. The bill is held electronically, and the face value is paid into your account at maturity.\n";
+    if(tb)t+="Your plan puts "+rs(tb)+" in Treasury bills. ";
+    t+="\n"+pdText();
+    return t}
   case"tbmin":{
-    let t="There are two ways to buy Treasury bills. At the weekly primary auction the minimum bid is Rs. 5,000,000, then multiples of Rs. 1,000,000, placed through a primary dealer or a bank. In the secondary market, where smaller amounts are usually bought, the Central Bank sets no minimum, so each bank or dealer sets its own. ";
+    let t="How to buy Treasury bills: there are two ways. At the weekly primary auction the minimum bid is Rs. 5,000,000, then multiples of Rs. 1,000,000, placed through a primary dealer or a bank. In the secondary market, where smaller amounts are usually bought, the Central Bank sets no minimum, so each bank or dealer sets its own. ";
     const lst=Object.keys(TB_MIN_INFO);
     if(lst.length)t+="Minimums noted for some providers: "+lst.map(n=>n+", "+TB_MIN_INFO[n]).join("; ")+". ";
     t+="Many do not publish a secondary-market minimum, so ask the bank or dealer before you rely on one. This planner assumes at least "+rs(MIN_TB)+" for a Treasury bill line. ";
@@ -1116,6 +1140,19 @@ function chatAnswer(k){
     return t}
   case"confirm":return"Rates change and each provider sets its own terms, so confirm before you deposit. Ask the bank or company for the current rate for your tenure, whether it is quoted as AER or a nominal rate, the minimum amount, what happens if you withdraw early, and whether interest is paid at the end or monthly. You can use the amounts and terms in the plan above when you ask. The “Share on WhatsApp” and “Save as PDF” buttons under the plan help you take it with you.";
   case"cancel":return"Once your pass is active, use “Manage or cancel your subscription” in the pass box at the top of the page. Your pass stays active until the end of the period you paid for. If you cannot see that link, email info@investmeconsultants.com and we will help.";
+  case"greet":return"Hello! I can answer questions about your plan. Tap a question below or type your own.";
+  case"thanks":return"You are welcome. Ask another question any time.";
+  case"how":return"The planner takes the amount, time period and risk level you choose in the boxes at the top, looks at the rates for banks, finance companies, Treasury bills and unit trusts, and fills the highest-paying options first within the deposit-insurance and risk limits. It gives information, not personal advice, so confirm with the provider before you invest.";
+  case"change":return"Use the boxes at the top of the page: Investment amount, For how long? and How much risk suits you? The plan updates as you change them. You can also say “banks only”, “lower the risk” or “keep 20% short” here.";
+  case"aer":return"AER (annual equivalent rate) is the yearly return after allowing for interest being added during the year, so deposits quoted in different ways can be compared. Fixed deposits in this planner are shown on an AER basis. Ask the bank whether its rate is AER or nominal.";
+  case"risk":{const cur=$("aprof").value,R=RISK_RULES[cur];return"The risk box sets limits on what the plan may use. Low risk: banks (not development banks) and Treasury bills only. Medium risk: also finance companies rated A- or better (up to 30%) and unit trusts (up to 10%). High risk: finance companies rated BBB- or better (up to 40%) and unit trusts (up to 25%). You can also pick fixed deposits only, unit trusts only or Treasury bills only. You are on "+(R?R.name:cur)+"."}
+  case"source":return"Rates are gathered from each provider’s published rates. "+lastMsg+" Each provider sets its own terms, so confirm before you deposit.";
+  case"interest":return"For "+rs(tot)+" over "+A.pt+", this plan earns about "+rs(A.est)+" in interest, around "+pc(A.blend)+" a year, after withholding tax where it applies. It updates when you change the amount, period or risk level. Actual interest depends on each provider’s terms.";
+  case"top":{const b=L.reduce((m,l)=>l.it.y>m.it.y?l:m,L[0]);const bk=by("bank"),bb=bk.length?bk.reduce((m,l)=>l.it.y>m.it.y?l:m,bk[0]):null;return"The option that pays most in this plan is "+b.it.name+" at "+pc(b.it.y)+" a year"+(b.it.kind==="tb"?" (Treasury bill, no tax withheld)":" after tax")+". "+(bb&&bb!==b?"The highest-paying bank deposit here is "+bb.it.name+" at "+pc(bb.it.y)+" after tax. ":"")+"The planner cannot put everything there when a limit applies, such as "+rs(INSURED)+" per bank or company for deposits, so the rest goes to the next option. Rates change, so confirm with the provider."}
+  case"tbdays":return"Treasury bills in this planner are 91, 182 and 364 days, matching 3, 6 and 12 months. For other periods no Treasury bill is used. "+(tbTenor()?"Your current choice uses the "+tbTenor()+"-day bill.":"Your current period has no matching Treasury bill.");
+  case"tbvsfd":{const bk=by("bank");const bb=bk.length?Math.max(...bk.map(l=>l.it.y)):0;return"The planner compares them after tax. "+(tb?"Treasury bills in your plan pay "+pc(Math.max(...by("tb").map(l=>l.it.y)))+" a year with no tax withheld":"No Treasury bill is in your plan")+(bb?", and the highest bank deposit here pays "+pc(bb)+" after tax":"")+". They also differ in risk: Treasury bills are government securities and are not part of the deposit-insurance scheme, while bank deposits are covered up to "+rs(INSURED)+" per institution. This is information, not advice."}
+  case"fdhow":return"Fixed deposits are opened directly with the bank or finance company, at a branch or online, for the amount and period in your plan. Before you open one, confirm the current rate, the minimum amount and what happens if you withdraw early. Deposits are covered up to "+rs(INSURED)+" per institution.";
+  case"uthow":return"Unit trusts are bought through the fund manager or an authorised dealer. Ask for the minimum amount, any fees, and how quickly you can sell. The return is not fixed or guaranteed and the money is not covered by deposit insurance.";
   case"fresh":return"Rates: "+lastMsg+" If you edited a rate or the T-bill yield, your figure is used.";
   }
   return"";
@@ -1178,20 +1215,38 @@ function chatMatch(t){
   if(has("cancel","unsubscribe","refund","stop my pass","stop the pass"))return"cancel";
   if(has("confirm","verify","branch","call the bank","check with the bank"))return"confirm";
   if(has("pass","subscri","price","cost","how much is","renew","pay for"))return"pass";
-  if(has("minimum","smallest","least amount","min amount")&&has("bill","tbill","treasury"))return"tbmin";
+  if(/^(hi|hello|hey|good (morning|afternoon|evening))\b/.test(t.trim()))return"greet";
+  if(/^(thanks|thank you|ok thanks|great|cheers)\b/.test(t.trim()))return"thanks";
+  if(has("t bill","t-bill","tbill","treasury","bills")&&!has("tax","wht","withholding","insur","safe","early","withdraw","risk")){
+    if(has("better","versus"," vs ","compare","or fd","than"))return"tbvsfd";
+    if(has("days","91","182","364","maturity","tenor"))return"tbdays";
+    if(has("dealer","who can","where can","which bank","contact","provider","who sells","who sell","where to buy"))return"tbdealers";
+    if(has("minimum","smallest","least amount","min amount","how much do i need"))return"tbmin";
+    return"tbbuy";}
+  if(has("primary dealer"))return"tbdealers";
+  if(has("fixed deposit"," fd","fds")&&has("how","open","invest","buy","start"))return"fdhow";
+  if(has("aer","annual equivalent"))return"aer";
+  if(has("best bank","highest rate","highest interest","which bank","best rate","pays the most","top rate"))return"top";
+  if(has("how much interest","how much will i earn","how much will i get","interest will i","return will i","profit"))return"interest";
+  if(has("change the amount","change amount","change tenure","change the period","change the time","how do i change","how to change"))return"change";
+  if(has("rates come","where do","where are the rates","who provides","source of"))return"source";
+  if(has("how does this","how does the planner","how does it work","how do you work","how is the plan","what is this planner","how it work"))return"how";
+  if(has("risk setting","risk level","risk profile","medium risk","high risk","low risk"))return"risk";
+  if(has("unit trust")&&has("buy","invest in","how do i","how to"))return"uthow";
+  
   if(has("banks only","only bank","only banks"))return"banks";
   if(has("everything","all products","use all"))return"all";
   if(has("lower the risk","less risk","safer","lower risk","reduce risk","more safe","conservative"))return"lower";
   if(has("higher return","more return","more interest","aggressive","riskier","increase return"))return"higher";
-  if(has("keep 20","20%","short"))return"short";
+  if(has("keep 20","20%","shorter","short term","keep short"))return"short";
   if(has("finance compan"))return"fc";
-  if(has("unit trust","fund"))return"ut";
+  if(has("unit trust","mutual fund"))return"ut";
   if(has("insur","protect","covered","guarantee","safe"))return"ins";
   if(has("tax","wht","withholding"))return"tax";
-  if(has("fresh","live","updated","latest","up to date","how old","rates"))return"fresh";
-  if(has("early","withdraw","emergency","urgent","liquid","break","need money","need the money"))return"early";
+  if(has("fresh","updated","latest","up to date","how old","live rate","how recent"))return"fresh";
+  if(has("early","money back","get my money","withdraw","emergency","urgent","liquid","break","need money","need the money"))return"early";
   if(has("many","spread","diversif","one bank","single"))return"spread";
-  if(has("why","split","explain","how","allocat","what is this"))return"why";
+  if(has("why","split","allocat","breakdown","spread over","explain my plan","explain the plan","explain this plan"))return"why";
   return null;
 }
 function openChat(){$("chatpanel").hidden=false;$("chatfab").setAttribute("aria-expanded","true");const f=document.querySelector("#cq button");if(f)f.focus()}
