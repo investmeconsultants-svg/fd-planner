@@ -143,36 +143,7 @@ Period | Monthly | Quarterly | Semi Annually | Annually | Maturity | AER
 3 Months | - | - | - | - | 9.25% | 9.58%
 6 Months | - | - | - | - | 10.00% | 10.25%
 12 Months | 10.05% | - | - | - | 10.50% | 10.50%
-== Sampath == ok
--- table, heading: Sampath Bank branches with special limits for minimum deposits:
-Type of Account | Headquarters Branch | Colombo Super Branch
-Personal/Business | Rs. 50,000/- | Rs. 50,000/-
--- table, heading: Colombo Super Branch
-Typeof Account | Headquarters Branch | Colombo Super Branch
-Personal /Business | Rs. 50,000/- | Rs. 50,000/-
--- table, heading: Colombo Super Branch
-Type of Account | Headquarters Branch(Rs.) | Colombo Super Branch(Rs.)
-Personal / Business | 50,000/- | 50,000/-
--- table, heading: Colombo Super Branch(Rs.)
-Period | Interest Paid at Maturity (Rate per annum) | Interest Paid at Monthly (Rate per annum) | Interest Paid Annually (Rate per annum)
-1 Month | 8% (AER 8.3%) | - | -
-2 Months | 8.25% (AER 8.54%) | - | -
-75 Days | 10.75% (AER 11.22%) | - | -
-3 Months | 9% (AER 9.31%) | - | -
-100 Days | 10% (AER 10.37%) | - | -
-4 Months | 11% (AER 11.41%) | - | -
-6 Months | 9.75% (AER 9.99%) | - | -
-200 Days | 10% (AER 10.23%) | - | -
-7 Months | 11% (AER 11.25%) | - | -
-300 Days | 10.25% (AER 10.34%) | - | -
-12 Months | 10% (AER 10%) | 9.55% (AER 9.98%) | -
-13 Months | 10.5% (AER 10.46%) | 9.9% (AER 10.37%) | -
-400 Days | 10% (AER 9.95%) | - | -
-15 Months | 11.25% (AER 11.1%) | 10.5% (AER 11.03%) | -
-24 Months | 11.25% (AER 10.68%) | 10.1% (AER 10.6%) | 10.6% (AER 10.6%)
-36 Months | 11% (AER 9.97%) | 9.5% (AER 9.95%) | 9.95% (AER 9.95%)
-48 Months | 12% (AER 10.3%) | 9.75% (AER 10.23%) | 10.25% (AER 10.25%)
-60 Months | 12.5% (AER 10.2%) | 9.5% (AER 9.96%) | 10% (AER 10%)
+== Sampath == Page failed to load: Page.evaluate: Execution context was destroyed, most likely because of a navigation
 == NDB == ok
 -- table, heading: Foreign Currency Fixed Deposits
 Last Updated On: 2026-12-18
@@ -389,7 +360,7 @@ Fixed Deposit – Annually (Rate per annum) |  |  |  |  | 3.65% (AER 3.65) | 3.8
 -- first text: Customer Contact Centre
 -- first text: +94 11 466 7222
 -- first text: Reference ID
--- first text: 7571ba5e-4263-4536-9c0b-5474fd6aca98
+-- first text: 757c6da1-562d-4364-aebd-7e76086fb994
 -- first text: Never share your password, PIN or OTP with anyone.
 -- first text: Pan Asia Bank PLC
 == Union Bank == ok
@@ -408,7 +379,7 @@ Premature withdrawals (penal rate) 1.00% |  |  |  |
 == Cargills Bank == No FD rates found on the page
 -- page title: Error Page
 -- first text: The requested URL was rejected. Please consult with your administrator.
--- first text: Your support ID is cebdf692-7973-4c8c-b786-be7c17ebe92b
+-- first text: Your support ID is 29977d52-58a8-4301-8a3e-0494355b63c6
 -- first text: Error 403 - Forbidden
 -- first text: F5 site: wes-sea
 -- first text: [Go Back]
