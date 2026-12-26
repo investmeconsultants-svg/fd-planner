@@ -633,7 +633,7 @@ function renderPass(){
     const days=Math.max(0,Math.ceil((pass.end-nowMs())/864e5));
     st.textContent="Pass active. Valid until "+pass.exp+" ("+days+" day"+(days===1?"":"s")+" left)."+(/[?&#]owner(=|&|$)/.test(location.search+location.hash)?" [Owner view: "+pass.name+"]":"");
     $("phelp").textContent="";
-    st.classList.toggle("soon",days<=7);if(days<=7)st.textContent+=" Your pass ends soon, so check your subscription.";
+    st.classList.toggle("soon",days<=7);if(days<=7)st.textContent+=pass.sub?" Your pass ends soon, so check your subscription.":" Your pass ends soon.";
   }else{
     st.textContent="Free preview: saved snapshot rates and the top "+FREE_BANKS+" banks.";
     $("phelp").textContent=HELP_TEXT;
@@ -644,7 +644,7 @@ function renderPass(){
   $("buymail").href="mailto:"+CONTACT_EMAIL+"?subject="+encodeURIComponent("2-month pass for the InvestMe Fixed Income Planner")+"&body="+encodeURIComponent(BUY_TEXT);
   $("pout").style.display=on?"":"none";
   $("lost").style.display=on?"none":"";
-  $("pmanage").style.display=(on&&MANAGE_URL)?"":"none";if(MANAGE_URL)$("pmlink").href=MANAGE_URL;
+  $("pmanage").style.display=(on&&MANAGE_URL&&pass.sub)?"":"none";if(MANAGE_URL)$("pmlink").href=MANAGE_URL;
 }
 function endPass(msg){pass=null;save("");initData();lastMsg="Free preview. These are saved snapshot rates, not live.";renderPass();$("pmsg").textContent=msg||"";run()}
 function recheck(){if(pass&&pass.end<nowMs())endPass("Your pass expired on "+pass.exp+". Enter a new code to unlock live rates.")}
@@ -656,7 +656,7 @@ async function trySubCode(code,quiet){
   if(c.ok===false){if(!quiet)$("pmsg").textContent=c.msg;else{save("");$("pmsg").textContent=c.msg}return false}
   if(c.ok===null){if(!quiet)$("pmsg").textContent="Could not reach the pass server. Check your connection and try again.";return false}
   try{localStorage.setItem("fd_pass_exp",c.exp)}catch(e){}
-  pass={name:c.name||"Subscriber",exp:c.exp,end:new Date(c.exp+"T23:59:59").getTime()};save(clean);
+  pass={name:c.name||"Subscriber",exp:c.exp,end:new Date(c.exp+"T23:59:59").getTime(),sub:true};save(clean);
   $("pmsg").textContent="";$("pcode").value="";renderPass();return true;
 }
 async function tryCode(code,quiet){
