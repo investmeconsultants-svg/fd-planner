@@ -771,7 +771,8 @@ function updateDesc(){
   el.innerHTML='<b>'+escH(when)+'</b>'+(pass?'<br>Market rates are updated twice a day.':'')+'<details class="ndrop"><summary>About these rates</summary><p class="note">'+escH(t)+'</p><p class="note">'+escH(KIND==="ut"?DESC_TIP_UT:DESC_TIP)+'</p></details>';
 }
 function escH(t){return String(t).replace(/&/g,"&amp;").replace(/</g,"&lt;")}
-function updTBBox(){const b=$("tbbox");if(!b)return;const p=$("aprof").value;b.style.display=($("a_tb").checked&&!!tbTenor()&&p!=="fdonly"&&p!=="utonly")?"":"none"}
+function updTBBox(){const b=$("tbbox");if(!b)return;const p=$("aprof").value;b.style.display=($("a_tb").checked&&!!tbTenor()&&p!=="fdonly"&&p!=="utonly")?"":"none";
+  const w=$("wfbox"),tr=$("taxrow");if(w){const onlyTB=p==="tbonly"||($("a_tb").checked&&!$("a_bank").checked&&!$("a_fc").checked&&!$("a_ut").checked);w.style.display=onlyTB?"none":"";if(tr)tr.style.display=(onlyTB&&b.style.display==="none")?"none":""}}
 function run(){
   updTBBox();updateDesc();
   if(KIND==="ut"){ /* the plan and recommendations stay on screen: they are built from the bank, finance company, Treasury bill and unit trust data, not from the table below */
