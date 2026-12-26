@@ -319,7 +319,45 @@ h2{font:600 20px/1.2 Newsreader,Georgia,serif;margin:22px 0 8px}
 #chatbubble::after{content:"";position:absolute;right:30px;bottom:-7px;width:12px;height:12px;background:var(--panel);border-right:1px solid var(--line);border-bottom:1px solid var(--line);transform:rotate(45deg)}
 #chatbubble[hidden]{display:none}
 @media print{#chatbubble{display:none!important}}
-</style>
+
+#chatpanel{max-height:min(640px,calc(100vh - 96px))}
+#cq{display:block;max-height:min(300px,44vh);padding:8px 12px 12px;overflow-y:auto}
+#cq.shut{display:none}
+#cq .cqh{font-size:13px;font-weight:600;color:var(--mute);margin:2px 0 6px}
+#cq button.cqb{display:block;width:100%;min-height:46px;margin:0 0 8px;padding:10px 16px;border:1.5px solid var(--fd);border-radius:12px;background:var(--panel);color:var(--fd);font:inherit;font-size:15.5px;font-weight:500;text-align:left;white-space:normal;line-height:1.3}
+#cq button.cqb:hover{background:rgba(15,94,115,.08);filter:none}
+#cq button.cqb.act{background:var(--fd);color:var(--on)}
+#cq button.cqb:disabled{opacity:.55}
+#cq details.cqd{margin:2px 0 8px}
+#cq details.cqd>summary{cursor:pointer;list-style:none;padding:12px 4px;font-size:15px;font-weight:600;color:var(--fd);border-top:1px solid var(--line)}
+#cq details.cqd>summary::-webkit-details-marker{display:none}
+#cq details.cqd>summary::after{content:"\25BE";float:right;font-size:16px}
+#cq details.cqd[open]>summary::after{content:"\25B4"}
+#cq details.cqd[open]>summary{margin-bottom:8px}
+#cqtoggle{flex:none;margin:8px 12px;padding:12px 16px;border:1.5px solid var(--fd);border-radius:12px;background:var(--panel);color:var(--fd);font:inherit;font-size:15.5px;font-weight:600;cursor:pointer}
+#cqtoggle[hidden]{display:none}
+@media(max-width:640px){#chatpanel{right:8px;bottom:70px;width:calc(100vw - 16px)}}
+
+#cform{flex:none;display:flex;gap:8px;padding:8px 12px 4px;border-top:1px solid var(--line)}
+#cform input{flex:1;min-width:0;height:46px;box-sizing:border-box;padding:0 14px;border:1.5px solid var(--line);border-radius:12px;background:var(--panel);color:var(--ink);font:inherit;font-size:16px}
+#cform input:focus{outline:2px solid var(--fd);outline-offset:1px}
+#cform button{flex:none;height:46px;padding:0 20px;border:0;border-radius:12px;background:var(--fd);color:var(--on);font:inherit;font-size:15.5px;font-weight:600;cursor:pointer}
+#cform button:disabled,#cform input:disabled{opacity:.55}
+
+.chead{background:var(--panel);color:#18191d;border-bottom:1px solid var(--line)}
+.chead .ct b{font-weight:800;font-size:16px}
+.chead .ct b .lr{color:#c30101}
+.chead .ct b .ld{color:#002f33}
+.chead .ct small{color:#5b6a6c;opacity:1}
+#cclose{color:#18191d}
+.cav,.cav.big{background:#fff;border:1.5px solid #e6d9d9;font-weight:800;letter-spacing:0}
+.cav i{font-style:normal;font-family:Figtree,system-ui,sans-serif}
+.cav i{color:#c30101}
+
+.cwab{display:inline-block;margin-top:6px;padding:10px 16px;border-radius:999px;background:#128c4a;color:#fff;font-weight:700;font-size:15px;text-decoration:none;align-self:flex-start}
+.cwab:hover{background:#0f7a40}
+.cwa{color:#128c4a;font-weight:700;white-space:nowrap}
+.bub.typed::after{content:'\2588';font-size:.7em;margin-left:2px;color:#9ab;animation:cblink .7s steps(1) infinite}@keyframes cblink{50%{opacity:0}}</style>
 </head>
 <body>
 <main>
@@ -455,10 +493,11 @@ h2{font:600 20px/1.2 Newsreader,Georgia,serif;margin:22px 0 8px}
 <button id="chatfab" type="button" aria-expanded="false" aria-controls="chatpanel"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12a8 8 0 0 1-11.6 7.1L4 20l1-4.6A8 8 0 1 1 21 12z"/></svg><span>Ask a question</span></button>
 <div id="chatbubble" role="status" hidden>Have a question about the planner or your plan? <b>Ask here.</b></div>
 <div id="chatpanel" role="dialog" aria-label="Ask about your plan" hidden>
-<div class="chead"><span class="cav big" aria-hidden="true">IM</span><div class="ct"><b>InvestMe Assistant</b><small><i class="dot"></i>Automated. Answers from your plan</small></div><button type="button" id="cclose" aria-label="Close chat">×</button></div>
+<div class="chead"><span class="cav big" aria-hidden="true"><i>I</i><i>M</i></span><div class="ct"><b><span class="lr">InvestMe</span> <span class="ld">Assistant</span></b><small><i class="dot"></i>Automated. Answers from your plan</small></div><button type="button" id="cclose" aria-label="Close chat">×</button></div>
 <div id="cmsg" role="log" aria-live="polite"></div>
 <div id="cq"></div>
-<p class="cnote">Tap a question to get an answer. Not personal advice.</p>
+<form id="cform" autocomplete="off"><input id="cin" type="text" maxlength="200" placeholder="Or type your question" aria-label="Type your question"><button type="submit" id="csend">Send</button></form>
+<p class="cnote">Tap a question or type your own. Answers come from the planner only and are not personal advice. Nothing you type is sent or stored. <a id="cwa" class="cwa" href="https://wa.me/447341024166?text=Hello%20InvestMe%20Consultants%2C%20I%20have%20a%20question%20about%20the%20planner." target="_blank" rel="noopener">Need a person? Chat on WhatsApp</a></p>
 </div>
 <script>
 const INSURED=1100000;
@@ -1046,6 +1085,7 @@ const CHAT_Q=[
 const TB_MIN_INFO={"BOC":"Rs. 10,000 face value","HNB Securities":"Rs. 250,000","CAL":"Rs. 500,000","Commercial Bank":"the yield depends on the amount, with different yields below Rs. 100,000, from Rs. 100,000 up to Rs. 1,000,000, and Rs. 1,000,000 and above","DFCC":"Rs. 5,000,000 at the primary auction, in multiples of Rs. 1,000,000"};
 function rs(n){return "Rs. "+f0(n)}
 function chatAnswer(k){
+  if(k==="pass")return HELP_TEXT+" It renews every 2 months until you cancel, which you can do at any time.";
   const A=window._A;
   if(!A)return"There is no allocation to explain yet. Check the amount and tenure, and that rates are loaded.";
   const L=A.p.lines,tot=A.sum,by=kd=>L.filter(l=>l.it.kind===kd),sm=a=>a.reduce((x,l)=>x+l.amt,0);
@@ -1099,7 +1139,7 @@ const REDUCE=window.matchMedia&&matchMedia("(prefers-reduced-motion: reduce)").m
 function hhmm(){return new Date().toLocaleTimeString([],{hour:"2-digit",minute:"2-digit"})}
 function chatRow(kind,text){
   const r=document.createElement("div");r.className="mrow "+kind;
-  if(kind==="bot"){const a=document.createElement("span");a.className="cav";a.textContent="IM";a.setAttribute("aria-hidden","true");r.appendChild(a)}
+  if(kind==="bot"){const a=document.createElement("span");a.className="cav";a.innerHTML="<i>I</i><i>M</i>";a.setAttribute("aria-hidden","true");r.appendChild(a)}
   const mb=document.createElement("div");mb.className="mb";
   const b=document.createElement("div");b.className="bub";if(text!=null)b.textContent=text;mb.appendChild(b);
   if(text!=null){const t=document.createElement("span");t.className="mt";t.textContent=hhmm();mb.appendChild(t)}
@@ -1108,7 +1148,7 @@ function chatRow(kind,text){
   box.scrollTop=box.scrollHeight;return r;
 }
 function chatLock(on){chatBusy=on;document.querySelectorAll("#cq button").forEach(x=>x.disabled=on)}
-const HELP_TEXT_CHAT="I can help with questions about your plan, such as why it is split this way, what happens if you need money early, insurance, tax, Treasury bill minimums, finance companies, unit trusts and how fresh the rates are. You can also say “banks only”, “lower the risk” or “keep 20% short”. Tap a question below.";
+const HELP_TEXT_CHAT="I could not find an answer to that one. I can help with questions about your plan, such as why it is split this way, what happens if you need money early, insurance, tax, Treasury bill minimums, finance companies, unit trusts, how fresh the rates are, and the pass. You can also say \u201cbanks only\u201d, \u201clower the risk\u201d or \u201ckeep 20% short\u201d. I can only answer from the planner, so for anything else tap the button below and we will continue on WhatsApp.";
 function chatReply(label,k){
   if(chatBusy)return;
   chatLock(true);
@@ -1117,18 +1157,27 @@ function chatReply(label,k){
   const typing=chatRow("bot",null);
   const tb=typing.querySelector(".bub");tb.classList.add("typing");tb.innerHTML="<i></i><i></i><i></i>";tb.setAttribute("aria-label","Typing");
   $("cmsg").scrollTop=$("cmsg").scrollHeight;
-  const pre=!k?HELP_TEXT_CHAT:(q.act?null:chatAnswer(k));
-  const delay=REDUCE?0:Math.min(1500,650+(pre?pre.length*3:300));
+  const pre=!k?HELP_TEXT_CHAT:(q&&q.act?null:chatAnswer(k));
+  const delay=REDUCE?0:900;
   setTimeout(()=>{
     const text=pre!=null?pre:chatAct(k);
-    typing.remove();chatRow("bot",text);
-    chatLock(false);
+    typing.remove();const _r=chatRow("bot","");
+    const _bub=_r.querySelector(".bub"),_mt=_r.querySelector(".mt");if(_mt)_mt.style.visibility="hidden";
+    const _fin=()=>{_bub.textContent=text;if(_mt)_mt.style.visibility="";if(!k){const a=document.createElement("a");a.className="cwab";a.target="_blank";a.rel="noopener";a.href="https://wa.me/447341024166?text="+encodeURIComponent("Hello InvestMe Consultants, I have a question about the planner: "+label);a.textContent="Continue on WhatsApp";_r.querySelector(".mb").insertBefore(a,_r.querySelector(".mt"));$("cmsg").scrollTop=$("cmsg").scrollHeight}chatLock(false);$("cmsg").scrollTop=$("cmsg").scrollHeight};
+    if(REDUCE){_fin();return}
+    let _i=0;const _step=Math.max(2,Math.ceil(text.length/150));
+    _bub.classList.add("typed");
+    const _tick=()=>{_i+=_step;if(_i>=text.length){_bub.classList.remove("typed");_fin();return}_bub.textContent=text.slice(0,_i);$("cmsg").scrollTop=$("cmsg").scrollHeight;setTimeout(_tick,22)};
+    _tick();
   },delay);
 }
 function chatAsk(k){chatReply(CHAT_Q.find(x=>x.k===k).q,k)}
 function chatMatch(t){
   t=t.toLowerCase();
   const has=(...w)=>w.some(x=>t.includes(x));
+  if(has("cancel","unsubscribe","refund","stop my pass","stop the pass"))return"cancel";
+  if(has("confirm","verify","branch","call the bank","check with the bank"))return"confirm";
+  if(has("pass","subscri","price","cost","how much is","renew","pay for"))return"pass";
   if(has("minimum","smallest","least amount","min amount")&&has("bill","tbill","treasury"))return"tbmin";
   if(has("banks only","only bank","only banks"))return"banks";
   if(has("everything","all products","use all"))return"all";
@@ -1151,9 +1200,20 @@ $("chatfab").onclick=()=>{$("chatpanel").hidden?openChat():closeChat()};
 $("cclose").onclick=()=>{closeChat();$("chatfab").focus()};
 document.addEventListener("keydown",e=>{if(e.key==="Escape"&&!$("chatpanel").hidden){closeChat();$("chatfab").focus()}});
 function buildChat(){
-  chatRow("bot","Hi! I can explain your plan. Tap a question below.");
+  chatRow("bot","Hi! I can explain your plan. Pick a question below.");
   const c=$("cq");c.innerHTML="";
-  CHAT_Q.forEach(x=>{const b=document.createElement("button");b.type="button";b.textContent=x.q;if(x.act)b.className="act";b.onclick=()=>chatAsk(x.k);c.appendChild(b)});
+  const tg=document.createElement("button");tg.type="button";tg.id="cqtoggle";tg.hidden=true;tg.textContent="Ask another question";
+  c.parentNode.insertBefore(tg,c);
+  tg.onclick=()=>{c.classList.remove("shut");tg.hidden=true;c.scrollTop=0};
+  const mk=x=>{const b=document.createElement("button");b.type="button";b.className="cqb"+(x.act?" act":"");b.textContent=x.q;b.onclick=()=>{chatAsk(x.k);c.classList.add("shut");tg.hidden=false};return b};
+  const byK=k=>CHAT_Q.find(x=>x.k===k);
+  const common=["why","early","ins","tax"],plan=CHAT_Q.filter(x=>x.act).map(x=>x.k),more=CHAT_Q.filter(x=>!x.act&&common.indexOf(x.k)<0).map(x=>x.k);
+  const h=document.createElement("div");h.className="cqh";h.textContent="Common questions";c.appendChild(h);
+  common.forEach(k=>c.appendChild(mk(byK(k))));
+  [["More questions",more],["Change my plan",plan]].forEach(g=>{
+    const d=document.createElement("details");d.className="cqd";const s=document.createElement("summary");s.textContent=g[0];d.appendChild(s);
+    g[1].forEach(k=>d.appendChild(mk(byK(k))));c.appendChild(d);
+  });
 }
 function renderRank(amt,t,pt,wf,tb,rows,risk){
   const items=[];
@@ -1551,6 +1611,21 @@ if("serviceWorker" in navigator&&location.protocol.indexOf("http")===0)navigator
   function hide(){b.hidden=true;try{localStorage.setItem("im_chat_hint","1")}catch(e){}}
   f.addEventListener("click",hide);
   if(!seen){setTimeout(function(){var p=document.getElementById("chatpanel");if(p&&p.hidden){b.hidden=false;setTimeout(hide,9000)}},3500)}
+})();
+</script>
+<script>
+(function(){
+  var f=document.getElementById("cform");if(!f)return;
+  f.addEventListener("submit",function(e){
+    e.preventDefault();
+    var i=document.getElementById("cin"),v=i.value.trim();if(!v||chatBusy)return;
+    i.value="";
+    var k=chatMatch(v);
+    chatReply(v.slice(0,200),k);
+    var q=document.getElementById("cq"),tg=document.getElementById("cqtoggle");
+    if(q)q.classList.add("shut");if(tg)tg.hidden=false;
+  });
+  var old=chatLock;chatLock=function(on){old(on);document.getElementById("cin").disabled=on;document.getElementById("csend").disabled=on;if(!on){var i=document.getElementById("cin");if(i&&document.activeElement===document.body){}}};
 })();
 </script>
 </body>
