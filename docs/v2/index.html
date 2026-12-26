@@ -394,8 +394,6 @@ header.site{margin:0 0 16px}
 .pstat{font:600 18px/1.25 Newsreader,Georgia,serif;margin:0 0 4px}
 #pstat::before{content:"";display:inline-block;width:9px;height:9px;border-radius:50%;background:var(--red);margin-right:8px;vertical-align:1px}
 #pstat.on::before{background:var(--ok)}
-#buysub,#buysub:hover{background:var(--red);border-color:var(--red)}
-#buysub:hover{background:var(--red2);border-color:var(--red2)}
 #lost{text-align:left!important}
 .btn{border-radius:10px;padding:11px 16px;transition:filter .15s,transform .15s}
 .btn:hover{filter:brightness(1.08)}
@@ -464,7 +462,8 @@ table.rt th,table.lv th{text-transform:none}
 <button class="btn" id="pgo" type="button">Unlock</button>
 </div>
 <div class="buy" id="buy">
-<a class="btn" id="buysub" href="#" style="display:none">Subscribe by card (renews every 2 months)</a>
+<a class="btn" id="buysub" href="#" style="display:none">Subscribe</a>
+<p class="hint" id="buynote" style="display:none;margin:0">Pay by card. The pass renews every 2 months until you cancel.</p>
 <a class="btn ghost" id="buymail" href="#">Or email us</a>
 </div>
 <p class="hint" id="pmsg" role="status"></p>
@@ -691,7 +690,7 @@ function renderPass(){
   }
   $("prow").style.display=on?"none":"flex";
   $("buy").style.display=on?"none":"flex";
-  $("buysub").style.display=(!on&&SUBSCRIBE_URL)?"":"none";if(SUBSCRIBE_URL)$("buysub").href=SUBSCRIBE_URL;
+  $("buysub").style.display=(!on&&SUBSCRIBE_URL)?"":"none";$("buynote").style.display=$("buysub").style.display;if(SUBSCRIBE_URL)$("buysub").href=SUBSCRIBE_URL;
   $("buymail").href="mailto:"+CONTACT_EMAIL+"?subject="+encodeURIComponent("2-month pass for the InvestMe Fixed Income Planner")+"&body="+encodeURIComponent(BUY_TEXT);
   $("pout").style.display=on?"":"none";
   $("lost").style.display=on?"none":"";
