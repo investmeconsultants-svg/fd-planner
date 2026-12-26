@@ -262,6 +262,8 @@ h2{font:600 20px/1.2 Newsreader,Georgia,serif;margin:22px 0 8px}
 #myfds .fdform label{line-height:1.3;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 #myfds .fdform .sp{visibility:hidden}
 @media (min-width:1020px){#myfds .fdform{grid-template-columns:152px minmax(120px,1fr) 130px 100px 150px 150px 72px;gap:10px 8px}#myfds .fdform.ut{grid-template-columns:152px minmax(120px,1fr) 130px 150px 130px 150px 72px}}
+@media (min-width:1020px) and (max-width:1059px){#myfds .fdform.tb{grid-template-columns:repeat(auto-fit,minmax(160px,1fr))}}
+@media (min-width:1060px){#myfds .fdform.tb{grid-template-columns:110px minmax(100px,1fr) 120px 120px 100px 150px 150px 64px}}
 #myfds .fdsum{display:flex;flex-wrap:wrap;gap:6px 36px;margin:16px 0 6px;padding:14px 16px;border-radius:10px;background:var(--fd);color:var(--on)}
 #myfds .fdsum div span{display:block;font-size:13px;opacity:.85}
 #myfds .fdsum div b{font:600 22px/1.2 Newsreader,Georgia,serif}
@@ -382,16 +384,19 @@ h2{font:600 20px/1.2 Newsreader,Georgia,serif;margin:22px 0 8px}
 <div class="toprow"><h2 class="top" style="font-size:20px">My investments</h2></div>
 <p class="hint">Keep track of your fixed deposits, Treasury bills and unit trusts and get a calendar reminder before each one matures. Your entries are saved only on this device. We do not receive or store them.</p>
 <form class="fdform" id="fdform" autocomplete="off">
-<div><label for="fdtype">Type</label><select id="fdtype"><option value="fd">Fixed deposit</option><option value="tb">T-bill: amount paid</option><option value="tbf">T-bill: face value</option><option value="ut">Unit trust</option></select></div>
+<div><label for="fdtype">Type</label><select id="fdtype"><option value="fd">Fixed deposit</option><option value="tb">T-bill</option><option value="ut">Unit trust</option></select></div>
 <div><label for="fdbank">Bank or company</label><input id="fdbank" type="text" maxlength="60" placeholder="Bank name" required></div>
 <div><label for="fdamt" id="fdamtl">Amount (LKR)</label><input id="fdamt" type="text" inputmode="numeric" placeholder="1,000,000" required></div>
+<div id="fdfacew" hidden><label for="fdface">Face value (LKR)</label><input id="fdface" type="text" inputmode="numeric" placeholder="At maturity"></div>
 <div id="fdratew"><label for="fdrate" id="fdratel">Rate (% p.a.)</label><input id="fdrate" type="number" step="0.01" min="0" max="40" placeholder="9.50" required></div>
-<div><label for="fdstart">Start date</label><input id="fdstart" type="date" required></div>
+<div><label for="fdstart" id="fdstartl">Start date</label><input id="fdstart" type="date" required></div>
 <div id="fdvalw" hidden><label for="fdval">Value (LKR)</label><input id="fdval" type="text" inputmode="numeric" placeholder="Optional"></div>
 <div><label for="fdend" id="fdendl">Maturity date</label><input id="fdend" type="date" required></div>
-<div><label class="sp" aria-hidden="true">Add</label><button class="btn" type="submit">Add</button></div>
+<div><label class="sp" aria-hidden="true">Add</label><button class="btn" type="submit" id="fdsubmit">Add</button></div>
 </form>
+<p class="hint" id="fdtbhint" hidden>Treasury bill: enter the amount paid or the face value, plus the yield and the dates. The other box fills in by itself.</p>
 <p class="hint" id="fdmsg" role="status"></p>
+<button type="button" class="linkbtn" id="fdcancel" hidden>Cancel editing</button>
 <div id="fdout"></div>
 <div class="fdtools">
 <button type="button" class="btn ghost" id="fdall" style="display:none">Add all to calendar</button>
@@ -1311,7 +1316,7 @@ if("serviceWorker" in navigator&&location.protocol.indexOf("http")===0)navigator
 <script>
 (function(){
   var KEY="im_fds_v1", NEEDS_PASS=false;
-  var mem=[],editing=null;
+  var mem=[],editing=null,editId=null;
   var $=function(id){return document.getElementById(id)};
   function load(){try{var s=localStorage.getItem(KEY);return s?JSON.parse(s):mem}catch(e){return mem}}
   function store(a){mem=a;try{localStorage.setItem(KEY,JSON.stringify(a))}catch(e){}}
@@ -1328,7 +1333,7 @@ if("serviceWorker" in navigator&&location.protocol.indexOf("http")===0)navigator
     var td=today(),s=pd(x.start);
     if(x.type==="ut"){var v=x.val>0?x.val:null;return{ut:1,held:days(s,td),val:v,gain:v==null?null:v-x.amt,gp:v==null?null:(v-x.amt)/x.amt*100,left:x.end?days(td,pd(x.end)):null,net:0}}
     var e=pd(x.end),tot=Math.max(1,days(s,e)),el=Math.min(tot,Math.max(0,days(s,td)));
-    var tb=x.type==="tb",gross=x.amt*x.rate/100*tot/(tb?364:365),k=1-(tb?whtT():wht())/100,net=gross*k;
+    var tb=x.type==="tb",gross=(tb&&x.face>x.amt)?x.face-x.amt:x.amt*x.rate/100*tot/(tb?364:365),k=1-(tb?whtT():wht())/100,net=gross*k;
     return{tot:tot,left:days(td,e),el:el,net:net,gross:gross,wa:gross-net,wp:(tb?whtT():wht()),sofar:net*el/tot,mat:x.amt+net,pct:100*el/tot};
   }
   function msg(t,bad){var m=$("fdmsg");m.textContent=t||"";m.style.color=bad?"var(--warn)":""}
@@ -1348,7 +1353,7 @@ if("serviceWorker" in navigator&&location.protocol.indexOf("http")===0)navigator
         var up=(editing===x.id);
         h+='<div class="fdrow"><div class="fdtop"><b>'+esc(x.bank)+' <small style="font-weight:500;color:var(--mute)">Unit trust</small></b><span>'+(c.left==null?"No review date":c.left<0?"Review date passed":c.left===0?"Review today":c.left+" day"+(c.left===1?"":"s")+" to review")+'</span></div>'
         +'<div class="fdgrid"><div><span>Amount invested</span>LKR '+f0(x.amt)+'</div><div><span>Started</span>'+esc(fmtD(x.start))+'</div><div><span>Held for</span>'+c.held+' day'+(c.held===1?"":"s")+'</div><div><span>Current value</span>'+(c.val==null?"Not entered":"LKR "+f0(c.val))+'</div><div><span>Gain or loss so far</span>'+(c.gain==null?"-":(c.gain>=0?"+":"-")+"LKR "+f0(Math.abs(c.gain))+" ("+(c.gp>=0?"+":"")+c.gp.toFixed(1)+"%)")+'</div></div>'
-        +(up?'<div class="fdact"><input type="text" inputmode="numeric" id="fdnv" placeholder="Current value (LKR)" style="max-width:200px" aria-label="Current value"><button type="button" class="linkbtn" data-sv="'+x.id+'">Save</button><button type="button" class="linkbtn" data-cx="1">Cancel</button></div>':'<div class="fdact"><button type="button" class="linkbtn" data-upd="'+x.id+'">Update value</button>'+(c.left!=null&&c.left>=0?'<button type="button" class="linkbtn" data-ics="'+x.id+'">Remind me</button>':'')+'<button type="button" class="linkbtn" data-rates="1">See today&rsquo;s rates</button><button type="button" class="linkbtn" data-del="'+x.id+'">Remove</button></div>')
+        +(up?'<div class="fdact"><input type="text" inputmode="numeric" id="fdnv" placeholder="Current value (LKR)" style="max-width:200px" aria-label="Current value"><button type="button" class="linkbtn" data-sv="'+x.id+'">Save</button><button type="button" class="linkbtn" data-cx="1">Cancel</button></div>':'<div class="fdact"><button type="button" class="linkbtn" data-upd="'+x.id+'">Update value</button>'+(c.left!=null&&c.left>=0?'<button type="button" class="linkbtn" data-ics="'+x.id+'">Remind me</button>':'')+'<button type="button" class="linkbtn" data-rates="1">See today&rsquo;s rates</button><button type="button" class="linkbtn" data-edit="'+x.id+'">Edit</button><button type="button" class="linkbtn" data-del="'+x.id+'">Remove</button></div>')
         +'</div>';return;
       }
       var st=c.left<0?"Matured":c.left===0?"Matures today":c.left+" day"+(c.left===1?"":"s")+" left";
@@ -1357,7 +1362,7 @@ if("serviceWorker" in navigator&&location.protocol.indexOf("http")===0)navigator
       +'<div class="fdbar" aria-hidden="true"><i style="width:'+c.pct.toFixed(1)+'%"></i></div>'
       +'<div class="fdact">'+(c.left>=0?'<button type="button" class="linkbtn" data-ics="'+x.id+'">Remind me</button>':'')
       +(c.left<=30?'<button type="button" class="linkbtn" data-rates="1">See today&rsquo;s rates</button>':'')
-      +'<button type="button" class="linkbtn" data-del="'+x.id+'">Remove</button></div></div>';
+      +'<button type="button" class="linkbtn" data-edit="'+x.id+'">Edit</button><button type="button" class="linkbtn" data-del="'+x.id+'">Remove</button></div></div>';
     });
     out.innerHTML=h;
   }
@@ -1398,21 +1403,58 @@ if("serviceWorker" in navigator&&location.protocol.indexOf("http")===0)navigator
   var amt=$("fdamt");
   amt.addEventListener("input",function(){var d=amt.value.replace(/[^\d]/g,"");amt.value=d?(+d).toLocaleString("en-LK"):""});
   $("fdval").addEventListener("input",function(){var d=this.value.replace(/[^\d]/g,"");this.value=d?(+d).toLocaleString("en-LK"):""});
+  $("fdface").addEventListener("input",function(){var d=this.value.replace(/[^\d]/g,"");this.value=d?(+d).toLocaleString("en-LK"):""});
   $("fdstart").value=iso(today());
-  function sw(){var ty=$("fdtype").value,tb=ty==="tb"||ty==="tbf",ut=ty==="ut";$("fdform").classList.toggle("ut",ut);$("fdratew").hidden=ut;$("fdvalw").hidden=!ut;$("fdrate").required=!ut;$("fdend").required=!ut;$("fdendl").textContent=ut?"Review date":"Maturity date";$("fdratel").textContent=tb?"Yield (% p.a.)":"Rate (% p.a.)";$("fdbank").placeholder=ut?"Fund name":tb?"Bank or dealer":"Bank name";$("fdamtl").textContent=ut?"Invested (LKR)":ty==="tbf"?"Face value (LKR)":tb?"Amount paid (LKR)":"Amount (LKR)"}
+  function sw(){var ty=$("fdtype").value,tb=ty==="tb",ut=ty==="ut";$("fdform").classList.toggle("ut",ut);$("fdform").classList.toggle("tb",tb);$("fdratew").hidden=ut;$("fdvalw").hidden=!ut;$("fdfacew").hidden=!tb;$("fdtbhint").hidden=!tb;$("fdamt").required=!tb;$("fdrate").required=!(ut||tb);$("fdend").required=!ut;$("fdendl").textContent=ut?"Review date":"Maturity date";$("fdstartl").textContent=tb?"Settlement date":"Start date";$("fdratel").textContent=tb?"Yield (% p.a.)":"Rate (% p.a.)";$("fdbank").placeholder=ut?"Fund name":"Bank name";$("fdamt").placeholder=tb?"Settlement":"1,000,000";$("fdamtl").textContent=ut?"Invested (LKR)":tb?"Paid (LKR)":"Amount (LKR)"}
+  var src="amt";
+  function cvt(){
+    if($("fdtype").value!=="tb")return;
+    var a=+amt.value.replace(/[^\d]/g,""),f=+$("fdface").value.replace(/[^\d]/g,"");
+    if(src==="amt"&&!a){$("fdface").value="";return}
+    if(src==="face"&&!f){amt.value="";return}
+    var r=parseFloat($("fdrate").value),s=$("fdstart").value,en=$("fdend").value;
+    if(!(r>0)||!s||!en||pd(en)<=pd(s))return;
+    var dd=days(pd(s),pd(en)),pc=Math.round(100/(1+r/100*dd/364)*1e4)/1e4;
+    if(src==="amt")$("fdface").value=Math.round(a*100/pc).toLocaleString("en-LK");
+    else amt.value=Math.round(f/100*pc).toLocaleString("en-LK");
+  }
+  amt.addEventListener("input",function(){src="amt";cvt()});
+  $("fdface").addEventListener("input",function(){src="face";cvt()});
+  ["fdrate","fdstart","fdend"].forEach(function(id){$(id).addEventListener("input",cvt);$(id).addEventListener("change",cvt)});
+  function startEdit(id){
+    var x=load().filter(function(y){return y.id===id})[0];if(!x)return;
+    editId=id;var ty=x.type==="tb"?"tb":x.type==="ut"?"ut":"fd";
+    $("fdtype").value=ty;sw();$("fdbank").value=x.bank;amt.value=Math.round(x.amt).toLocaleString("en-LK");
+    $("fdface").value=ty==="tb"?Math.round(x.face||x.amt+calc(x).gross).toLocaleString("en-LK"):"";
+    $("fdrate").value=ty==="ut"?"":(+x.rate).toFixed(2);$("fdstart").value=x.start;$("fdend").value=x.end||"";
+    $("fdval").value=ty==="ut"&&x.val?Math.round(x.val).toLocaleString("en-LK"):"";
+    src="amt";$("fdsubmit").textContent="Save changes";$("fdcancel").hidden=false;
+    msg("Editing "+x.bank+". Change what you need and click Save changes.");
+    $("fdform").scrollIntoView({behavior:"smooth",block:"center"});$("fdbank").focus();
+  }
+  $("fdcancel").addEventListener("click",function(){editId=null;$("fdform").reset();sw();$("fdstart").value=iso(today());$("fdsubmit").textContent="Add";$("fdcancel").hidden=true;msg("")});
   $("fdtype").addEventListener("change",sw);
   $("fdform").addEventListener("submit",function(e){
     e.preventDefault();
-    var ty=$("fdtype").value,bank=$("fdbank").value.trim(),a=+amt.value.replace(/[^\d]/g,""),r=parseFloat($("fdrate").value),s=$("fdstart").value,en=$("fdend").value,vv=+$("fdval").value.replace(/[^\d]/g,"");
+    var ty=$("fdtype").value,bank=$("fdbank").value.trim(),a=+amt.value.replace(/[^\d]/g,""),face=+$("fdface").value.replace(/[^\d]/g,""),r=parseFloat($("fdrate").value),s=$("fdstart").value,en=$("fdend").value,vv=+$("fdval").value.replace(/[^\d]/g,""),pm="";
     if(ty==="ut"){r=0;if(!bank||!a||!s){msg("Fill in the fund name, amount and start date.",1);return}}
+    else if(ty==="tb"){if(!bank||!(a||face)||!s||!en){msg("Fill in the bank, the amount paid or the face value, and both dates.",1);return}}
     else if(!bank||!a||isNaN(r)||!s||!en){msg("Fill in every box.",1);return}
-    if(r<0||r>40){msg("Check the rate. It should be between 0 and 40.",1);return}
     if(en&&pd(en)<=pd(s)){msg(ty==="ut"?"The review date must be after the start date.":"The maturity date must be after the start date.",1);return}
-    var pm="";
-    if(ty==="tbf"){var dd=days(pd(s),pd(en)),face=a;a=Math.round(face/(1+r/100*dd/364));ty="tb";pm=" Amount to pay worked out as LKR "+f0(a)+" for a face value of LKR "+f0(face)+"."}
-    var l=load().slice();
-    l.push({id:Date.now().toString(36)+Math.random().toString(36).slice(2,6),bank:bank,amt:a,rate:r,start:s,end:en,type:ty,val:ty==="ut"&&vv>0?vv:null});
-    store(l);$("fdform").reset();sw();$("fdstart").value=iso(today());msg("Added."+pm+" Tap Remind me to put the maturity date in your calendar.");render();
+    var fv=0;
+    if(ty==="tb"){
+      var dd=days(pd(s),pd(en)),pr=function(y){return Math.round(100/(1+y/100*dd/364)*1e4)/1e4};
+      if(a&&face){if(face<=a){msg("The face value must be higher than the amount paid.",1);return}fv=face;r=(face/a-1)*364/dd*100;pm=" Yield worked out as "+r.toFixed(2)+"% (price "+(a/face*100).toFixed(4)+" per 100)."}
+      else{if(isNaN(r)||r<=0){msg("Enter the yield, or enter both the amount paid and the face value.",1);return}
+        var pc=pr(r);
+        if(a){fv=Math.round(a*100/pc);pm=" Face value worked out as LKR "+f0(fv)+" (price "+pc.toFixed(4)+" per 100)."}
+        else{fv=face;a=Math.round(face/100*pc*100)/100;pm=" Amount paid worked out as LKR "+f0(a)+" (price "+pc.toFixed(4)+" per 100)."}}
+    }
+    if(r<0||r>40){msg("Check the rate or amounts. The yearly rate should be between 0 and 40.",1);return}
+    var l=load().slice(),ent={id:Date.now().toString(36)+Math.random().toString(36).slice(2,6),bank:bank,amt:a,rate:r,start:s,end:en,type:ty,val:ty==="ut"&&vv>0?vv:null,face:ty==="tb"&&fv>0?fv:undefined};
+    if(editId){var k=-1;l.forEach(function(y,n){if(y.id===editId)k=n});if(k>=0){ent.id=editId;l[k]=ent}else l.push(ent)}else l.push(ent);
+    var was=editId;editId=null;$("fdsubmit").textContent="Add";$("fdcancel").hidden=true;
+    store(l);$("fdform").reset();sw();$("fdstart").value=iso(today());msg(was?"Saved changes."+pm+" If you added a reminder to your calendar before, tap Remind me again to update it.":"Added."+pm+" Tap Remind me to put the maturity date in your calendar.");render();
   });
   $("fdout").addEventListener("click",function(e){
     var t=e.target.closest("button");if(!t)return;
@@ -1421,6 +1463,7 @@ if("serviceWorker" in navigator&&location.protocol.indexOf("http")===0)navigator
     else if(t.dataset.upd){editing=t.dataset.upd;render();var f=$("fdnv");if(f){f.addEventListener("input",function(){var d=f.value.replace(/[^\d]/g,"");f.value=d?(+d).toLocaleString("en-LK"):""});f.focus()}}
     else if(t.dataset.cx){editing=null;render()}
     else if(t.dataset.sv){var nv=+($("fdnv").value||"").replace(/[^\d]/g,"");var l2=load().map(function(y){if(y.id===t.dataset.sv)y.val=nv>0?nv:null;return y});store(l2);editing=null;msg("Value updated.");render()}
+    else if(t.dataset.edit){startEdit(t.dataset.edit)}
     else if(t.dataset.rates){var r=$("liverates");if(r)r.scrollIntoView({behavior:"smooth",block:"start"})}
   });
   $("fdall").addEventListener("click",function(){
@@ -1437,7 +1480,7 @@ if("serviceWorker" in navigator&&location.protocol.indexOf("http")===0)navigator
         var j=JSON.parse(rd.result),inc=(j.fds||j),have=load().slice(),ids={},ok=0;have.forEach(function(x){ids[x.id]=1});
         inc.forEach(function(x){
           var D8=/^\d{4}-\d\d-\d\d$/,uu=x&&x.type==="ut";
-          if(x&&x.id&&x.bank&&x.amt>0&&D8.test(x.start)&&(uu?(!x.end||D8.test(x.end)):(isFinite(x.rate)&&D8.test(x.end)))&&!ids[x.id]){have.push({id:String(x.id).slice(0,40),bank:String(x.bank).slice(0,60),amt:+x.amt,rate:uu?0:+x.rate,start:x.start,end:x.end||"",type:uu?"ut":x.type==="tb"?"tb":"fd",val:uu&&x.val>0?+x.val:null});ok++}
+          if(x&&x.id&&x.bank&&x.amt>0&&D8.test(x.start)&&(uu?(!x.end||D8.test(x.end)):(isFinite(x.rate)&&D8.test(x.end)))&&!ids[x.id]){have.push({id:String(x.id).slice(0,40),bank:String(x.bank).slice(0,60),amt:+x.amt,rate:uu?0:+x.rate,start:x.start,end:x.end||"",type:uu?"ut":x.type==="tb"?"tb":"fd",val:uu&&x.val>0?+x.val:null,face:x.type==="tb"&&x.face>0?+x.face:undefined});ok++}
         });
         store(have);msg(ok?"Loaded "+ok+" FD"+(ok===1?"":"s")+".":"Nothing new to load.");render();
       }catch(err){msg("That file could not be read.",1)}
