@@ -286,6 +286,26 @@ h2{font:600 20px/1.2 Newsreader,Georgia,serif;margin:22px 0 8px}
 #myfds .fdnote{margin:12px 0 0;padding:10px 12px;border-radius:8px;background:rgba(15,94,115,.08);font-size:14px}
 #myfds .fdempty{color:var(--mute);margin:14px 0 0}
 #myfds .fdtools{display:flex;flex-wrap:wrap;gap:8px 16px;margin-top:16px;align-items:center}
+
+/* Interest clock, rate radar, rate watch */
+#myfds .fdclk{margin:16px 0 0;padding:14px 16px;border-radius:10px;border:1px solid var(--line);border-left:5px solid var(--ok);background:var(--panel)}
+#myfds .fdclk .fdclkl{display:block;font-size:13px;color:var(--mute);margin-bottom:6px}
+#myfds .fdclkv{display:flex;flex-wrap:wrap;gap:4px 40px}
+#myfds .fdclkv small{display:block;font-size:12.5px;color:var(--mute)}
+#myfds .fdclkv b{font:600 26px/1.2 Newsreader,Georgia,serif;color:var(--ok);font-variant-numeric:tabular-nums}
+#myfds .fdclk+.fdsum{margin-top:10px}
+#radar .rctl{display:flex;flex-wrap:wrap;gap:8px 12px;align-items:center;margin:8px 0}
+#radar select,#radar input{height:40px;box-sizing:border-box}
+#radar select{width:auto;min-width:130px}
+#radar svg{display:block;margin-top:6px;max-width:100%}
+#radar .rleg{display:flex;flex-wrap:wrap;gap:4px 18px;font-size:13px;color:var(--mute);margin:4px 0 0}
+#radar .rleg i{display:inline-block;width:18px;height:3px;border-radius:2px;vertical-align:middle;margin-right:6px}
+#radar ul.rnotes{margin:12px 0 0;padding-left:20px}
+#radar ul.rnotes li{margin:4px 0}
+#radar .rwatch{margin-top:18px;padding-top:14px;border-top:1px solid var(--line)}
+#radar .rwatch b{font-size:16px}
+#radar .rok{margin:10px 0 0;padding:10px 12px;border-radius:8px;border-left:4px solid var(--ok);background:rgba(47,125,90,.12)}
+#radar .rno{margin:10px 0 0;color:var(--mute)}
 </style>
 </head>
 <body>
@@ -1316,7 +1336,8 @@ if("serviceWorker" in navigator&&location.protocol.indexOf("http")===0)navigator
 <script>
 (function(){
   var KEY="im_fds_v1", NEEDS_PASS=false;
-  var mem=[],editing=null,editId=null;
+  var mem=[],editing=null,editId=null,ACC=[],clk=null,lastPass=null;
+  function hasPass(){try{return typeof pass!=="undefined"&&!!pass}catch(e){return false}}
   var $=function(id){return document.getElementById(id)};
   function load(){try{var s=localStorage.getItem(KEY);return s?JSON.parse(s):mem}catch(e){return mem}}
   function store(a){mem=a;try{localStorage.setItem(KEY,JSON.stringify(a))}catch(e){}}
@@ -1337,14 +1358,30 @@ if("serviceWorker" in navigator&&location.protocol.indexOf("http")===0)navigator
     return{tot:tot,left:days(td,e),el:el,net:net,gross:gross,wa:gross-net,wp:(tb?whtT():wht()),sofar:net*el/tot,mat:x.amt+net,pct:100*el/tot};
   }
   function msg(t,bad){var m=$("fdmsg");m.textContent=t||"";m.style.color=bad?"var(--warn)":""}
+  function clockHtml(){
+    if(!ACC.length)return"";
+    return'<div class="fdclk" aria-live="off"><span class="fdclkl">Interest your investments have earned so far (estimate, after tax)</span><div class="fdclkv"><div><small>Today</small><b id="fdc_t">LKR 0.00</b></div><div><small>This month</small><b id="fdc_m">LKR 0</b></div></div></div>';
+  }
+  function tick(){
+    var hp=hasPass();if(hp!==lastPass){var first=lastPass===null;lastPass=hp;if(!first){render();return}}
+    var a=$("fdc_t"),b=$("fdc_m");if(!a||!b)return;
+    var now=new Date(),ms=now.getTime(),t0=new Date(now.getFullYear(),now.getMonth(),now.getDate()).getTime(),m0=new Date(now.getFullYear(),now.getMonth(),1).getTime(),D=864e5,td=0,mo=0;
+    ACC.forEach(function(x){
+      var lo=Math.max(x.s,t0),hi=Math.min(x.e,ms);if(hi>lo)td+=x.d*(hi-lo)/D;
+      lo=Math.max(x.s,m0);hi=Math.min(x.e,ms);if(hi>lo)mo+=x.d*(hi-lo)/D;
+    });
+    a.textContent="LKR "+td.toLocaleString("en-LK",{minimumFractionDigits:2,maximumFractionDigits:2});
+    b.textContent="LKR "+f0(mo);
+  }
   function render(){
     var a=load().slice().sort(function(p,q){var a1=p.end||"9999-12-31",b1=q.end||"9999-12-31";return a1<b1?-1:a1>b1?1:0});
     var out=$("fdout"),h="";
     $("fdall").style.display=a.length?"":"none";$("fdexp").style.display=a.length?"":"none";
-    if(!a.length){out.innerHTML='<p class="fdempty">Nothing added yet. Add your first fixed deposit, Treasury bill or unit trust above.</p>';return}
+    if(!a.length){ACC=[];out.innerHTML='<p class="fdempty">Nothing added yet. Add your first fixed deposit, Treasury bill or unit trust above.</p>';return}
     var inv=0,net=0,tw=0,nextE=null,nextN="",cs=a.map(calc);
     a.forEach(function(x,i){inv+=x.amt;net+=cs[i].net;tw+=cs[i].wa||0;if(x.type!=="ut"&&cs[i].left>=0&&(!nextE||x.end<nextE)){nextE=x.end;nextN=x.bank}});
-    h+='<div class="fdsum"><div><span>Total invested</span><b>LKR '+f0(inv)+'</b></div><div><span>Net interest at maturity</span><b>LKR '+f0(net)+'</b></div>'+(tw>0?'<div><span>WHT deducted</span><b>LKR '+f0(tw)+'</b></div>':'')+(nextE?'<div><span>Next to mature</span><b>'+esc(fmtD(nextE))+'</b></div>':'')+'</div>';
+    ACC=[];a.forEach(function(x,i){if(x.type==="ut"||!(cs[i].tot>0))return;ACC.push({s:pd(x.start).getTime(),e:pd(x.end).getTime(),d:cs[i].net/cs[i].tot})});
+    h+=clockHtml()+'<div class="fdsum"><div><span>Total invested</span><b>LKR '+f0(inv)+'</b></div><div><span>Net interest at maturity</span><b>LKR '+f0(net)+'</b></div>'+(tw>0?'<div><span>WHT deducted</span><b>LKR '+f0(tw)+'</b></div>':'')+(nextE?'<div><span>Next to mature</span><b>'+esc(fmtD(nextE))+'</b></div>':'')+'</div>';
     var tl=timeline(a);h+=tl.html;
     var grp=tl.group;if(grp)h+='<p class="fdnote">'+grp+'</p>';
     a.forEach(function(x,i){
@@ -1360,11 +1397,12 @@ if("serviceWorker" in navigator&&location.protocol.indexOf("http")===0)navigator
       h+='<div class="fdrow'+(c.left<0?" done":c.left<=30?" soon":"")+'"><div class="fdtop"><b>'+esc(x.bank)+(x.type==="tb"?' <small style="font-weight:500;color:var(--mute)">Treasury bill</small>':'')+'</b><span>'+st+'</span></div>'
       +'<div class="fdgrid g8"><div><span>'+(x.type==="tb"?'Amount paid':'Amount')+'</span>LKR '+f0(x.amt)+'</div><div><span>'+(x.type==="tb"?'Yield':'Rate')+'</span>'+x.rate.toFixed(2)+'% a year</div><div><span>Matures</span>'+esc(fmtD(x.end))+'</div><div><span>Gross interest</span>LKR '+f0(c.gross)+'</div><div><span>WHT'+(c.wp>0?' ('+c.wp+'%)':'')+'</span>'+(c.wp>0?'LKR '+f0(c.wa):'None deducted')+'</div><div><span>Net interest</span>LKR '+f0(c.net)+'</div><div><span>Earned so far (net)</span>LKR '+f0(c.sofar)+'</div><div><span>Value at maturity</span>LKR '+f0(c.mat)+'</div></div>'
       +'<div class="fdbar" aria-hidden="true"><i style="width:'+c.pct.toFixed(1)+'%"></i></div>'
+      +(c.left<=30&&!hasPass()?'<p class="fdnote fdpass"><b>'+(x.type==="tb"?"Your Treasury bill pays LKR ":"Your investment amount is LKR ")+f0(Math.round(x.type==="tb"?(x.face||c.mat):x.amt))+' and matures on '+esc(fmtD(x.end))+'.</b> Get an investment plan for this money. With a pass, the planner builds a plan from live rates at all banks, finance companies and unit trusts, to aim for a higher return for the level of risk you choose. <button type="button" class="btn" data-plan="'+Math.round(x.type==="tb"?(x.face||c.mat):x.amt)+'" style="margin-top:8px;height:40px">Get my investment plan</button></p>':'')
       +'<div class="fdact">'+(c.left>=0?'<button type="button" class="linkbtn" data-ics="'+x.id+'">Remind me</button>':'')
-      +(c.left<=30?'<button type="button" class="linkbtn" data-rates="1">See today&rsquo;s rates</button>':'')
+      +(c.left<=30&&hasPass()?'<button type="button" class="linkbtn" data-plan="'+Math.round(x.type==="tb"?(x.face||c.mat):x.amt)+'">Plan this money</button>':'')
       +'<button type="button" class="linkbtn" data-edit="'+x.id+'">Edit</button><button type="button" class="linkbtn" data-del="'+x.id+'">Remove</button></div></div>';
     });
-    out.innerHTML=h;
+    out.innerHTML=h;tick();if(!clk)clk=setInterval(tick,1000);
   }
   function timeline(a){
     var td=today(),first=new Date(td.getFullYear(),td.getMonth(),1),n=12,map={},last=first;
@@ -1464,6 +1502,7 @@ if("serviceWorker" in navigator&&location.protocol.indexOf("http")===0)navigator
     else if(t.dataset.cx){editing=null;render()}
     else if(t.dataset.sv){var nv=+($("fdnv").value||"").replace(/[^\d]/g,"");var l2=load().map(function(y){if(y.id===t.dataset.sv)y.val=nv>0?nv:null;return y});store(l2);editing=null;msg("Value updated.");render()}
     else if(t.dataset.edit){startEdit(t.dataset.edit)}
+    else if(t.dataset.plan){var ai=document.getElementById("amt");if(ai){ai.value=(+t.dataset.plan).toLocaleString("en-LK");ai.dispatchEvent(new Event("input",{bubbles:true}));ai.dispatchEvent(new Event("change",{bubbles:true}))}var bx=document.getElementById("buy"),tg=(bx&&bx.offsetParent!==null)?bx:(document.getElementById("amtbox")||ai);if(tg)tg.scrollIntoView({behavior:"smooth",block:"center"})}
     else if(t.dataset.rates){var r=$("liverates");if(r)r.scrollIntoView({behavior:"smooth",block:"start"})}
   });
   $("fdall").addEventListener("click",function(){
@@ -1488,7 +1527,7 @@ if("serviceWorker" in navigator&&location.protocol.indexOf("http")===0)navigator
     };rd.readAsText(f);
   });
   var w=$("wf");if(w)w.addEventListener("input",render);var w2=$("wt");if(w2)w2.addEventListener("input",render);
-  render();
+  render();if(!clk)clk=setInterval(tick,1000);
 })();
 </script>
 </body>
