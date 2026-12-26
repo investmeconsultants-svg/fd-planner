@@ -366,6 +366,7 @@ main{padding-top:20px}
 header.site{margin:0 0 16px}
 .brand{align-items:center;gap:18px;margin:0 0 14px}
 .brand img{height:84px;border-radius:14px;padding:6px;box-shadow:var(--shadow)}
+.logolink{display:flex;flex:none;border-radius:14px;transition:transform .15s}.logolink:hover{transform:scale(1.04)}.logolink:focus-visible{outline:2px solid var(--fd);outline-offset:3px}
 .brand>div,.brand h1,.brand .sub{text-align:left!important}
 .brand h1{font-size:clamp(26px,4.2vw,38px);letter-spacing:-.01em;margin:0 0 4px;text-align:left}
 .brand .sub{margin:0;font-size:16px;max-width:62ch}
@@ -422,11 +423,18 @@ table.rt th,table.lv th{text-transform:none}
 .foot{color:var(--mute)}
 @media print{.topbar,.chips,body::before{display:none!important}}
 @media (prefers-color-scheme:dark){:root:not([data-theme="light"]) .chead .ct b .lr{color:#ff7a73}:root:not([data-theme="light"]) .chead .ct b .ld{color:var(--ink)}:root:not([data-theme="light"]) .cav i{color:#ff7a73}:root:not([data-theme="light"]) .cav,:root:not([data-theme="light"]) .cav.big{background:var(--panel);border-color:var(--line)}}
-.empty{margin:18px 0 6px;padding:18px;border:1px dashed var(--line);border-radius:12px;background:var(--field);color:var(--mute);text-align:center;font-size:15px}</style>
+.empty{margin:18px 0 6px;padding:18px;border:1px dashed var(--line);border-radius:12px;background:var(--field);color:var(--mute);text-align:center;font-size:15px}#cform{flex-direction:column;gap:6px;padding:10px 12px 8px;border-top:2px solid var(--fd);background:var(--field)}
+#cform .clabel{font-size:14px;font-weight:700;color:var(--fd);line-height:1.2}
+#cform .crow{display:flex;gap:8px}
+#cform input{height:50px;border:2px solid var(--fd);background:var(--panel);font-size:16px}
+#cform input::placeholder{color:var(--mute);opacity:1}
+#cform button{height:50px;padding:0 22px;font-size:16px;background:var(--red);color:#fff}
+#cform button:hover{filter:brightness(1.08)}
+</style>
 </head>
 <body>
 <main>
-<header class="site"><div class="brand"><img src="../logo.jpg" alt="InvestMe Consultants" width="103" height="72"><div><h1>InvestMe Fixed Income Planner</h1><p class="sub">Enter an amount and a period to see how your money could be spread across banks, Treasury bills and more.</p></div></div><ul class="chips"><li><svg viewBox="0 0 16 16" width="14" height="14" aria-hidden="true"><path d="M3 8.5l3.2 3L13 4.5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>Rates from published bank and dealer rates</li><li><svg viewBox="0 0 16 16" width="14" height="14" aria-hidden="true"><path d="M3 8.5l3.2 3L13 4.5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>Your saved list stays on your device</li></ul></header>
+<header class="site"><div class="brand"><a class="logolink" href="https://investmeconsultants.com/" aria-label="InvestMe Consultants home page" title="Go to investmeconsultants.com"><img src="../logo.jpg" alt="InvestMe Consultants" width="103" height="72"></a><div><h1>InvestMe Fixed Income Planner</h1><p class="sub">Enter an amount and a period to see how your money could be spread across banks, Treasury bills and more.</p></div></div><ul class="chips"><li><svg viewBox="0 0 16 16" width="14" height="14" aria-hidden="true"><path d="M3 8.5l3.2 3L13 4.5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>Rates from published bank and dealer rates</li><li><svg viewBox="0 0 16 16" width="14" height="14" aria-hidden="true"><path d="M3 8.5l3.2 3L13 4.5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>Your saved list stays on your device</li></ul></header>
 <div class="topbar" id="tbar" role="status"><span id="tbtxt">You are using the free preview.</span><a href="#passbox" id="tblink">Unlock the full plan</a></div>
 
 
@@ -544,10 +552,11 @@ table.rt th,table.lv th{text-transform:none}
 </section>
 <section class="card" id="faq" aria-label="Questions and answers">
 <h2 class="top" style="font-size:20px">Questions and answers</h2>
-<details><summary>What does this planner do?</summary><p>It compares fixed deposit, Treasury bill and unit trust rates in Sri Lanka and shows a way to spread your money for the highest return from today’s published rates, within the risk level you choose. Professional rate terminals cost thousands a year, so this puts the same kind of comparison in one place for individuals. It is information, not financial advice.</p></details>
+<details><summary>What does this planner do?</summary><p>It compares fixed deposit, Treasury bill and unit trust rates in Sri Lanka and shows a way to spread your money to aim for a higher return from today’s published rates, within the risk level you choose. Professional rate terminals cost thousands a year, so this puts the same kind of comparison in one place for individuals. It is information, not financial advice.</p></details>
 <details><summary>How does the planner decide how much goes where?</summary><p>You choose a risk setting: Low, Medium or High, or one product only. The setting decides which products are allowed. The planner then ranks the allowed options by interest after withholding tax and fills from the top, never putting more than Rs. 1,100,000 in one bank or finance company, and never more than the setting allows in finance companies and unit trusts. Anything left goes to the next best option. The plan shows each institution, the amount, the interest, the AER and the nominal rate.</p></details>
 <details><summary>What do I get with a pass?</summary><p>Your full investment plan across all banks, finance companies, Treasury bills and unit trusts, using live rates with the last updated time shown, plus the latest weekly Treasury bill auction. A pass lasts 2 months and renews every 2 months until you cancel. You can cancel at any time.</p></details>
-<details><summary>How do I cancel?</summary><p>Once your pass is active, use “Manage or cancel your subscription” in the pass box at the top. Your pass stays active until the end of the period you paid for.</p></details>
+<details><summary>Is paying safe?</summary><p>Payments are handled by Stripe, a widely used payment provider certified to the PCI DSS Level 1 card security standard. You enter your card details on Stripe’s own page, so we never see or store them, and your bank may ask you to confirm the payment with a code. We keep your name, email and pass end date only to run your pass. You can cancel at any time. Pay only through the link in this planner or on our website, and never send card details by WhatsApp or email.</p></details>
+<details><summary>How do I cancel?</summary><p>Once your pass is active, use “Manage or cancel your subscription” in the pass box next to your plan. Your pass stays active until the end of the period you paid for.</p></details>
 <details><summary>Can I use my pass on another phone?</summary><p>A pass works on one device at a time. To move it to a new device, email us and we will help.</p></details>
 <details><summary>Where do the rates come from?</summary><p>From the published rates of each bank and finance company and from Central Bank Treasury bill auctions, collected in one place, with the last updated time shown. A provider may quote a different rate when you apply, so always confirm before you deposit.</p></details>
 <details><summary>How are Treasury bills taxed?</summary><p>For Treasury bills and bonds, no withholding tax (WHT) is deducted. The interest you earn must be declared in your personal income tax return and is taxed at your applicable income tax rate. For a T-bill, the return is the face value received at maturity minus the purchase price. A gain from selling before maturity may be subject to capital gains tax, which is 15% for individuals since 3 June 2026. Confirm with the Inland Revenue Department.</p></details>
@@ -561,7 +570,7 @@ table.rt th,table.lv th{text-transform:none}
 <div class="chead"><span class="cav big" aria-hidden="true"><i>I</i><i>M</i></span><div class="ct"><b><span class="lr">InvestMe</span> <span class="ld">Assistant</span></b><small><i class="dot"></i>Automated. Answers from your plan</small></div><button type="button" id="cclose" aria-label="Close chat">×</button></div>
 <div id="cmsg" role="log" aria-live="polite"></div>
 <div id="cq"></div>
-<form id="cform" autocomplete="off"><input id="cin" type="text" maxlength="200" placeholder="Or type your question" aria-label="Type your question"><button type="submit" id="csend">Send</button></form>
+<form id="cform" autocomplete="off"><label for="cin" class="clabel">Can’t find your question? Type it here</label><div class="crow"><input id="cin" type="text" maxlength="200" placeholder="Type your question here" aria-label="Type your question"><button type="submit" id="csend">Send</button></div></form>
 <p class="cnote">Tap a question or type your own. Answers come from the planner only and are not personal advice. Nothing you type is sent or stored. <a id="cwa" class="cwa" href="https://wa.me/447341024166?text=Hello%20InvestMe%20Consultants%2C%20I%20have%20a%20question%20about%20the%20planner." target="_blank" rel="noopener">Need a person? Chat on WhatsApp</a></p>
 </div>
 <script>
@@ -1140,6 +1149,9 @@ const CHAT_Q=[
  {k:"tax",q:"What about tax?"},
  {k:"tbbuy",q:"How do I buy Treasury bills?"},
  {k:"tbdealers",q:"Which primary dealers can I contact?"},
+ {k:"paysafe",q:"Is paying safe?"},
+ {k:"uthow",q:"How do I invest in a unit trust?"},
+ {k:"utcompanies",q:"Which companies offer unit trusts?"},
  {k:"tbmin",q:"Minimum for Treasury bills?"},
  {k:"fresh",q:"How fresh are these rates?"},
  {k:"confirm",q:"How do I confirm with the bank?"},
@@ -1169,6 +1181,11 @@ function pdText(){
 }
 function chatAnswer(k){
   if(k==="tbdealers")return pdText();
+  if(k==="uthow")return"How to invest in a unit trust:\nStep 1: pick a management company. Only companies licensed by the Securities and Exchange Commission of Sri Lanka (SEC) may run unit trusts. The Unit Trust Association of Sri Lanka (www.utasl.lk) lists its member companies, their contact details, daily unit prices and fund performance. Ask “Which companies offer unit trusts?” for the list.\nStep 2: choose a fund. Compare funds with the same kind of aim, for example money market funds, which hold short-term deposits and securities, or funds that take more risk. Read the fund’s fact sheet.\nStep 3: apply to the management company, directly or through an authorised agent or your bank if it offers this. You usually need your ID (NIC or passport), proof of address and a bank account for payouts.\nStep 4: pay the amount. Your money buys units at the fund’s price on that day.\nBefore you invest, ask about the minimum amount, any entry, exit and yearly management fees, how many days a sale takes, and what the fund invests in.\nThe return is not fixed or guaranteed, past returns are not a guide to future returns, and unit trusts are not covered by deposit insurance. Terms differ by fund, so confirm with the management company.";
+  if(k==="utcompanies")return"Companies that run unit trusts in Sri Lanka must be licensed by the Securities and Exchange Commission of Sri Lanka (SEC). Their industry body, the Unit Trust Association of Sri Lanka (UTASL), says it has 16 member management companies running 85 funds (February 2026). Companies named on the UTASL website:\n• Arpico Ataraxia Asset Management\n• Asia Securities Wealth Management\n• Asset Trust Management\n• Assetline Capital\n• Capital Alliance Investments\n• Ceybank Asset Management\n• Ceylon Asset Management\n• CT Smith Asset Management\n• First Capital Asset Management\n• JB Financial\n• LYNEAR Wealth Management\n• National Asset Management\n• NDB Wealth Management\n• Premier Wealth Management\n• Senfin Asset Management\n• Softlogic Asset Management\nThis is a list, not a ranking or a recommendation. To compare, look at each fund’s fact sheet, size, track record, fees and what it invests in. UTASL shows daily unit prices and fund performance at www.utasl.lk, and the SEC publishes its list of licensed companies at www.sec.gov.lk. Names can change, so check those sites for the current list. Return is not fixed or guaranteed. Ask “How do I invest in a unit trust?” for the steps.";
+  if(k==="utwhat")return"A unit trust pools money from many investors. A professional manager invests it in things such as bank deposits, Treasury bills or shares, depending on the fund. You own units, and the price of a unit moves with the value of what the fund holds. The return is not fixed or guaranteed, it can rise or fall, and unit trusts are not covered by deposit insurance. Ask “How do I invest in a unit trust?” for the steps.";
+  if(k==="utsell")return"You sell your units back to the management company at the fund’s price on the day. Many funds pay within a few working days, but the time differs by fund, and some charge an exit fee. Ask the management company about the timing and fees before you invest, and remember that the price can be lower than what you paid.";
+  if(k==="paysafe")return"Payments are handled by Stripe, a widely used payment provider certified to the PCI DSS Level 1 card security standard. You enter your card details on Stripe’s own page, so we never see or store them, and your bank may ask you to confirm the payment with a code. We keep your name, email and pass end date only to run your pass. You can cancel at any time. Pay only through the link in this planner or on our website, and never send card details by WhatsApp or email.";
   if(k==="pass")return HELP_TEXT+" It renews every 2 months until you cancel, which you can do at any time.";
   const A=window._A;
   if(!A)return"There is no allocation to explain yet. Check the amount and tenure, and that rates are loaded.";
@@ -1281,6 +1298,8 @@ function chatMatch(t){
   if(has("cancel","unsubscribe","refund","stop my pass","stop the pass"))return"cancel";
   if(has("confirm","verify","branch","call the bank","check with the bank"))return"confirm";
   if(has("pass","subscri","price","cost","how much is","renew","pay for"))return"pass";
+  if((has("pay","card","stripe","payment")&&has("safe","secure","security","trust","scam","fraud"))||has("card details","card number"))return"paysafe";
+  if(has("how do i pay","how to pay","how can i pay","payment method"))return"pass";
   if(/^(hi|hello|hey|good (morning|afternoon|evening))\b/.test(t.trim()))return"greet";
   if(/^(thanks|thank you|ok thanks|great|cheers)\b/.test(t.trim()))return"thanks";
   if(has("t bill","t-bill","tbill","treasury","bills")&&!has("tax","wht","withholding","insur","safe","early","withdraw","risk")){
@@ -1295,10 +1314,15 @@ function chatMatch(t){
   if(has("best bank","highest rate","highest interest","which bank","best rate","pays the most","top rate"))return"top";
   if(has("how much interest","how much will i earn","how much will i get","interest will i","return will i","profit"))return"interest";
   if(has("change the amount","change amount","change tenure","change the period","change the time","how do i change","how to change"))return"change";
+  if(has("unit trust")&&has("compan","manager","source","who "))return"utcompanies";
   if(has("rates come","where do","where are the rates","who provides","source of"))return"source";
   if(has("how does this","how does the planner","how does it work","how do you work","how is the plan","what is this planner","how it work"))return"how";
   if(has("risk setting","risk level","risk profile","medium risk","high risk","low risk"))return"risk";
-  if(has("unit trust")&&has("buy","invest in","how do i","how to"))return"uthow";
+  if(has("utasl")||(has("unit trust","fund manag","management compan")&&has("which compan","companies","who offer","who issue","who run","list of","names of","reliable","trusted","licensed","licenced","regulated","fund manager","management compan","providers","source")))return"utcompanies";
+  if(has("unit trust")){
+    if(has("what is","what are","explain","meaning"))return"utwhat";
+    if(has("withdraw","sell","redeem","cash out","get my money","exit"))return"utsell";
+    if(has("buy","invest in","how do i","how to","fee","charge","minimum","start","open","where"))return"uthow";}
   
   if(has("banks only","only bank","only banks"))return"banks";
   if(has("everything","all products","use all"))return"all";
@@ -1752,6 +1776,9 @@ if("serviceWorker" in navigator&&location.protocol.indexOf("http")===0)navigator
 <script>
 (function(){function u(){try{var on=!!pass,b=document.getElementById("tbar");if(!b)return;b.classList.toggle("on",on);document.getElementById("tbtxt").textContent=on?"Pass active: your full plan is unlocked.":"You are using the free preview.";document.getElementById("tblink").style.display=on?"none":""}catch(e){}}
 u();setInterval(u,1000)})();
+</script>
+<script>
+document.addEventListener("click",function(e){var p=document.getElementById("chatpanel");if(!p||p.hidden)return;if(e.target.closest&&e.target.closest('#chatpanel,#chatfab,#chatbubble,[onclick*="openChat"]'))return;closeChat()});
 </script>
 </body>
 </html>
