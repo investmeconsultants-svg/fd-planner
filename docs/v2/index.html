@@ -9,7 +9,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <link rel="icon" type="image/png" href="../favicon.png">
 <link rel="manifest" href="../manifest.webmanifest">
-<meta name="theme-color" content="#0f5e73">
+<meta name="theme-color" content="#02675f">
 <link rel="apple-touch-icon" href="../apple-touch-icon.png">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
@@ -357,14 +357,82 @@ h2{font:600 20px/1.2 Newsreader,Georgia,serif;margin:22px 0 8px}
 .cwab{display:inline-block;margin-top:6px;padding:10px 16px;border-radius:999px;background:#128c4a;color:#fff;font-weight:700;font-size:15px;text-decoration:none;align-self:flex-start}
 .cwab:hover{background:#0f7a40}
 .cwa{color:#128c4a;font-weight:700;white-space:nowrap}
-.mrow .bub{white-space:pre-line}.bub.typed::after{content:'\2588';font-size:.7em;margin-left:2px;color:#9ab;animation:cblink .7s steps(1) infinite}@keyframes cblink{50%{opacity:0}}</style>
+.mrow .bub{white-space:pre-line}.bub.typed::after{content:'\2588';font-size:.7em;margin-left:2px;color:#9ab;animation:cblink .7s steps(1) infinite}@keyframes cblink{50%{opacity:0}}
+:root{--fd:#02675f;--fd2:#00443f;--red:#c30101;--red2:#9d0101;--bg:#f2f6f5;--ink:#12292b;--mute:#566d6e;--line:#dbe4e3;--field:#f7faf9;--c-bank:#02675f;--shadow:0 1px 2px rgba(10,40,38,.06),0 10px 28px rgba(10,40,38,.07);--redtext:#c30101}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--fd:#3fc1b2;--fd2:#1c8a7f;--c-bank:#3fc1b2;--field:#0b1a22;--shadow:0 1px 2px rgba(0,0,0,.3),0 10px 28px rgba(0,0,0,.25);--redtext:#ff7a73;--red:#d92b2b}}
+:root[data-theme="dark"]{--fd:#3fc1b2;--fd2:#1c8a7f;--c-bank:#3fc1b2;--field:#0b1a22;--shadow:0 1px 2px rgba(0,0,0,.3),0 10px 28px rgba(0,0,0,.25);--redtext:#ff7a73;--red:#d92b2b}
+body::before{content:"";display:block;height:6px;background:linear-gradient(90deg,var(--red) 0,var(--red) 38%,var(--fd) 100%)}
+main{padding-top:20px}
+header.site{margin:0 0 16px}
+.brand{align-items:center;gap:18px;margin:0 0 14px}
+.brand img{height:84px;border-radius:14px;padding:6px;box-shadow:var(--shadow)}
+.brand>div,.brand h1,.brand .sub{text-align:left!important}
+.brand h1{font-size:clamp(26px,4.2vw,38px);letter-spacing:-.01em;margin:0 0 4px;text-align:left}
+.brand .sub{margin:0;font-size:16px;max-width:62ch}
+@media (max-width:480px){.brand img{height:60px}.brand .sub{font-size:14.5px}}
+.chips{list-style:none;margin:0;padding:0;display:flex;flex-wrap:wrap;gap:8px}
+.chips li{display:inline-flex;align-items:center;gap:6px;padding:6px 12px;border:1px solid var(--line);border-radius:999px;background:var(--panel);color:var(--mute);font-size:13px;font-weight:500}
+.chips svg{color:var(--fd);flex:none}
+.topbar{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:6px 14px;margin:0 0 18px;padding:10px 16px;border-radius:12px;background:var(--panel);border:1px solid var(--line);border-left:4px solid var(--red);font-size:14.5px;font-weight:500;box-shadow:var(--shadow)}
+.topbar.on{border-left-color:var(--ok)}
+.topbar a{color:var(--redtext);font-weight:700;text-decoration:none;white-space:nowrap}
+.topbar a:hover{text-decoration:underline}
+.card{border-radius:16px;box-shadow:var(--shadow);padding:22px}
+@media (max-width:480px){.card{padding:16px;border-radius:14px}}
+.grid{align-items:start;gap:22px;grid-template-columns:320px 1fr}
+@media (max-width:900px){.grid{grid-template-columns:1fr}.grid>.side{order:2}.grid>section:not(.side){order:1}}
+@media (min-width:901px){.grid>.side{position:sticky;top:14px}}
+.side{padding:20px}
+.pass{margin:0 0 6px;text-align:left}
+.pass .hint,.pass .row{max-width:none;margin-left:0;margin-right:0}
+.pass .row{flex-wrap:wrap}
+.pass .row input{flex:1 1 100%}
+.pass .row .btn{flex:1 1 100%}
+.buy{flex-direction:column;align-items:stretch;justify-content:flex-start}
+.buy a,.buy .btn{width:100%;justify-content:center;text-align:center}
+.pstat{font:600 18px/1.25 Newsreader,Georgia,serif;margin:0 0 4px}
+#pstat::before{content:"";display:inline-block;width:9px;height:9px;border-radius:50%;background:var(--red);margin-right:8px;vertical-align:1px}
+#pstat.on::before{background:var(--ok)}
+#buysub,#buysub:hover{background:var(--red);border-color:var(--red)}
+#buysub:hover{background:var(--red2);border-color:var(--red2)}
+#lost{text-align:left!important}
+.btn{border-radius:10px;padding:11px 16px;transition:filter .15s,transform .15s}
+.btn:hover{filter:brightness(1.08)}
+.btn:active{transform:translateY(1px)}
+.btn.ghost:hover{background:rgba(2,103,95,.08);filter:none}
+input,select{border-radius:10px;border:1px solid var(--line);background:var(--field)}
+td input{border-radius:6px}
+.ctl input,.ctl select,.fdform input,.fdform select,.pass .row input,#liverates select{min-height:46px}
+.big-in{font-size:20px}
+input:focus,select:focus{border-color:var(--fd);box-shadow:0 0 0 3px rgba(2,103,95,.18);outline:none}
+.seg{border-radius:12px;padding:3px;background:var(--field);border:1px solid var(--line);gap:3px}
+.seg button{border-radius:9px;background:transparent}
+.seg button[aria-pressed="true"]{background:var(--fd);box-shadow:0 1px 3px rgba(0,0,0,.2)}
+label{color:var(--ink)}
+h2.top{font-size:24px}
+.hero{background:linear-gradient(135deg,var(--fd),var(--fd2));border-radius:16px;padding:22px 24px;box-shadow:0 8px 24px rgba(2,103,95,.25)}
+.hero b{font-size:38px;letter-spacing:-.01em}
+details>summary{list-style:none;display:flex;align-items:center;gap:8px}
+details>summary::-webkit-details-marker{display:none}
+details>summary::before{content:"";flex:none;width:7px;height:7px;border-right:2px solid currentColor;border-bottom:2px solid currentColor;transform:rotate(-45deg);transition:transform .15s}
+details[open]>summary::before{transform:rotate(45deg)}
+#faq summary,details.faq summary{font-size:16px}
+table.lv tr.cur td{background:rgba(2,103,95,.09)}
+table.rt th,table.lv th{text-transform:none}
+.foot{color:var(--mute)}
+@media print{.topbar,.chips,body::before{display:none!important}}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) .chead .ct b .lr{color:#ff7a73}:root:not([data-theme="light"]) .chead .ct b .ld{color:var(--ink)}:root:not([data-theme="light"]) .cav i{color:#ff7a73}:root:not([data-theme="light"]) .cav,:root:not([data-theme="light"]) .cav.big{background:var(--panel);border-color:var(--line)}}
+</style>
 </head>
 <body>
 <main>
-<div class="brand"><img src="../logo.jpg" alt="InvestMe Consultants" width="103" height="72"><h1>InvestMe Fixed Income Planner</h1></div>
-<p class="sub">Enter your investment amount or your expected earning. See the best way to spread your money across banks, Treasury bills and more.</p>
+<header class="site"><div class="brand"><img src="../logo.jpg" alt="InvestMe Consultants" width="103" height="72"><div><h1>InvestMe Fixed Income Planner</h1><p class="sub">Enter an amount and a period to see how your money could be spread across banks, Treasury bills and more.</p></div></div><ul class="chips"><li><svg viewBox="0 0 16 16" width="14" height="14" aria-hidden="true"><path d="M3 8.5l3.2 3L13 4.5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>Information, not advice</li><li><svg viewBox="0 0 16 16" width="14" height="14" aria-hidden="true"><path d="M3 8.5l3.2 3L13 4.5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>Rates from published bank and dealer rates</li><li><svg viewBox="0 0 16 16" width="14" height="14" aria-hidden="true"><path d="M3 8.5l3.2 3L13 4.5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>Your saved list stays on your device</li></ul></header>
+<div class="topbar" id="tbar" role="status"><span id="tbtxt">You are using the free preview.</span><a href="#passbox" id="tblink">Unlock the full plan</a></div>
 
-<section class="card pass" id="passbox" aria-label="Pass">
+
+<div class="grid">
+<section class="card side" aria-label="Inputs">
+<section class="pass" id="passbox" aria-label="Pass">
 <div class="pstat" id="pstat">Free preview</div>
 <p class="hint" id="pmanage" style="display:none"><a id="pmlink" href="#" target="_blank" rel="noopener">Manage or cancel your subscription</a></p>
 <p class="hint" id="phelp"></p>
@@ -380,9 +448,6 @@ h2{font:600 20px/1.2 Newsreader,Georgia,serif;margin:22px 0 8px}
 <details class="mini" id="lost" style="width:100%;text-align:center"><summary>Lost your code?</summary><p class="hint">Email us at info@investmeconsultants.com with the email address you paid with, and we will send your code again.</p></details>
 <button class="btn ghost" id="pout" type="button" style="display:none;margin-top:8px">Remove code from this device</button>
 </section>
-
-<div class="grid">
-<section class="card" aria-label="Inputs">
 <label for="risk">Risk profile</label>
 <select id="risk"><option value="conservative">Conservative</option><option value="balanced" selected>Balanced</option><option value="aggressive">Aggressive</option></select>
 <details class="mini adv"><summary>Advanced settings</summary>
@@ -407,7 +472,7 @@ h2{font:600 20px/1.2 Newsreader,Georgia,serif;margin:22px 0 8px}
 </section>
 <section class="card" aria-live="polite">
 <div class="printonly" id="pinfo"></div>
-<div class="toprow"><h2 class="top">Your best plan</h2><button type="button" id="resetin" class="linkbtn">Start again</button></div>
+<div class="toprow"><h2 class="top">Your investment plan</h2><button type="button" id="resetin" class="linkbtn">Start again</button></div>
 <div class="seg" role="group" aria-label="What do you want to enter?">
 <button type="button" id="g_earn" aria-pressed="true">My investment amount</button>
 <button type="button" id="g_target" aria-pressed="false">My expected earning</button>
@@ -919,7 +984,7 @@ function planText(){
   const A=window._A;if(!A)return"";
   const mg={};A.p.lines.forEach(l=>{const k=l.it.name+"|"+l.it.term+"|"+l.it.sleeve;if(!mg[k])mg[k]={it:l.it,amt:0,int:0};mg[k].amt+=l.amt;mg[k].int+=l.int});
   const rows=Object.values(mg).sort((a,b)=>b.amt-a.amt).map(l=>"- "+l.it.name+" ("+l.it.label+(l.it.term!=="No fixed term"?", "+l.it.term:"")+"): LKR "+f0(l.amt)+", interest LKR "+f0(l.int/(1-Math.min(.99,(l.it.kind==="tb"?(+$("wt").value||0):(+$("wf").value||0))/100)))+", WHT LKR "+f0(l.int/(1-Math.min(.99,(l.it.kind==="tb"?(+$("wt").value||0):(+$("wf").value||0))/100))-l.int)+", net interest LKR "+f0(l.int)+", AER "+(l.it.aer!=null?pc(l.it.aer):"n/a")+", "+(l.it.kind==="tb"?"yield":"nominal")+" "+(l.it.nom!=null?pc(l.it.nom):"n/a")).join("\n");
-  return "My plan from the InvestMe Fixed Income Planner\n\nTotal amount: LKR "+f0(A.sum)+" for "+A.pt+" ("+A.p.rule.name+")\nNet interest after WHT: LKR "+f0(A.est)+" (about "+pc(A.blend)+" a year)\n\nRecommended institutions:\n"+rows+"\n\nInformation only, not financial advice. Confirm every rate with the bank or company before you deposit.\nhttps://planner.investmeconsultants.com";
+  return "My plan from the InvestMe Fixed Income Planner\n\nTotal amount: LKR "+f0(A.sum)+" for "+A.pt+" ("+A.p.rule.name+")\nNet interest after WHT: LKR "+f0(A.est)+" (about "+pc(A.blend)+" a year)\n\nInstitutions in this plan:\n"+rows+"\n\nInformation only, not financial advice. Confirm every rate with the bank or company before you deposit.\nhttps://planner.investmeconsultants.com";
 }
 document.addEventListener("click",e=>{
   const b=e.target.closest&&e.target.closest("button[data-act]");if(!b)return;
@@ -1003,7 +1068,7 @@ function renderAlloc(amt,m,wf,stdBlend){
   let h='<div class="hero"><div class="hh"><div><span>'+((G&&G.A)?'To earn about LKR '+f0(G.T)+', invest':'Amount to invest')+'</span><b>LKR '+f0((G&&G.A)?sum:Math.max(sum,amt))+'</b></div><div><span>Net interest after WHT'+RT+'</span><b>LKR '+f0(est)+'</b></div></div><small>'+pt+' · '+rl+' · about '+pc(blend)+' a year'+ratesAgo()+'</small></div>';
   if(fbNote)h+='<p class="warn">'+fbNote+'</p>';
   {const un=(G&&G.A)?0:amt-sum;if(un>=1){const nn=p.notes.find(n=>/could not be placed/.test(n));h+='<p class="warn">Only LKR '+f0(sum)+' of your LKR '+f0(amt)+' is placed in this plan, so the net interest above is for LKR '+f0(sum)+' only. '+(nn?nn.replace(/^Rs\. [\d,]+ could not be placed\. /,''):'Choose a different period or risk level to place the rest.')+'</p>'}}
-  h+='<h3 class="rec">Recommended institutions</h3>';
+  h+='<h3 class="rec">Institutions in this plan</h3>';
   {const COL={bank:"var(--c-bank)",fc:"var(--c-fc)",tb:"var(--c-tb)",ut:"var(--c-ut)"};
    const by0={bank:0,fc:0,tb:0,ut:0};p.lines.forEach(l=>by0[l.it.kind]+=l.amt);
    const ks=["bank","fc","tb","ut"].filter(k=>by0[k]>0);
@@ -1682,6 +1747,10 @@ if("serviceWorker" in navigator&&location.protocol.indexOf("http")===0)navigator
   });
   var old=chatLock;chatLock=function(on){old(on);document.getElementById("cin").disabled=on;document.getElementById("csend").disabled=on;if(!on){var i=document.getElementById("cin");if(i&&document.activeElement===document.body){}}};
 })();
+</script>
+<script>
+(function(){function u(){try{var on=!!pass,b=document.getElementById("tbar");if(!b)return;b.classList.toggle("on",on);document.getElementById("tbtxt").textContent=on?"Pass active: your full plan is unlocked.":"You are using the free preview.";document.getElementById("tblink").style.display=on?"none":""}catch(e){}}
+u();setInterval(u,1000)})();
 </script>
 </body>
 </html>
