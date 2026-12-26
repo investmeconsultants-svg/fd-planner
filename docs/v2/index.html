@@ -430,6 +430,17 @@ table.rt th,table.lv th{text-transform:none}
 #cform input::placeholder{color:var(--mute);opacity:1}
 #cform button{height:50px;padding:0 22px;font-size:16px;background:var(--red);color:#fff}
 #cform button:hover{filter:brightness(1.08)}
+
+.tabs{display:flex;gap:6px;margin:0 0 16px;border-bottom:2px solid var(--line)}
+.tabs button{appearance:none;background:none;border:0;border-bottom:3px solid transparent;margin:0 0 -2px;padding:10px 18px;font-weight:600;font-size:16px;line-height:1.2;font-family:inherit;color:var(--mute);cursor:pointer;border-radius:8px 8px 0 0;min-height:44px}
+.tabs button:hover{color:var(--ink)}
+.tabs button[aria-selected="true"]{color:#c30101;border-bottom-color:#c30101}
+.tabs button:focus-visible{outline:3px solid #02675f;outline-offset:-3px}
+.tabs .tcount{display:inline-block;min-width:20px;margin-left:6px;padding:1px 7px;border-radius:10px;background:#02675f;color:#fff;font-size:12.5px;font-weight:600;vertical-align:1px}
+.tabs .tcount[hidden]{display:none}
+.tabpane[hidden]{display:none!important}
+@media (max-width:520px){.tabs button{flex:1;padding:10px 8px;font-size:15px}}
+@media print{.tabs{display:none}}
 </style>
 </head>
 <body>
@@ -438,7 +449,11 @@ table.rt th,table.lv th{text-transform:none}
 <div class="topbar" id="tbar" role="status"><span id="tbtxt">You are using the free preview.</span><a href="#passbox" id="tblink">Unlock the full plan</a></div>
 
 
-<div class="grid">
+<nav class="tabs" id="maintabs" role="tablist" aria-label="Planner sections">
+<button type="button" role="tab" id="tab_plan" aria-selected="true" aria-controls="planpane">Planner</button>
+<button type="button" role="tab" id="tab_inv" aria-selected="false" aria-controls="myfds" tabindex="-1">My investments<span class="tcount" id="tabcount" hidden></span></button>
+</nav>
+<div class="grid tabpane" id="planpane" role="tabpanel" aria-labelledby="tab_plan">
 <section class="card side" aria-label="Inputs">
 <section class="pass" id="passbox" aria-label="Pass">
 <div class="pstat" id="pstat">Free preview</div>
@@ -524,7 +539,7 @@ table.rt th,table.lv th{text-transform:none}
 </div>
 </section>
 </div>
-<section class="card" id="myfds" aria-label="My investments">
+<section class="card tabpane" id="myfds" role="tabpanel" aria-labelledby="tab_inv" aria-label="My investments" hidden>
 <div class="toprow"><h2 class="top" style="font-size:20px">My investments</h2></div>
 <p class="hint">Keep track of your fixed deposits, Treasury bills and unit trusts and get a calendar reminder before each one matures. Your entries are saved only on this device. We do not receive or store them. <button type="button" class="linkbtn" onclick="openChat()">Questions? Ask our assistant</button></p>
 <form class="fdform" id="fdform" autocomplete="off">
@@ -550,6 +565,42 @@ table.rt th,table.lv th{text-transform:none}
 </div>
 <details class="mini fdnote"><summary>How these figures are worked out</summary><p class="hint">Fixed deposit interest is worked out as a simple yearly rate paid at maturity, after the withholding tax rate in the planner. Treasury bill returns use the same method as the planner: the yield over the number of days on a 364-day year, with no withholding tax deducted, so you still declare the interest in your tax return. Both are estimates. Unit trusts have no maturity date, so enter the current value from your statement to see your gain or loss so far. Unit trust returns are not guaranteed and past returns are not a guide to future returns. Your bank&rsquo;s own figures apply. The list is kept in this browser, so back it up if you change phone or clear your browser data.</p></details>
 </section>
+<script>
+(function(){
+  const tp=document.getElementById("tab_plan"),ti=document.getElementById("tab_inv"),pp=document.getElementById("planpane"),mf=document.getElementById("myfds");
+  if(!tp||!ti||!pp||!mf)return;
+  function show(which,push,focus){
+    const inv=which==="inv";
+    pp.hidden=inv;mf.hidden=!inv;
+    tp.setAttribute("aria-selected",inv?"false":"true");ti.setAttribute("aria-selected",inv?"true":"false");
+    tp.tabIndex=inv?-1:0;ti.tabIndex=inv?0:-1;
+    if(push){try{history.replaceState(null,"",location.pathname+location.search+(inv?"#investments":""))}catch(e){}}
+    if(focus)(inv?ti:tp).focus();
+    if(inv){try{window.scrollTo({top:0})}catch(e){}}
+    try{window.dispatchEvent(new Event("resize"))}catch(e){}
+  }
+  tp.addEventListener("click",()=>show("plan",true));
+  ti.addEventListener("click",()=>show("inv",true));
+  [tp,ti].forEach(b=>b.addEventListener("keydown",e=>{
+    if(e.key==="ArrowRight"||e.key==="ArrowLeft"||e.key==="Home"||e.key==="End"){e.preventDefault();show((b===tp?(e.key==="ArrowLeft"||e.key==="Home"?"plan":"inv"):(e.key==="ArrowRight"||e.key==="End"?"inv":"plan")),true,true)}
+  }));
+  window.showInvestments=()=>show("inv",true);
+  window.showPlanner=()=>show("plan",true);
+  function fromHash(){if(/^#investments$/i.test(location.hash))show("inv",false)}
+  window.addEventListener("hashchange",()=>{if(/^#investments$/i.test(location.hash))show("inv",false);else if(!location.hash)show("plan",false)});
+  fromHash();
+  /* count of saved items on the tab: uses the same saved list the tab reads */
+  function cnt(){
+    try{
+      const e=document.getElementById("fdout");if(!e)return;
+      const n=e.querySelectorAll(".fdrow:not(.done)").length,b=document.getElementById("tabcount");
+      if(b){b.textContent=n;b.hidden=n<1}
+    }catch(x){}
+  }
+  try{new MutationObserver(cnt).observe(document.getElementById("fdout"),{childList:true,subtree:true})}catch(e){}
+  cnt();
+})();
+</script>
 <section class="card" id="faq" aria-label="Questions and answers">
 <h2 class="top" style="font-size:20px">Questions and answers</h2>
 <details><summary>What does this planner do?</summary><p>It compares fixed deposit, Treasury bill and unit trust rates in Sri Lanka and shows a way to spread your money to aim for a higher return from today’s published rates, within the risk level you choose. Professional rate terminals cost thousands a year, so this puts the same kind of comparison in one place for individuals. It is information, not financial advice.</p></details>
