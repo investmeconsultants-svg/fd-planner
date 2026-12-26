@@ -463,7 +463,7 @@ table.rt th,table.lv th{text-transform:none}
 </div>
 <div class="buy" id="buy">
 <a class="btn" id="buysub" href="#" style="display:none">Subscribe</a>
-<p class="hint" id="buynote" style="display:none;margin:0">Pay by card. The pass renews every 2 months until you cancel.</p>
+<p class="hint" id="buynote" style="display:none;margin:0"><b>Launch offer:</b> 2-month pass, renews until you cancel.</p>
 <a class="btn ghost" id="buymail" href="#">Or email us</a>
 </div>
 <p class="hint" id="pmsg" role="status"></p>
@@ -1237,7 +1237,7 @@ function chatAnswer(k){
   if(k==="utwhat")return"A unit trust pools money from many investors. A professional manager invests it in things such as bank deposits, Treasury bills or shares, depending on the fund. You own units, and the price of a unit moves with the value of what the fund holds. The return is not fixed or guaranteed, it can rise or fall, and unit trusts are not covered by deposit insurance. Ask “How do I invest in a unit trust?” for the steps.";
   if(k==="utsell")return"You sell your units back to the management company at the fund’s price on the day. Many funds pay within a few working days, but the time differs by fund, and some charge an exit fee. Ask the management company about the timing and fees before you invest, and remember that the price can be lower than what you paid.";
   if(k==="paysafe")return"Payments are handled by Stripe, a widely used payment provider certified to the PCI DSS Level 1 card security standard. You enter your card details on Stripe’s own page, so we never see or store them, and your bank may ask you to confirm the payment with a code. We keep your name, email and pass end date only to run your pass. You can cancel at any time. Pay only through the link in this planner or on our website, and never send card details by WhatsApp or email.";
-  if(k==="pass")return HELP_TEXT+" It renews every 2 months until you cancel, which you can do at any time.";
+  if(k==="pass")return HELP_TEXT+" Launch offer: a 2-month pass that renews until you cancel, which you can do at any time. After the launch offer, passes will be for 1 month.";
   const A=window._A;
   if(!A)return"There is no allocation to explain yet. Check the amount and tenure, and that rates are loaded.";
   const L=A.p.lines,tot=A.sum,by=kd=>L.filter(l=>l.it.kind===kd),sm=a=>a.reduce((x,l)=>x+l.amt,0);
