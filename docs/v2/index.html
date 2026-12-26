@@ -272,6 +272,7 @@ h2{font:600 20px/1.2 Newsreader,Georgia,serif;margin:22px 0 8px}
 #myfds .fdtop b{font-size:16px}
 #myfds .fdgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:6px 14px;margin-top:8px;font-size:14px}
 #myfds .fdgrid span{display:block;color:var(--mute);font-size:12.5px}
+@media (min-width:1020px){#myfds .fdgrid.g8{grid-template-columns:repeat(8,minmax(0,1fr));gap:6px 10px;font-size:13.5px}#myfds .fdgrid.g8 span{font-size:12px;white-space:nowrap}}
 #myfds .fdbar{height:6px;border-radius:3px;background:var(--track);margin-top:10px;overflow:hidden}
 #myfds .fdbar i{display:block;height:100%;background:var(--fd)}
 #myfds .fdact{display:flex;flex-wrap:wrap;gap:6px 14px;margin-top:8px}
@@ -381,7 +382,7 @@ h2{font:600 20px/1.2 Newsreader,Georgia,serif;margin:22px 0 8px}
 <div class="toprow"><h2 class="top" style="font-size:20px">My investments</h2></div>
 <p class="hint">Keep track of your fixed deposits, Treasury bills and unit trusts and get a calendar reminder before each one matures. Your entries are saved only on this device. We do not receive or store them.</p>
 <form class="fdform" id="fdform" autocomplete="off">
-<div><label for="fdtype">Type</label><select id="fdtype"><option value="fd">Fixed deposit</option><option value="tb">Treasury bill</option><option value="ut">Unit trust</option></select></div>
+<div><label for="fdtype">Type</label><select id="fdtype"><option value="fd">Fixed deposit</option><option value="tb">T-bill: amount paid</option><option value="tbf">T-bill: face value</option><option value="ut">Unit trust</option></select></div>
 <div><label for="fdbank">Bank or company</label><input id="fdbank" type="text" maxlength="60" placeholder="Bank name" required></div>
 <div><label for="fdamt" id="fdamtl">Amount (LKR)</label><input id="fdamt" type="text" inputmode="numeric" placeholder="1,000,000" required></div>
 <div id="fdratew"><label for="fdrate" id="fdratel">Rate (% p.a.)</label><input id="fdrate" type="number" step="0.01" min="0" max="40" placeholder="9.50" required></div>
@@ -394,11 +395,11 @@ h2{font:600 20px/1.2 Newsreader,Georgia,serif;margin:22px 0 8px}
 <div id="fdout"></div>
 <div class="fdtools">
 <button type="button" class="btn ghost" id="fdall" style="display:none">Add all to calendar</button>
-<button type="button" class="linkbtn" id="fdexp" style="display:none">Save my list as a file</button>
-<button type="button" class="linkbtn" id="fdimpb">Load a saved list</button>
+<button type="button" class="linkbtn" id="fdexp" style="display:none">Back up my list</button>
+<button type="button" class="linkbtn" id="fdimpb">Restore my list</button>
 <input type="file" id="fdimp" accept=".json,application/json" hidden>
 </div>
-<p class="hint">Fixed deposit interest is worked out as a simple yearly rate paid at maturity, after the withholding tax rate in the planner. Treasury bill returns use the same method as the planner: the yield over the number of days on a 364-day year, with no withholding tax deducted, so you still declare the interest in your tax return. Both are estimates. Unit trusts have no maturity date, so enter the current value from your statement to see your gain or loss so far. Unit trust returns are not guaranteed and past returns are not a guide to future returns. Your bank&rsquo;s own figures apply. The list is kept in this browser, so save it as a file if you change phone or clear your browser data.</p>
+<p class="hint">Fixed deposit interest is worked out as a simple yearly rate paid at maturity, after the withholding tax rate in the planner. Treasury bill returns use the same method as the planner: the yield over the number of days on a 364-day year, with no withholding tax deducted, so you still declare the interest in your tax return. Both are estimates. Unit trusts have no maturity date, so enter the current value from your statement to see your gain or loss so far. Unit trust returns are not guaranteed and past returns are not a guide to future returns. Your bank&rsquo;s own figures apply. The list is kept in this browser, so back it up if you change phone or clear your browser data.</p>
 </section>
 <section class="card" id="faq" aria-label="Questions and answers">
 <h2 class="top" style="font-size:20px">Questions and answers</h2>
@@ -1328,7 +1329,7 @@ if("serviceWorker" in navigator&&location.protocol.indexOf("http")===0)navigator
     if(x.type==="ut"){var v=x.val>0?x.val:null;return{ut:1,held:days(s,td),val:v,gain:v==null?null:v-x.amt,gp:v==null?null:(v-x.amt)/x.amt*100,left:x.end?days(td,pd(x.end)):null,net:0}}
     var e=pd(x.end),tot=Math.max(1,days(s,e)),el=Math.min(tot,Math.max(0,days(s,td)));
     var tb=x.type==="tb",gross=x.amt*x.rate/100*tot/(tb?364:365),k=1-(tb?whtT():wht())/100,net=gross*k;
-    return{tot:tot,left:days(td,e),el:el,net:net,sofar:net*el/tot,mat:x.amt+net,pct:100*el/tot};
+    return{tot:tot,left:days(td,e),el:el,net:net,gross:gross,wa:gross-net,wp:(tb?whtT():wht()),sofar:net*el/tot,mat:x.amt+net,pct:100*el/tot};
   }
   function msg(t,bad){var m=$("fdmsg");m.textContent=t||"";m.style.color=bad?"var(--warn)":""}
   function render(){
@@ -1336,9 +1337,9 @@ if("serviceWorker" in navigator&&location.protocol.indexOf("http")===0)navigator
     var out=$("fdout"),h="";
     $("fdall").style.display=a.length?"":"none";$("fdexp").style.display=a.length?"":"none";
     if(!a.length){out.innerHTML='<p class="fdempty">Nothing added yet. Add your first fixed deposit, Treasury bill or unit trust above.</p>';return}
-    var inv=0,net=0,nextE=null,nextN="",cs=a.map(calc);
-    a.forEach(function(x,i){inv+=x.amt;net+=cs[i].net;if(x.type!=="ut"&&cs[i].left>=0&&(!nextE||x.end<nextE)){nextE=x.end;nextN=x.bank}});
-    h+='<div class="fdsum"><div><span>Total invested</span><b>LKR '+f0(inv)+'</b></div><div><span>Net interest at maturity</span><b>LKR '+f0(net)+'</b></div>'+(nextE?'<div><span>Next to mature</span><b>'+esc(fmtD(nextE))+'</b></div>':'')+'</div>';
+    var inv=0,net=0,tw=0,nextE=null,nextN="",cs=a.map(calc);
+    a.forEach(function(x,i){inv+=x.amt;net+=cs[i].net;tw+=cs[i].wa||0;if(x.type!=="ut"&&cs[i].left>=0&&(!nextE||x.end<nextE)){nextE=x.end;nextN=x.bank}});
+    h+='<div class="fdsum"><div><span>Total invested</span><b>LKR '+f0(inv)+'</b></div><div><span>Net interest at maturity</span><b>LKR '+f0(net)+'</b></div>'+(tw>0?'<div><span>WHT deducted</span><b>LKR '+f0(tw)+'</b></div>':'')+(nextE?'<div><span>Next to mature</span><b>'+esc(fmtD(nextE))+'</b></div>':'')+'</div>';
     var tl=timeline(a);h+=tl.html;
     var grp=tl.group;if(grp)h+='<p class="fdnote">'+grp+'</p>';
     a.forEach(function(x,i){
@@ -1352,7 +1353,7 @@ if("serviceWorker" in navigator&&location.protocol.indexOf("http")===0)navigator
       }
       var st=c.left<0?"Matured":c.left===0?"Matures today":c.left+" day"+(c.left===1?"":"s")+" left";
       h+='<div class="fdrow'+(c.left<0?" done":c.left<=30?" soon":"")+'"><div class="fdtop"><b>'+esc(x.bank)+(x.type==="tb"?' <small style="font-weight:500;color:var(--mute)">Treasury bill</small>':'')+'</b><span>'+st+'</span></div>'
-      +'<div class="fdgrid"><div><span>Amount</span>LKR '+f0(x.amt)+'</div><div><span>'+(x.type==="tb"?'Yield':'Rate')+'</span>'+x.rate.toFixed(2)+'% a year</div><div><span>Matures</span>'+esc(fmtD(x.end))+'</div><div><span>Interest so far</span>LKR '+f0(c.sofar)+'</div><div><span>Value at maturity</span>LKR '+f0(c.mat)+'</div></div>'
+      +'<div class="fdgrid g8"><div><span>'+(x.type==="tb"?'Amount paid':'Amount')+'</span>LKR '+f0(x.amt)+'</div><div><span>'+(x.type==="tb"?'Yield':'Rate')+'</span>'+x.rate.toFixed(2)+'% a year</div><div><span>Matures</span>'+esc(fmtD(x.end))+'</div><div><span>Gross interest</span>LKR '+f0(c.gross)+'</div><div><span>WHT'+(c.wp>0?' ('+c.wp+'%)':'')+'</span>'+(c.wp>0?'LKR '+f0(c.wa):'None deducted')+'</div><div><span>Net interest</span>LKR '+f0(c.net)+'</div><div><span>Earned so far (net)</span>LKR '+f0(c.sofar)+'</div><div><span>Value at maturity</span>LKR '+f0(c.mat)+'</div></div>'
       +'<div class="fdbar" aria-hidden="true"><i style="width:'+c.pct.toFixed(1)+'%"></i></div>'
       +'<div class="fdact">'+(c.left>=0?'<button type="button" class="linkbtn" data-ics="'+x.id+'">Remind me</button>':'')
       +(c.left<=30?'<button type="button" class="linkbtn" data-rates="1">See today&rsquo;s rates</button>':'')
@@ -1398,7 +1399,7 @@ if("serviceWorker" in navigator&&location.protocol.indexOf("http")===0)navigator
   amt.addEventListener("input",function(){var d=amt.value.replace(/[^\d]/g,"");amt.value=d?(+d).toLocaleString("en-LK"):""});
   $("fdval").addEventListener("input",function(){var d=this.value.replace(/[^\d]/g,"");this.value=d?(+d).toLocaleString("en-LK"):""});
   $("fdstart").value=iso(today());
-  function sw(){var ty=$("fdtype").value,tb=ty==="tb",ut=ty==="ut";$("fdform").classList.toggle("ut",ut);$("fdratew").hidden=ut;$("fdvalw").hidden=!ut;$("fdrate").required=!ut;$("fdend").required=!ut;$("fdendl").textContent=ut?"Review date":"Maturity date";$("fdratel").textContent=tb?"Yield (% p.a.)":"Rate (% p.a.)";$("fdbank").placeholder=ut?"Fund name":tb?"Bank or dealer":"Bank name";$("fdamtl").textContent=ut?"Invested (LKR)":tb?"Amount paid (LKR)":"Amount (LKR)"}
+  function sw(){var ty=$("fdtype").value,tb=ty==="tb"||ty==="tbf",ut=ty==="ut";$("fdform").classList.toggle("ut",ut);$("fdratew").hidden=ut;$("fdvalw").hidden=!ut;$("fdrate").required=!ut;$("fdend").required=!ut;$("fdendl").textContent=ut?"Review date":"Maturity date";$("fdratel").textContent=tb?"Yield (% p.a.)":"Rate (% p.a.)";$("fdbank").placeholder=ut?"Fund name":tb?"Bank or dealer":"Bank name";$("fdamtl").textContent=ut?"Invested (LKR)":ty==="tbf"?"Face value (LKR)":tb?"Amount paid (LKR)":"Amount (LKR)"}
   $("fdtype").addEventListener("change",sw);
   $("fdform").addEventListener("submit",function(e){
     e.preventDefault();
@@ -1407,9 +1408,11 @@ if("serviceWorker" in navigator&&location.protocol.indexOf("http")===0)navigator
     else if(!bank||!a||isNaN(r)||!s||!en){msg("Fill in every box.",1);return}
     if(r<0||r>40){msg("Check the rate. It should be between 0 and 40.",1);return}
     if(en&&pd(en)<=pd(s)){msg(ty==="ut"?"The review date must be after the start date.":"The maturity date must be after the start date.",1);return}
+    var pm="";
+    if(ty==="tbf"){var dd=days(pd(s),pd(en)),face=a;a=Math.round(face/(1+r/100*dd/364));ty="tb";pm=" Amount to pay worked out as LKR "+f0(a)+" for a face value of LKR "+f0(face)+"."}
     var l=load().slice();
     l.push({id:Date.now().toString(36)+Math.random().toString(36).slice(2,6),bank:bank,amt:a,rate:r,start:s,end:en,type:ty,val:ty==="ut"&&vv>0?vv:null});
-    store(l);$("fdform").reset();sw();$("fdstart").value=iso(today());msg("Added. Tap Remind me to put the maturity date in your calendar.");render();
+    store(l);$("fdform").reset();sw();$("fdstart").value=iso(today());msg("Added."+pm+" Tap Remind me to put the maturity date in your calendar.");render();
   });
   $("fdout").addEventListener("click",function(e){
     var t=e.target.closest("button");if(!t)return;
@@ -1425,7 +1428,7 @@ if("serviceWorker" in navigator&&location.protocol.indexOf("http")===0)navigator
     if(!l.length){msg("You have no upcoming dates to remind you about.",1);return}
     ics(l,"my-fd-reminders.ics");msg("Open the downloaded file to add "+l.length+" reminder"+(l.length===1?"":"s")+" to your calendar.");
   });
-  $("fdexp").addEventListener("click",function(){dl(JSON.stringify({v:1,fds:load()},null,1),"my-fds.json","application/json");msg("Saved. Keep this file somewhere safe. Use Load a saved list to bring it back.")});
+  $("fdexp").addEventListener("click",function(){dl(JSON.stringify({v:1,fds:load()},null,1),"my-fds.json","application/json");msg("Saved. Keep this file somewhere safe. Use Restore my list to bring it back.")});
   $("fdimpb").addEventListener("click",function(){$("fdimp").click()});
   $("fdimp").addEventListener("change",function(ev2){
     var f=ev2.target.files[0];if(!f)return;var rd=new FileReader();
