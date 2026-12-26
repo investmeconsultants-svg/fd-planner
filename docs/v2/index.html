@@ -458,17 +458,7 @@ table.rt th,table.lv th{text-transform:none}
 </section>
 <label for="risk">Risk profile</label>
 <select id="risk"><option value="conservative">Conservative</option><option value="balanced" selected>Balanced</option><option value="aggressive">Aggressive</option></select>
-<details class="mini adv"><summary>Advanced settings</summary>
-<label for="tb">T-bill auction yield (% a year)<button class="i" type="button" aria-label="More information" data-src="tbhint">i</button></label>
-<input id="tb" type="number" step="0.01" value="9.95">
-<p class="hint tiptext" id="tbhint">Enter the yield for the same tenure (91, 182 or 364 days) from the Central Bank auction result.</p>
-<label for="tbm">Dealer margin (points below auction yield)<button class="i" type="button" aria-label="More information" data-tip="The yield above is the Central Bank auction result. A dealer or bank usually quotes its own rate. Enter how many points lower it is, and the plan will use that.">i</button></label>
-<input id="tbm" type="number" step="0.05" min="0" value="0">
-<label for="wf">Withholding tax on FDs and unit trusts (%)<button class="i" type="button" aria-label="More information" data-tip="The same rate is taken off fixed deposit and unit trust returns. T-bill interest has no withholding tax, because none is withheld at source on Treasury bills. Confirm the rate with the Inland Revenue Department.">i</button></label>
-<input id="wf" type="number" step="0.5" value="10">
-<label for="wt">WHT on Treasury bills (%)<button class="i" type="button" aria-label="More information" data-tip="For Treasury bills and bonds, no withholding tax (WHT) is deducted. The interest you earn must be declared in your personal income tax return and is taxed at your applicable income tax rate. For a T-bill, the return is the face value received at maturity minus the purchase price. A gain from selling before maturity may be subject to capital gains tax, which is 15% for individuals since 3 June 2026. Confirm with the Inland Revenue Department. This box is 0 because no WHT is deducted. Enter a rate only if you want to test a different figure.">i</button></label>
-<input id="wt" type="number" step="0.5" value="0">
-</details>
+
 
 <p class="hint" id="jmsg">Starting...</p>
 
@@ -500,6 +490,16 @@ table.rt th,table.lv th{text-transform:none}
 </div>
 <details class="mini"><summary>Choose which products to use</summary>
 <p class="hint"><label class="ck"><input type="checkbox" id="a_bank" checked> Banks</label> <label class="ck"><input type="checkbox" id="a_tb" checked> Treasury bills</label> <label class="ck"><input type="checkbox" id="a_fc" checked> Finance companies</label> <label class="ck"><input type="checkbox" id="a_ut" checked> Unit trusts</label></p></details>
+<div class="ctl" id="taxrow">
+<div id="wfbox"><label for="wf">Withholding tax on interest (%)<button class="i" type="button" aria-label="More information" data-tip="The same rate is taken off fixed deposit and unit trust interest, and the plan shows returns after it. It is set to 10%. Change it if your rate is different, for example if you are exempt. No tax is withheld at source on Treasury bills, so they are shown with no withholding tax. Confirm the rate with the Inland Revenue Department.">i</button></label>
+<input id="wf" type="number" step="0.5" min="0" max="99" value="10">
+<p class="hint" style="margin-top:4px">Fixed deposits and unit trusts. Treasury bills: none withheld.</p></div>
+<div id="tbbox" style="display:none"><label for="tb">Treasury bill rate (% a year)<button class="i" type="button" aria-label="More information" data-src="tbhint">i</button></label>
+<input id="tb" type="number" step="0.01" value="9.95">
+<p class="hint" style="margin-top:4px">Filled in from the latest Central Bank auction. If your dealer quotes a different rate, type it here.</p>
+<p class="hint tiptext" id="tbhint">Enter the yield for the same tenure (91, 182 or 364 days) from the Central Bank auction result.</p></div>
+</div>
+<input id="tbm" type="hidden" value="0"><input id="wt" type="hidden" value="0">
 <div id="aout"></div>
 <div class="more" id="liverates"><h2 class="lrh">Live rates</h2>
 <label for="inst">View live rates for<button class="i" type="button" aria-label="More information" data-tip="Rates are taken from published bank, finance company and dealer rates. A pass shows the last updated time. Without a pass you see saved snapshot rates, which may be old.">i</button></label>
@@ -721,8 +721,9 @@ function updateDesc(){
   el.innerHTML='<b>'+escH(when)+'</b>'+(pass?'<br>Market rates are updated twice a day.':'')+'<details class="ndrop"><summary>About these rates</summary><p class="note">'+escH(t)+'</p><p class="note">'+escH(KIND==="ut"?DESC_TIP_UT:DESC_TIP)+'</p></details>';
 }
 function escH(t){return String(t).replace(/&/g,"&amp;").replace(/</g,"&lt;")}
+function updTBBox(){const b=$("tbbox");if(!b)return;const p=$("aprof").value;b.style.display=($("a_tb").checked&&!!tbTenor()&&p!=="fdonly"&&p!=="utonly")?"":"none"}
 function run(){
-  updateDesc();
+  updTBBox();updateDesc();
   if(KIND==="ut"){ /* the plan and recommendations stay on screen: they are built from the bank, finance company, Treasury bill and unit trust data, not from the table below */
     const k=KIND,nm=NAMES;KIND="bank";NAMES=BANK_NAMES;
     try{run2()}finally{KIND=k;NAMES=nm}
