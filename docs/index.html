@@ -2,15 +2,14 @@
 <!-- © 2026 InvestMe Consultants. All rights reserved. This page, its code, text and design may not be copied, scraped, reproduced or resold without written permission. -->
 <html lang="en">
 <head>
-<meta name="robots" content="noindex, nofollow">
 <meta name="author" content="InvestMe Consultants">
 <meta name="copyright" content="© 2026 InvestMe Consultants. All rights reserved.">
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<link rel="icon" type="image/png" href="../favicon.png">
-<link rel="manifest" href="../manifest.webmanifest">
+<link rel="icon" type="image/png" href="favicon.png">
+<link rel="manifest" href="manifest.webmanifest">
 <meta name="theme-color" content="#02675f">
-<link rel="apple-touch-icon" href="../apple-touch-icon.png">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="FD planner">
@@ -366,6 +365,7 @@ main{padding-top:20px}
 header.site{margin:0 0 16px}
 .brand{align-items:center;gap:18px;margin:0 0 14px}
 .brand img{height:84px;border-radius:14px;padding:6px;box-shadow:var(--shadow)}
+.logolink{display:flex;flex:none;border-radius:14px;transition:transform .15s}.logolink:hover{transform:scale(1.04)}.logolink:focus-visible{outline:2px solid var(--fd);outline-offset:3px}
 .brand>div,.brand h1,.brand .sub{text-align:left!important}
 .brand h1{font-size:clamp(26px,4.2vw,38px);letter-spacing:-.01em;margin:0 0 4px;text-align:left}
 .brand .sub{margin:0;font-size:16px;max-width:62ch}
@@ -426,7 +426,7 @@ table.rt th,table.lv th{text-transform:none}
 </head>
 <body>
 <main>
-<header class="site"><div class="brand"><img src="../logo.jpg" alt="InvestMe Consultants" width="103" height="72"><div><h1>InvestMe Fixed Income Planner</h1><p class="sub">Enter an amount and a period to see how your money could be spread across banks, Treasury bills and more.</p></div></div><ul class="chips"><li><svg viewBox="0 0 16 16" width="14" height="14" aria-hidden="true"><path d="M3 8.5l3.2 3L13 4.5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>Rates from published bank and dealer rates</li><li><svg viewBox="0 0 16 16" width="14" height="14" aria-hidden="true"><path d="M3 8.5l3.2 3L13 4.5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>Your saved list stays on your device</li></ul></header>
+<header class="site"><div class="brand"><a class="logolink" href="https://investmeconsultants.com/" aria-label="InvestMe Consultants home page" title="Go to investmeconsultants.com"><img src="logo.jpg" alt="InvestMe Consultants" width="103" height="72"></a><div><h1>InvestMe Fixed Income Planner</h1><p class="sub">Enter an amount and a period to see how your money could be spread across banks, Treasury bills and more.</p></div></div><ul class="chips"><li><svg viewBox="0 0 16 16" width="14" height="14" aria-hidden="true"><path d="M3 8.5l3.2 3L13 4.5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>Rates from published bank and dealer rates</li><li><svg viewBox="0 0 16 16" width="14" height="14" aria-hidden="true"><path d="M3 8.5l3.2 3L13 4.5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>Your saved list stays on your device</li></ul></header>
 <div class="topbar" id="tbar" role="status"><span id="tbtxt">You are using the free preview.</span><a href="#passbox" id="tblink">Unlock the full plan</a></div>
 
 
@@ -1365,9 +1365,9 @@ function buildFin(){
   if(KIND==="fin")NAMES=FIN_NAMES;
 }
 async function loadFin(){
-  try{const r=await fetch("finance_rates.json?t="+Date.now());if(r.ok)FIN=await r.json()}catch(e){}
-  try{const r=await fetch("finance_live.json?t="+Date.now());if(r.ok)FLIVE=await r.json()}catch(e){}
-  try{const r=await fetch("finance_special.json?t="+Date.now());if(r.ok)SPECIAL=await r.json()}catch(e){}
+  try{const r=await fetch("v2/finance_rates.json?t="+Date.now());if(r.ok)FIN=await r.json()}catch(e){}
+  try{const r=await fetch("v2/finance_live.json?t="+Date.now());if(r.ok)FLIVE=await r.json()}catch(e){}
+  try{const r=await fetch("v2/finance_special.json?t="+Date.now());if(r.ok)SPECIAL=await r.json()}catch(e){}
   buildFin();await loadUT();await loadTB();
 }
 function finMsg(){
@@ -1379,9 +1379,9 @@ function finMsg(){
 
 let TBSAVED=null,TBLIVE=null,TBEDIT=false;
 async function loadTB(){
-  try{const r=await fetch("../tbill_auction_saved.json?t="+Date.now());if(r.ok)TBSAVED=await r.json()}catch(e){}
+  try{const r=await fetch("tbill_auction_saved.json?t="+Date.now());if(r.ok)TBSAVED=await r.json()}catch(e){}
   TBLIVE=null;
-  if(pass){try{const r=await fetch("../tbill_auction_live.json?t="+Date.now());if(r.ok)TBLIVE=await r.json()}catch(e){}}
+  if(pass){try{const r=await fetch("tbill_auction_live.json?t="+Date.now());if(r.ok)TBLIVE=await r.json()}catch(e){}}
 }
 function tbData(){
   const l=pass&&TBLIVE&&TBLIVE.latest;
@@ -1406,9 +1406,9 @@ function applyTB(){
 }
 let UT=null,UTLIVE=null;
 async function loadUT(){
-  try{const r=await fetch("../unit_trusts.json?t="+Date.now());if(r.ok)UT=await r.json()}catch(e){}
+  try{const r=await fetch("unit_trusts.json?t="+Date.now());if(r.ok)UT=await r.json()}catch(e){}
   UTLIVE=null;
-  if(pass){try{const r=await fetch("../unit_trusts_live.json?t="+Date.now());if(r.ok)UTLIVE=await r.json()}catch(e){}}
+  if(pass){try{const r=await fetch("unit_trusts_live.json?t="+Date.now());if(r.ok)UTLIVE=await r.json()}catch(e){}}
 }
 function utDate(s){if(!s)return"";const d=new Date(s);return isNaN(d)?s:d.toLocaleDateString("en-GB",{day:"numeric",month:"short",year:"numeric"})}
 function renderUT(){
@@ -1437,7 +1437,7 @@ function setMode(){
   $("finnote").style.display="none";$("ratesnote").style.display="none";updateDesc();
 }
 let MANUAL=null;
-async function loadManual(){try{const r=await fetch("../manual_rates.json?t="+Date.now());if(r.ok)MANUAL=await r.json()}catch(e){}}
+async function loadManual(){try{const r=await fetch("manual_rates.json?t="+Date.now());if(r.ok)MANUAL=await r.json()}catch(e){}}
 function mergeManual(){
   if(!MANUAL||!MANUAL.banks)return;
   Object.entries(MANUAL.banks).forEach(([n,b])=>{
@@ -1462,7 +1462,7 @@ function apply(s,mode){
 async function poll(force){
   if(!pass){lastMsg="Free preview. These are saved snapshot rates, not live.";run();return}
   let s=null,mode="";
-  try{const r=await fetch("../rates.json?t="+Date.now());if(r.ok){s=await r.json();mode="static"}}catch(e){}
+  try{const r=await fetch("rates.json?t="+Date.now());if(r.ok){s=await r.json();mode="static"}}catch(e){}
   if(!s){try{const r=await fetch("/api/state"+(force?"?refresh=1":""));if(r.ok){s=await r.json();mode="live"}}catch(e){}}
   if(!s){lastMsg="Live data is not available yet, so the saved snapshot is shown.";run();return}
   await loadFin();apply(s,mode);await loadManual();mergeManual();recheck();renderPass();run();
@@ -1516,7 +1516,7 @@ buildChat();
 (async function start(){
   loadInputs();renderPass();run();
   await loadFin();setInterval(()=>{if(pass){loadFin().then(run);const c=stored();if(c)claim(c).then(x=>{if(x.ok===false)endPass(x.msg)})}},36e5);
-  try{const r=await fetch("../pass_public.json?t="+Date.now());if(r.ok)pubKey=await r.json()}catch(e){}
+  try{const r=await fetch("pass_public.json?t="+Date.now());if(r.ok)pubKey=await r.json()}catch(e){}
   try{const r=await fetch("pass_server.json?t="+Date.now());if(r.ok){const j=await r.json();PASS_API=String(j.url||"");SUBSCRIBE_URL=String(j.subscribe||"");MANAGE_URL=String(j.manage||"")}}catch(e){}
   const c=stored();
   if(c)await tryCode(c,true);
@@ -1526,7 +1526,7 @@ buildChat();
   }catch(e){}
   renderPass();poll(false);
 })();
-if("serviceWorker" in navigator&&location.protocol.indexOf("http")===0)navigator.serviceWorker.register("../sw.js").catch(()=>{});
+if("serviceWorker" in navigator&&location.protocol.indexOf("http")===0)navigator.serviceWorker.register("sw.js").catch(()=>{});
 </script>
 <script>
 (function(){
