@@ -58,14 +58,14 @@
   {
    "name": "PMF",
    "url": "https://pmf.lk/en/fixed-deposit/",
-   "rating": "",
+   "rating": "LRA BB",
    "ctx": "^interest rates for fixed deposits$",
    "col": 4
   },
   {
    "name": "Softlogic Finance",
    "url": "https://softlogicfinance.lk/fixed-deposit-rates/",
-   "rating": "",
+   "rating": "ICRA BB",
    "col": 2
   }
  ]
