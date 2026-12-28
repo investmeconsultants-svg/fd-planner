@@ -146,7 +146,7 @@
    }
   },
   "Central Finance": {
-   "as_of": "2026-12-01",
+   "as_of": "2026-12-28",
    "effective": "2026-07-17",
    "source": "https://cf.lk/interest-rates/",
    "rating": "Fitch A(lka)",
@@ -154,68 +154,97 @@
    "rates": {
     "9": {
      "rate": 10.12,
-     "basis": "AER"
+     "basis": "AER",
+     "nominal": 10.0
     },
     "12": {
      "rate": 11.5,
-     "basis": "AER"
+     "basis": "AER",
+     "nominal": 11.5
+    },
+    "13": {
+     "rate": 11.94,
+     "basis": "AER",
+     "nominal": 12.0
+    },
+    "18": {
+     "rate": 11.67,
+     "basis": "AER",
+     "nominal": 12.0
     },
     "24": {
      "rate": 11.58,
-     "basis": "AER"
+     "basis": "AER",
+     "nominal": 12.25
     },
     "36": {
      "rate": 11.6,
-     "basis": "AER"
+     "basis": "AER",
+     "nominal": 13.0
     },
     "48": {
      "rate": 11.4,
-     "basis": "AER"
+     "basis": "AER",
+     "nominal": 13.5
     },
     "60": {
      "rate": 11.2,
-     "basis": "AER"
+     "basis": "AER",
+     "nominal": 14.0
     }
    }
   },
   "Dialog Finance": {
-   "as_of": "2026-12-01",
+   "as_of": "2026-12-28",
    "effective": "2026-09-08",
-   "source": "https://www.dialogfinance.lk/rates-and-charges.php#fixed-deposit",
+   "source": "https://www.dialogfinance.lk/about-us/rates-and-charges",
    "rating": "",
    "kind": "Non-senior citizens, interest paid at maturity",
    "rates": {
     "1": {
      "rate": 6.17,
-     "basis": "AER"
+     "basis": "AER",
+     "nominal": 6.0
     },
     "3": {
-     "rate": 9.31,
-     "basis": "AER"
+     "rate": 10.92,
+     "basis": "AER",
+     "nominal": 10.5
     },
     "6": {
-     "rate": 9.73,
-     "basis": "AER"
+     "rate": 11.3,
+     "basis": "AER",
+     "nominal": 11.0
     },
     "12": {
-     "rate": 11.0,
-     "basis": "AER"
+     "rate": 11.5,
+     "basis": "AER",
+     "nominal": 11.5
+    },
+    "18": {
+     "rate": 11.67,
+     "basis": "AER",
+     "nominal": 12.0
     },
     "24": {
      "rate": 11.36,
-     "basis": "AER"
+     "basis": "AER",
+     "nominal": 12.0
     },
     "36": {
      "rate": 11.2,
-     "basis": "AER"
+     "basis": "AER",
+     "nominal": 12.5
     },
     "48": {
      "rate": 11.04,
-     "basis": "AER"
+     "basis": "AER",
+     "nominal": 13.0
     },
     "60": {
      "rate": 10.53,
-     "basis": "AER"
+     "basis": "AER",
+     "nominal": 13.0
     }
    }
   },
