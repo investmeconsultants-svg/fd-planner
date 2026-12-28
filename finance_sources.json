@@ -32,21 +32,6 @@
    "bare_months": true
   },
   {
-   "name": "Central Finance",
-   "url": "https://cf.lk/interest-rates/",
-   "rating": "Fitch A(lka)",
-   "ctx": "cf term",
-   "col": -1,
-   "text_col": -1
-  },
-  {
-   "name": "Dialog Finance",
-   "url": "https://www.dialogfinance.lk/about-us/rates-and-charges",
-   "rating": "",
-   "ctx": "non-senior",
-   "col": -1
-  },
-  {
    "name": "CDB",
    "url": "https://www.cdb.lk/products/cards/fd/cdb-dsfd",
    "rating": "Fitch BBB(lka)",
