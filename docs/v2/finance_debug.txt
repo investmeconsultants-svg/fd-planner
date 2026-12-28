@@ -18,12 +18,6 @@
        row: Period | Monthly | Annually | Maturity
        row: Months | Simple | AER | Simple | AER | Simple | AER
        row: 1 | 7.72% | 8.00% | - | - | 7.72% | 8.00%
-== Central Finance == FAILED, kept old read: Page failed to load: Page.goto: net::ERR_SOCKET_NOT_CONNECTED at https://cf.lk/interest-rates/
-Call log:
-  - navigating t
-== Dialog Finance == FAILED, kept old read: No usable rates table found
-   page title: 403 Forbidden; visible text 13 characters; start: 403 Forbidden
-   no table matched heading 'non-senior' (0 tables on the page)
 == CDB == ok, 13 tenures
    extra table 'Special Tenures': added tenures 13, 25
    nominal read for 5 of 13 tenures
