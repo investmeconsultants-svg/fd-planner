@@ -1,49 +1,8 @@
-== People's Bank == ok
--- table, heading: Fixed deposits (Minimum deposit Rs. 5,000/-)
-Period | At Maturity p.a. | Monthly p.a.
-01 Month | 7.00% 7.23% (AER) | -
-03 Months | 7.50% 7.71%(AER) | 7.25% 7.50%(AER)
-06 Months | 7.75% 7.90%(AER) | 7.50% 7.76%(AER)
-12 Months | 8.75% 8.75%(AER) | 8.45% 8.79%(AER)
-24 Months | 9.50% 9.09%(AER) | 8.75% 9.11%(AER)
-36 Months | 10.00% 9.14%(AER) | 8.80% 9.16%(AER)
-48 Months | 10.50% 9.16%(AER) | 8.80% 9.16%(AER)
-60 Months | 11.00% 9.16%(AER) | 8.80% 9.16%(AER)
--- table, heading: "People's Wealth" Fixed Deposit (Minimum deposit Rs. 250,000/-)
-Applicable for f
-Period | At Maturity p.a. | Monthly p.a.
-2 Years | 10.00% 9.54% (AER) | 9.15% 9.54% (AER)
-3 Years | 10.50% 9.55%(AER) | 9.15% 9.54%(AER)
-4 Years | 11.00% 9.54%(AER) | 9.15% 9.54%(AER)
-5 Years | 11.50% 9.51%(AER) | 9.10% 9.49%(AER)
--- table, heading: Interest rates for Co-operative sector (Minimum deposit Rs. 5,000/-)
-Term | Co-operative sector (%)
-Period | At Maturity p.a | Monthly p.a.
-01 Month | 8.00% 8.30%(AER) | -
-03 Months | 8.50% 8.77% (AER) | -
-06 Months | 8.75% 8.94%(AER) | -
-12 Months | 9.75% 9.75%(AER) | 9.35% 9.76%(AER)
-24 Months | 10.50% 10.00%(AER) | 9.60% 10.03%(AER)
-36 Months | 11.00% 9.97%(AER) | 9.55% 9.98%(AER)
-48 Months | 11.50% 9.92%(AER) | 9.50% 9.92%(AER)
-60 Months | 12.00% 9.86%(AER) | 9.45% 9.87%(AER)
--- table, heading: Interest Rates For Samurdhi (Minimum Deposit Rs.5,000/-)
-Period | At Maturity p.a. | Monthly p.a.
-01 Month | 7.00% 7.23%(AER) | -
-03 Months | 7.50% 7.71%(AER) | -
-06 Months | 7.75% 7.90%(AER) | -
-12 Months | 8.75% 8.75%(AER) | 8.45% 8.79%(AER)
--- table, heading: Parinatha Interest Rates (Minimum Deposit Rs.5,000/-)
-Period | At Maturity p.a. | Monthly p.a.
-06 Months | 7.75% 7.90%(AER) | 7.60% 7.87%(AER)
-12 Months | 8.75% 8.75%(AER) | 8.45% 8.79%(AER)
-24 Months | 9.50% 9.09%(AER) | 8.75% 9.11%(AER)
--- table, heading: 8.75%
-9.11%(AER)
-Period | At Maturity p.a. | Monthly p.a.
-06 Months | 8.00% 8.16%(AER) | 7.85% 8.14%(AER)
-12 Months | 9.00% 9.00%(AER) | 8.65% 9.00%(AER)
-24 Months | 9.75% 9.32%(AER) | 8.95% 9.33%(AER)
+== People's Bank == No FD rates found on the page
+-- page title: Request Rejected
+-- first text: The requested URL was rejected. Please consult with your administrator.
+-- first text: Your support ID is: 1763206576229645688
+-- first text: [Go Back]
 == NSB == ok
 -- table, heading: Savings Deposits W.E.F. 03/12/2026
 Details | Minimum Deposit | Annual Interest Rate(%) | Method of Interest Calculation | Payment of Interest | Effective Interest Rate(%)
@@ -143,36 +102,7 @@ Period | Monthly | Quarterly | Semi Annually | Annually | Maturity | AER
 3 Months | - | - | - | - | 9.25% | 9.58%
 6 Months | - | - | - | - | 10.00% | 10.25%
 12 Months | 10.05% | - | - | - | 10.50% | 10.50%
-== Sampath == ok
--- table, heading: Sampath Bank branches with special limits for minimum deposits:
-Type of Account | Headquarters Branch | Colombo Super Branch
-Personal/Business | Rs. 50,000/- | Rs. 50,000/-
--- table, heading: Colombo Super Branch
-Typeof Account | Headquarters Branch | Colombo Super Branch
-Personal /Business | Rs. 50,000/- | Rs. 50,000/-
--- table, heading: Colombo Super Branch
-Type of Account | Headquarters Branch(Rs.) | Colombo Super Branch(Rs.)
-Personal / Business | 50,000/- | 50,000/-
--- table, heading: Colombo Super Branch(Rs.)
-Period | Interest Paid at Maturity (Rate per annum) | Interest Paid at Monthly (Rate per annum) | Interest Paid Annually (Rate per annum)
-1 Month | 8% (AER 8.3%) | - | -
-2 Months | 8.25% (AER 8.54%) | - | -
-75 Days | 10.75% (AER 11.22%) | - | -
-3 Months | 9% (AER 9.31%) | - | -
-100 Days | 10% (AER 10.37%) | - | -
-4 Months | 11% (AER 11.41%) | - | -
-6 Months | 9.75% (AER 9.99%) | - | -
-200 Days | 10% (AER 10.23%) | - | -
-7 Months | 11% (AER 11.25%) | - | -
-300 Days | 10.25% (AER 10.34%) | - | -
-12 Months | 10% (AER 10%) | 9.55% (AER 9.98%) | -
-13 Months | 10.5% (AER 10.46%) | 9.9% (AER 10.37%) | -
-400 Days | 10% (AER 9.95%) | - | -
-15 Months | 11.25% (AER 11.1%) | 10.5% (AER 11.03%) | -
-24 Months | 11.25% (AER 10.68%) | 10.1% (AER 10.6%) | 10.6% (AER 10.6%)
-36 Months | 11% (AER 9.97%) | 9.5% (AER 9.95%) | 9.95% (AER 9.95%)
-48 Months | 12% (AER 10.3%) | 9.75% (AER 10.23%) | 10.25% (AER 10.25%)
-60 Months | 12.5% (AER 10.2%) | 9.5% (AER 9.96%) | 10% (AER 10%)
+== Sampath == Page failed to load: Page.evaluate: Execution context was destroyed, most likely because of a navigation
 == NDB == ok
 -- table, heading: Foreign Currency Fixed Deposits
 Last Updated On: 2026-12-18
@@ -330,7 +260,36 @@ AER | 4.64% | 3.92% | 2.96% | - | 4.16% | - | - | - | - | - | - | - | -
 AER | 4.54% | 3.85% | 3.15% | - | 4.31% | - | - | - | - | - | - | - | -
 3 Years- Annually | 4.54% | 3.85% | 3.15% | - | 4.31% | - | - | - | - | - | - | - | -
 AER | 4.54% | 3.85% | 3.15% | - | 4.31% | - | - | - | - | - | - | - | -
-== Seylan == Page failed to load: Page.evaluate: Execution context was destroyed, most likely because of a navigation
+== Seylan == ok
+-- table, heading: 21.10.2026 w.e.f
+ | Interest Rate % p.a. | AER %
+Below LKR 999.99 | 0.00 | 0.00
+LKR 1,000.00 to LKR 9,999.99 | 2.00 | 2.02
+LKR 10,000.00 & above | 2.50 | 2.53
+-- table, heading: w.e.f. 21.10.2026
+ | Interest Rate % p.a. | AER %
+Minor Savings | 4.00 | 4.07
+-- table, heading: w.e.f. 21.10.2026
+ | Interest Rate % p.a. | AER %
+Seylfie Youth Account | 3.00 | 3.04
+-- table, heading: w.e.f. 21.10.2026
+Amount | Interest Rate % p.a. | AER %
+Below LKR 9,999 | 2.00 | 2.02
+LKR 10,000 to LKR 99,999 | 2.50 | 2.53
+Above LKR 100,000 | 3.00 | 3.04
+-- table, heading: w.e.f. 21.10.2026
+Account Balance | Interest Rate % p.a. | AER %
+Below 999.99 | 0.00 | -
+LKR 1,000 - LKR 9,999 | 2.00 | 2.02
+LKR 10,000 - LKR 49,999 | 2.50 | 2.53
+LKR 50,000/- and above | 3.00 | 3.04
+-- table, heading: Money Market Savings Account
+Amount | Interest Rate % p.a. | AER %
+Below LKR 9,999 | 0.00 | 0.00
+LKR 10,000 - LKR 499,999 | 2.50 | 2.53
+LKR 500,000 - LKR 999,999 | 5.25 | 5.38
+LKR 1,000,000 - LKR 9,999,999 | 6.25 | 6.43
+LKR 10,000,000 & above | 7.00 | 7.23
 == Nations Trust == ok
 -- table, heading: Fixed Deposit Rates
 Currency | Deposit type | 1 Month | 3 Month | 6 Month | 12 Month | 24 Month | 36 Month | 48 Month | 60 Month
@@ -360,7 +319,7 @@ Fixed Deposit – Annually (Rate per annum) |  |  |  |  | 3.65% (AER 3.65) | 3.8
 -- first text: Customer Contact Centre
 -- first text: +94 11 466 7222
 -- first text: Reference ID
--- first text: d6dfa1b0-65b0-44a2-9d18-4fbf1c39cc1b
+-- first text: be83fc85-8d84-4683-8a52-8f01c2a98197
 -- first text: Never share your password, PIN or OTP with anyone.
 -- first text: Pan Asia Bank PLC
 == Union Bank == ok
@@ -379,9 +338,9 @@ Premature withdrawals (penal rate) 1.00% |  |  |  |
 == Cargills Bank == No FD rates found on the page
 -- page title: Error Page
 -- first text: The requested URL was rejected. Please consult with your administrator.
--- first text: Your support ID is d60b06be-d442-432e-9bfb-37530151d142
+-- first text: Your support ID is fb33bcad-c55a-4929-993b-9158f8968479
 -- first text: Error 403 - Forbidden
--- first text: F5 site: wes-sea
+-- first text: F5 site: c-dc12-ash
 -- first text: [Go Back]
 == SDB == ok
 -- table, heading: Toggle navigation
