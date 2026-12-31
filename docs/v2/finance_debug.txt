@@ -8,11 +8,9 @@
        row: Period |  | Normal |  |  | Senior | 
        row: Monthly | A.E.R | Maturity | A.E.R | Monthly | A.E.R | Maturity | A.E.R
        row: 1 Month | N/A | N/A | 9.00% | 9.38% | N/A | N/A | 9.00% | 9.38%
-== Commercial Credit and Finance == ok, 9 tenures
-   nominal read for 9 of 9 tenures
-       row: Period (Months) | Term | AER | Maturity | AER
-       row: 1 | 0.00% | 0.00% | 9.00% | 9.38%
-       row: 3 | 9.00% | 9.38% | 9.50% | 9.84%
+== Commercial Credit and Finance == FAILED, kept old read: No usable rates table found
+   page title: Attention Required! | Cloudflare; visible text 684 characters; start: Sorry, you have been blocked You are unable to access cclk.lk Why have I been blocked? This website is using a security service to protect itself from online at
+   no table matched heading 'fixed deposits? rates' (0 tables on the page)
 == LOLC Finance == ok, 10 tenures
    nominal read for 10 of 10 tenures
        row: Period | Monthly | Annually | Maturity
