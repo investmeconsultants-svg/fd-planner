@@ -549,6 +549,13 @@ table.rt th,table.lv th{text-transform:none}
 <div class="scroll"><table id="rates"></table></div>
 <p class="hint" id="ratesnote" style="display:none!important">Rates are shown as AER, the yearly rate after compounding.<button class="i" type="button" aria-label="More information" data-tip="Where a bank publishes an AER for the tenure, the AER is used; where only a nominal rate is published, the AER is worked out from it. Rows marked Snapshot are saved rates from an earlier update and are replaced at the next update. Nominal is the simple yearly rate that pays the same at maturity as the AER; it is the figure the bank or company publishes where one was read, otherwise it is worked out from the AER. Net interest is for the tenure you pick, paid at maturity, after withholding tax. Check any rate with the bank before depositing. Deposit insurance covers up to Rs. 1,100,000 per depositor per institution. This is an illustration, not financial advice.">i</button></p>
 </div>
+<div id="fxbox" style="margin-top:20px;border-top:1px solid var(--line);padding-top:12px">
+<h2>Exchange rates</h2>
+<p class="hint">Rupees per 1 unit. Indicative only; confirm with the bank.</p>
+<label for="fxcur">Currency</label>
+<select id="fxcur" style="min-height:46px"><option>USD</option><option>GBP</option><option>EUR</option><option>AUD</option></select>
+<div id="fxout" class="scroll">Exchange rates are available with a pass.</div>
+</div>
 </section>
 </div>
 <section class="card tabpane" id="myfds" role="tabpanel" aria-labelledby="tab_inv" aria-label="My investments" hidden>
@@ -1872,6 +1879,33 @@ u();setInterval(u,1000)})();
 </script>
 <script>
 document.addEventListener("click",function(e){var p=document.getElementById("chatpanel");if(!p||p.hidden)return;if(e.target.closest&&e.target.closest('#chatpanel,#chatfab,#chatbubble,[onclick*="openChat"]'))return;closeChat()});
+</script>
+<script>
+(function(){
+const out=document.getElementById("fxout"),cur=document.getElementById("fxcur");let d=null,was=null;
+const paid=()=>{try{return !!pass}catch(e){return false}};
+const f=v=>v==null?"–":v.toFixed(2);
+function draw(){
+  if(!paid()){out.textContent="Exchange rates are available with a pass.";return}
+  if(!d){out.textContent="Exchange rates are not available yet.";return}
+  out.innerHTML=Object.entries(d).map(([bank,b])=>{
+    const r=b.rates[cur.value],old=!b.read_at||Date.now()-new Date(b.read_at)>864e5;
+    const types=[["Currency notes","notes"],["Cheques / drafts","cheques"],["Telegraphic transfer","tt"]];
+    if(r&&r.other)types.push(["Rate (type not stated)","other"]);
+    const rows=r?types.map(([n,k])=>{const v=r[k]||[];return "<tr><td>"+n+"</td><td>"+f(v[0])+"</td><td>"+f(v[1])+"</td></tr>"}).join("")
+      :'<tr><td colspan="3">No rate available</td></tr>';
+    return "<p><b>"+bank+"</b><br><span class=\"hint\">Last read: "+(b.read_at?b.read_at.slice(0,16).replace("T"," ")+" Sri Lanka time":"never")+"</span>"
+      +(!b.ok||old?'<br><span style="color:var(--warn)">May be out of date.</span>':"")+"</p><table><tr><th>Type</th><th>Bank buys</th><th>Bank sells</th></tr>"+rows+"</table>";
+  }).join("");
+}
+cur.onchange=draw;
+function check(){
+  const on=paid();if(on===was)return;was=on;cur.disabled=!on;
+  if(!on){d=null;draw();return}
+  fetch("fx_rates.json?t="+Date.now()).then(r=>r.json()).then(j=>{d=j;draw()}).catch(draw);
+}
+check();setInterval(check,1000);
+})();
 </script>
 </body>
 </html>
