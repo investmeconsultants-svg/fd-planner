@@ -58,7 +58,7 @@
         ]
       }
     },
-    "ok": true,
+    "ok": false,
     "bank_date": null,
     "read_at": "2027-01-01T21:05+05:30",
     "url": "https://www.combank.lk/rates-tariff"
@@ -124,7 +124,7 @@
     },
     "ok": true,
     "bank_date": null,
-    "read_at": "2027-01-01T21:05+05:30",
+    "read_at": "2027-01-01T21:40+05:30",
     "url": "https://www.dfcc.lk/rates-and-tariff/exchange-rates"
   },
   "NSB": {
@@ -172,7 +172,7 @@
     },
     "ok": true,
     "bank_date": "31/12/2026",
-    "read_at": "2027-01-01T21:05+05:30",
+    "read_at": "2027-01-01T21:40+05:30",
     "url": "https://www.nsb.lk/rates-tarriffs/nsb-exchange-rates/"
   },
   "HNB": {
@@ -204,7 +204,7 @@
     },
     "ok": true,
     "bank_date": "2027-01-01",
-    "read_at": "2027-01-01T21:05+05:30",
+    "read_at": "2027-01-01T21:40+05:30",
     "url": "https://www.hnb.lk/exchange-rates"
   },
   "NDB": {
@@ -268,7 +268,7 @@
     },
     "ok": true,
     "bank_date": "2027-01-01",
-    "read_at": "2027-01-01T21:05+05:30",
+    "read_at": "2027-01-01T21:40+05:30",
     "url": "https://www.ndbbank.com/rates/exchange-rates"
   },
   "Seylan": {
@@ -335,7 +335,7 @@
         ]
       }
     },
-    "ok": true,
+    "ok": false,
     "bank_date": null,
     "read_at": "2027-01-01T21:06+05:30",
     "url": "https://www.nationstrust.com/exchange-rates"
@@ -369,7 +369,7 @@
     },
     "ok": true,
     "bank_date": null,
-    "read_at": "2027-01-01T21:06+05:30",
+    "read_at": "2027-01-01T21:41+05:30",
     "url": "https://www.unionb.com/exchange-rates/"
   },
   "SDB": {
@@ -401,7 +401,7 @@
     },
     "ok": true,
     "bank_date": null,
-    "read_at": "2027-01-01T21:06+05:30",
+    "read_at": "2027-01-01T21:41+05:30",
     "url": "https://www.sdb.lk/en/rates"
   }
 }
