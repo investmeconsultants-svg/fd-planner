@@ -50,13 +50,31 @@ def parse_blocks(text):
              r"Telegraphic\s*Transfers" + n + n)
     result, last = {}, 0
     for m in re.finditer(block, text, re.I):
-        head = text[max(last, m.start() - 120):m.start()].upper()
+        head = text[max(last, m.start() - 160):m.start()]
         last = m.end()
-        code = next((k for k, names in CURRENCIES.items() if any(x in head for x in names)), None)
+        codes = re.findall(r"\b[A-Z]{3}\b", head)   # the code nearest the figures
+        code = codes[-1] if codes and codes[-1] in CURRENCIES else None
         if code:
             v = [number(x) for x in m.groups()]
             result[code] = {"notes": v[0:2], "cheques": v[2:4], "tt": v[4:6]}
     return result
+
+def read_seylan(page):
+    """Each currency is a drop-down: open them one at a time and read what shows."""
+    rates = parse_blocks(page.evaluate("document.body.textContent"))
+    for code, name in (("USD", "US Dollar"), ("GBP", "Sterling Pound"),
+                       ("EUR", "Euro"), ("AUD", "Australian Dollar")):
+        if code in rates:
+            continue
+        try:
+            page.get_by_text(name, exact=True).first.click(timeout=8000)
+            page.wait_for_timeout(2000)
+        except Exception as e:
+            print("  could not open", name, str(e).splitlines()[0])
+        found = parse_blocks(page.inner_text("body"))
+        if code in found:
+            rates[code] = found[code]
+    return rates
 
 def main():
     from playwright.sync_api import sync_playwright
@@ -75,7 +93,7 @@ def main():
                     [...c.querySelectorAll('img')].map(i => i.alt).join(' ')).trim()))""")
                 rates = parse(bank, rows)
                 if not rates and bank == "Seylan":
-                    rates = parse_blocks(page.evaluate("document.body.textContent"))
+                    rates = read_seylan(page)
                 if not rates:
                     raise ValueError("no rate rows matched")
                 date = re.search(r"(?:as (?:at|of)|updated(?: on)?|effective date)\s*:?\s*(\d{4}-\d{2}-\d{2}|\d{1,2}/\d{1,2}/\d{4}|\d{1,2} \w+ \d{4})",
