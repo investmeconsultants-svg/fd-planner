@@ -42,12 +42,29 @@ def parse(bank, rows):
             result[code] = {k: [nums[i] or None, nums[j] or None] for k, (i, j) in cols.items()}
     return result
 
+def parse_blocks(text):
+    """Seylan layout: a currency heading, then Notes, Cheques and Transfers lines."""
+    text = " ".join(text.split())
+    n = r"\s*([\d,]+\.\d+)\s*"
+    block = (r"Currency Notes" + n + n + r"Traveller.{0,30}?Drafts" + n + n +
+             r"Telegraphic\s*Transfers" + n + n)
+    result, last = {}, 0
+    for m in re.finditer(block, text, re.I):
+        head = text[max(last, m.start() - 120):m.start()].upper()
+        last = m.end()
+        code = next((k for k, names in CURRENCIES.items() if any(x in head for x in names)), None)
+        if code:
+            v = [number(x) for x in m.groups()]
+            result[code] = {"notes": v[0:2], "cheques": v[2:4], "tt": v[4:6]}
+    return result
+
 def main():
     from playwright.sync_api import sync_playwright
     data = json.loads(OUT.read_text()) if OUT.exists() else {}
     with sync_playwright() as p:
         browser = p.chromium.launch()
         for bank, (url, _, _) in BANKS.items():
+            rows = []
             try:
                 page = browser.new_page(user_agent=UA, viewport={"width": 1366, "height": 900})
                 page.goto(url, wait_until="domcontentloaded", timeout=60000)
@@ -57,6 +74,8 @@ def main():
                     [...tr.cells].map(c => (c.textContent.trim() + ' ' +
                     [...c.querySelectorAll('img')].map(i => i.alt).join(' ')).trim()))""")
                 rates = parse(bank, rows)
+                if not rates and bank == "Seylan":
+                    rates = parse_blocks(page.evaluate("document.body.textContent"))
                 if not rates:
                     raise ValueError("no rate rows matched")
                 date = re.search(r"(?:as (?:at|of)|updated(?: on)?|effective date)\s*:?\s*(\d{4}-\d{2}-\d{2}|\d{1,2}/\d{1,2}/\d{4}|\d{1,2} \w+ \d{4})",
@@ -67,6 +86,7 @@ def main():
             except Exception as e:
                 data.setdefault(bank, {"rates": {}, "url": url})["ok"] = False
                 print("FAIL", bank, e)
+                print("  rows seen:", len(rows), [r for r in rows if "USD" in " ".join(r).upper() or "DOLLAR" in " ".join(r).upper()][:3])
         browser.close()
     OUT.parent.mkdir(parents=True, exist_ok=True)
     OUT.write_text(json.dumps(data, indent=2))
