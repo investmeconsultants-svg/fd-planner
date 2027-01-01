@@ -1,0 +1,289 @@
+{
+  "Commercial Bank": {
+    "rates": {},
+    "url": "https://www.combank.lk/rates-tariff",
+    "ok": false
+  },
+  "DFCC Bank": {
+    "rates": {
+      "USD": {
+        "notes": [
+          328.25,
+          340.25
+        ],
+        "cheques": [
+          328.25,
+          339.0
+        ],
+        "tt": [
+          329.5,
+          339.0
+        ]
+      },
+      "GBP": {
+        "notes": [
+          412.71,
+          434.71
+        ],
+        "cheques": [
+          413.21,
+          429.66
+        ],
+        "tt": [
+          417.76,
+          429.66
+        ]
+      },
+      "AUD": {
+        "notes": [
+          207.96,
+          224.96
+        ],
+        "cheques": [
+          208.46,
+          221.46
+        ],
+        "tt": [
+          211.46,
+          221.46
+        ]
+      },
+      "EUR": {
+        "notes": [
+          341.33,
+          363.33
+        ],
+        "cheques": [
+          341.83,
+          358.33
+        ],
+        "tt": [
+          346.33,
+          358.33
+        ]
+      }
+    },
+    "ok": true,
+    "bank_date": null,
+    "read_at": "2027-01-01T19:14+05:30",
+    "url": "https://www.dfcc.lk/rates-and-tariff/exchange-rates"
+  },
+  "NSB": {
+    "rates": {
+      "USD": {
+        "notes": [
+          326.5,
+          339.0
+        ],
+        "tt": [
+          330.0,
+          338.0
+        ]
+      },
+      "EUR": {
+        "notes": [
+          340.7561,
+          361.7561
+        ],
+        "tt": [
+          347.8561,
+          360.7561
+        ]
+      },
+      "GBP": {
+        "notes": [
+          410.8627,
+          432.8627
+        ],
+        "tt": [
+          417.1627,
+          431.8627
+        ]
+      },
+      "AUD": {
+        "notes": [
+          207.3819,
+          222.3819
+        ],
+        "tt": [
+          211.7819,
+          220.4819
+        ]
+      }
+    },
+    "ok": true,
+    "bank_date": "31/12/2026",
+    "read_at": "2027-01-01T19:15+05:30",
+    "url": "https://www.nsb.lk/rates-tarriffs/nsb-exchange-rates/"
+  },
+  "HNB": {
+    "rates": {
+      "AUD": {
+        "tt": [
+          211.6972,
+          220.9617
+        ]
+      },
+      "GBP": {
+        "tt": [
+          416.8436,
+          429.7633
+        ]
+      },
+      "EUR": {
+        "tt": [
+          346.269,
+          357.8672
+        ]
+      },
+      "USD": {
+        "tt": [
+          330.5,
+          337.75
+        ]
+      }
+    },
+    "ok": true,
+    "bank_date": "2027-01-01",
+    "read_at": "2027-01-01T19:15+05:30",
+    "url": "https://www.hnb.lk/exchange-rates"
+  },
+  "NDB": {
+    "rates": {
+      "AUD": {
+        "notes": [
+          209.98,
+          222.48
+        ],
+        "cheques": [
+          209.13,
+          222.48
+        ],
+        "tt": [
+          209.98,
+          222.48
+        ]
+      },
+      "EUR": {
+        "notes": [
+          345.75,
+          358.59
+        ],
+        "cheques": [
+          344.36,
+          358.59
+        ],
+        "tt": [
+          345.75,
+          358.59
+        ]
+      },
+      "GBP": {
+        "notes": [
+          415.77,
+          430.51
+        ],
+        "cheques": [
+          414.09,
+          430.51
+        ],
+        "tt": [
+          415.77,
+          430.51
+        ]
+      },
+      "USD": {
+        "notes": [
+          329.4,
+          338.4
+        ],
+        "cheques": [
+          328.07,
+          338.4
+        ],
+        "tt": [
+          329.4,
+          338.4
+        ]
+      }
+    },
+    "ok": true,
+    "bank_date": "2027-01-01",
+    "read_at": "2027-01-01T19:15+05:30",
+    "url": "https://www.ndbbank.com/rates/exchange-rates"
+  },
+  "Seylan": {
+    "rates": {},
+    "url": "https://www.seylan.lk/exchange-rates",
+    "ok": false
+  },
+  "Nations Trust": {
+    "rates": {},
+    "url": "https://www.nationstrust.com/exchange-rates",
+    "ok": false
+  },
+  "Union Bank": {
+    "rates": {
+      "USD": {
+        "tt": [
+          330.25,
+          338.25
+        ]
+      },
+      "EUR": {
+        "tt": [
+          347.2579,
+          358.9171
+        ]
+      },
+      "GBP": {
+        "tt": [
+          414.2656,
+          429.9158
+        ]
+      },
+      "AUD": {
+        "tt": [
+          211.9545,
+          220.9111
+        ]
+      }
+    },
+    "ok": true,
+    "bank_date": null,
+    "read_at": "2027-01-01T19:16+05:30",
+    "url": "https://www.unionb.com/exchange-rates/"
+  },
+  "SDB": {
+    "rates": {
+      "AUD": {
+        "other": [
+          210.07,
+          222.7
+        ]
+      },
+      "EUR": {
+        "other": [
+          343.66,
+          357.73
+        ]
+      },
+      "GBP": {
+        "other": [
+          414.47,
+          429.66
+        ]
+      },
+      "USD": {
+        "other": [
+          330.13,
+          338.32
+        ]
+      }
+    },
+    "ok": true,
+    "bank_date": null,
+    "read_at": "2027-01-01T19:16+05:30",
+    "url": "https://www.sdb.lk/en/rates"
+  }
+}
