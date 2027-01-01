@@ -1,5 +1,5 @@
 {
- "fetched_at": "2026-12-31T19:05:09+00:00",
+ "fetched_at": "2027-01-01T13:13:19+00:00",
  "banks": {
   "People's Bank": {
    "rates": {
@@ -60,11 +60,10 @@
     "100d": null,
     "200d": null
    },
-   "error": "Page failed to load: Page.goto: Timeout 60000ms exceeded.\nCall log:\n  - navigating to \"https://www.peoplesbank.lk/interest-rates/\", waiting u",
+   "error": null,
    "url": "https://www.peoplesbank.lk/interest-rates/",
-   "read_at": "2026-12-31T12:44:00+00:00",
-   "tried_at": "2026-12-31T19:05:09+00:00",
-   "stale": true
+   "read_at": "2027-01-01T13:13:19+00:00",
+   "tried_at": "2027-01-01T13:13:19+00:00"
   },
   "NSB": {
    "rates": {
@@ -109,8 +108,8 @@
    },
    "error": null,
    "url": "https://www.nsb.lk/rates-tarriffs/rupee-deposit-rates/",
-   "read_at": "2026-12-31T19:05:09+00:00",
-   "tried_at": "2026-12-31T19:05:09+00:00"
+   "read_at": "2027-01-01T13:13:19+00:00",
+   "tried_at": "2027-01-01T13:13:19+00:00"
   },
   "Commercial Bank": {
    "rates": {
@@ -166,7 +165,7 @@
    "error": "No FD rates found on the page",
    "url": "https://www.combank.lk/business-banking/domestic-banking/fixed-deposits",
    "read_at": "2026-12-30T12:19:08+00:00",
-   "tried_at": "2026-12-31T19:05:09+00:00",
+   "tried_at": "2027-01-01T13:13:19+00:00",
    "stale": true
   },
   "HNB": {
@@ -210,7 +209,7 @@
      "basis": "AER"
     },
     "48": {
-     "rate": 9.55,
+     "rate": 10.3,
      "basis": "AER"
     },
     "60": {
@@ -222,8 +221,8 @@
    },
    "error": null,
    "url": "https://www.hnb.lk/interest-rates/fixed-deposits",
-   "read_at": "2026-12-31T19:05:09+00:00",
-   "tried_at": "2026-12-31T19:05:09+00:00"
+   "read_at": "2027-01-01T13:13:19+00:00",
+   "tried_at": "2027-01-01T13:13:19+00:00"
   },
   "Sampath": {
    "rates": {
@@ -294,8 +293,8 @@
    },
    "error": null,
    "url": "https://www.sampath.lk/personal-banking/term-deposit-accounts/regular-deposits/Fixed-Deposits?category=personal_banking",
-   "read_at": "2026-12-31T19:05:09+00:00",
-   "tried_at": "2026-12-31T19:05:09+00:00"
+   "read_at": "2027-01-01T13:13:19+00:00",
+   "tried_at": "2027-01-01T13:13:19+00:00"
   },
   "NDB": {
    "rates": {
@@ -351,31 +350,31 @@
    },
    "error": null,
    "url": "https://www.ndbbank.com/rates/interest-rates-on-deposits#fixeddeposits",
-   "read_at": "2026-12-31T19:05:09+00:00",
-   "tried_at": "2026-12-31T19:05:09+00:00"
+   "read_at": "2027-01-01T13:13:19+00:00",
+   "tried_at": "2027-01-01T13:13:19+00:00"
   },
   "DFCC": {
    "rates": {
     "1": {
-     "rate": 7.75,
+     "rate": 8.25,
      "basis": "nominal",
-     "nominal": 7.75
+     "nominal": 8.25
     },
     "3": {
-     "rate": 9.5,
-     "basis": "nominal",
-     "nominal": 9.5
-    },
-    "6": {
-     "rate": 9.75,
-     "basis": "nominal",
-     "nominal": 9.75
-    },
-    "9": null,
-    "12": {
      "rate": 10.0,
      "basis": "nominal",
      "nominal": 10.0
+    },
+    "6": {
+     "rate": 10.25,
+     "basis": "nominal",
+     "nominal": 10.25
+    },
+    "9": null,
+    "12": {
+     "rate": 10.5,
+     "basis": "nominal",
+     "nominal": 10.5
     },
     "13": null,
     "15": null,
@@ -415,8 +414,8 @@
    },
    "error": null,
    "url": "https://www.dfcc.lk/rates-and-tariff?tab=fixed_deposits",
-   "read_at": "2026-12-31T19:05:09+00:00",
-   "tried_at": "2026-12-31T19:05:09+00:00"
+   "read_at": "2027-01-01T13:13:19+00:00",
+   "tried_at": "2027-01-01T13:13:19+00:00"
   },
   "Seylan": {
    "rates": {
@@ -470,8 +469,8 @@
    },
    "error": null,
    "url": "https://www.seylan.lk/interest-rates",
-   "read_at": "2026-12-31T19:05:09+00:00",
-   "tried_at": "2026-12-31T19:05:09+00:00"
+   "read_at": "2027-01-01T13:13:19+00:00",
+   "tried_at": "2027-01-01T13:13:19+00:00"
   },
   "Nations Trust": {
    "rates": {
@@ -527,7 +526,7 @@
    "error": "No FD rates found on the page",
    "url": "https://www.nationstrust.com/deposit-interest-rates",
    "read_at": "2026-12-30T12:19:08+00:00",
-   "tried_at": "2026-12-31T19:05:09+00:00",
+   "tried_at": "2027-01-01T13:13:19+00:00",
    "stale": true
   },
   "Pan Asia": {
@@ -592,7 +591,7 @@
    "error": "No FD rates found on the page",
    "url": "https://www.pabcbank.com/corporate-banking/fixed-deposits/fixed-deposits-3/#cRate",
    "read_at": "2026-12-18T12:22:35+00:00",
-   "tried_at": "2026-12-31T19:05:09+00:00",
+   "tried_at": "2027-01-01T13:13:19+00:00",
    "stale": true
   },
   "Union Bank": {
@@ -644,8 +643,8 @@
    },
    "error": null,
    "url": "https://www.unionb.com/interest-rates/fixed-deposits/",
-   "read_at": "2026-12-31T19:05:09+00:00",
-   "tried_at": "2026-12-31T19:05:09+00:00"
+   "read_at": "2027-01-01T13:13:19+00:00",
+   "tried_at": "2027-01-01T13:13:19+00:00"
   },
   "Cargills Bank": {
    "rates": {
@@ -725,7 +724,7 @@
    "error": "No FD rates found on the page",
    "url": "https://www.cargillsbank.com/deposit-interest-rates",
    "read_at": "2026-12-24T12:28:33+00:00",
-   "tried_at": "2026-12-31T19:05:09+00:00",
+   "tried_at": "2027-01-01T13:13:19+00:00",
    "stale": true
   },
   "SDB": {
@@ -764,7 +763,11 @@
      "nominal": 11.0
     },
     "25": null,
-    "30": null,
+    "30": {
+     "rate": 11.91,
+     "basis": "AER",
+     "nominal": 13.0
+    },
     "36": {
      "rate": 10.18,
      "basis": "AER",
@@ -780,21 +783,17 @@
      "basis": "nominal",
      "nominal": 9.75
     },
-    "100d": {
-     "rate": 11.45,
-     "basis": "AER",
-     "nominal": 11.0
-    },
+    "100d": null,
     "200d": {
-     "rate": 11.8,
+     "rate": 12.32,
      "basis": "AER",
-     "nominal": 11.5
+     "nominal": 12.0
     }
    },
    "error": null,
    "url": "https://www.sdb.lk/en/rates",
-   "read_at": "2026-12-31T19:05:09+00:00",
-   "tried_at": "2026-12-31T19:05:09+00:00"
+   "read_at": "2027-01-01T13:13:19+00:00",
+   "tried_at": "2027-01-01T13:13:19+00:00"
   },
   "RDB": {
    "rates": {
@@ -861,8 +860,8 @@
    },
    "error": null,
    "url": "https://www.rdb.lk/interest-rates/",
-   "read_at": "2026-12-31T19:05:09+00:00",
-   "tried_at": "2026-12-31T19:05:09+00:00"
+   "read_at": "2027-01-01T13:13:19+00:00",
+   "tried_at": "2027-01-01T13:13:19+00:00"
   }
  }
 }
