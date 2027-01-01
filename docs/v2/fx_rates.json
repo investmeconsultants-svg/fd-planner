@@ -1,8 +1,67 @@
 {
   "Commercial Bank": {
-    "rates": {},
-    "url": "https://www.combank.lk/rates-tariff",
-    "ok": false
+    "rates": {
+      "USD": {
+        "notes": [
+          328.06,
+          338.0
+        ],
+        "cheques": [
+          328.2,
+          338.0
+        ],
+        "tt": [
+          330.0,
+          338.0
+        ]
+      },
+      "EUR": {
+        "notes": [
+          343.76,
+          358.04
+        ],
+        "cheques": [
+          343.17,
+          358.04
+        ],
+        "tt": [
+          346.27,
+          358.04
+        ]
+      },
+      "GBP": {
+        "notes": [
+          413.84,
+          430.0
+        ],
+        "cheques": [
+          411.07,
+          430.0
+        ],
+        "tt": [
+          416.53,
+          430.0
+        ]
+      },
+      "AUD": {
+        "notes": [
+          209.83,
+          222.22
+        ],
+        "cheques": [
+          205.84,
+          222.22
+        ],
+        "tt": [
+          210.36,
+          222.22
+        ]
+      }
+    },
+    "ok": true,
+    "bank_date": null,
+    "read_at": "2027-01-01T21:05+05:30",
+    "url": "https://www.combank.lk/rates-tariff"
   },
   "DFCC Bank": {
     "rates": {
@@ -65,7 +124,7 @@
     },
     "ok": true,
     "bank_date": null,
-    "read_at": "2027-01-01T19:14+05:30",
+    "read_at": "2027-01-01T21:05+05:30",
     "url": "https://www.dfcc.lk/rates-and-tariff/exchange-rates"
   },
   "NSB": {
@@ -113,7 +172,7 @@
     },
     "ok": true,
     "bank_date": "31/12/2026",
-    "read_at": "2027-01-01T19:15+05:30",
+    "read_at": "2027-01-01T21:05+05:30",
     "url": "https://www.nsb.lk/rates-tarriffs/nsb-exchange-rates/"
   },
   "HNB": {
@@ -145,7 +204,7 @@
     },
     "ok": true,
     "bank_date": "2027-01-01",
-    "read_at": "2027-01-01T19:15+05:30",
+    "read_at": "2027-01-01T21:05+05:30",
     "url": "https://www.hnb.lk/exchange-rates"
   },
   "NDB": {
@@ -209,7 +268,7 @@
     },
     "ok": true,
     "bank_date": "2027-01-01",
-    "read_at": "2027-01-01T19:15+05:30",
+    "read_at": "2027-01-01T21:05+05:30",
     "url": "https://www.ndbbank.com/rates/exchange-rates"
   },
   "Seylan": {
@@ -218,9 +277,68 @@
     "ok": false
   },
   "Nations Trust": {
-    "rates": {},
-    "url": "https://www.nationstrust.com/exchange-rates",
-    "ok": false
+    "rates": {
+      "USD": {
+        "notes": [
+          326.45,
+          339.68
+        ],
+        "cheques": [
+          328.92,
+          339.68
+        ],
+        "tt": [
+          328.92,
+          339.68
+        ]
+      },
+      "GBP": {
+        "notes": [
+          411.68,
+          432.76
+        ],
+        "cheques": [
+          414.79,
+          432.76
+        ],
+        "tt": [
+          414.79,
+          432.76
+        ]
+      },
+      "EUR": {
+        "notes": [
+          339.2,
+          363.0
+        ],
+        "cheques": [
+          341.77,
+          363.0
+        ],
+        "tt": [
+          341.77,
+          363.0
+        ]
+      },
+      "AUD": {
+        "notes": [
+          208.82,
+          222.59
+        ],
+        "cheques": [
+          210.4,
+          222.59
+        ],
+        "tt": [
+          210.4,
+          222.59
+        ]
+      }
+    },
+    "ok": true,
+    "bank_date": null,
+    "read_at": "2027-01-01T21:06+05:30",
+    "url": "https://www.nationstrust.com/exchange-rates"
   },
   "Union Bank": {
     "rates": {
@@ -251,7 +369,7 @@
     },
     "ok": true,
     "bank_date": null,
-    "read_at": "2027-01-01T19:16+05:30",
+    "read_at": "2027-01-01T21:06+05:30",
     "url": "https://www.unionb.com/exchange-rates/"
   },
   "SDB": {
@@ -283,7 +401,7 @@
     },
     "ok": true,
     "bank_date": null,
-    "read_at": "2027-01-01T19:16+05:30",
+    "read_at": "2027-01-01T21:06+05:30",
     "url": "https://www.sdb.lk/en/rates"
   }
 }
