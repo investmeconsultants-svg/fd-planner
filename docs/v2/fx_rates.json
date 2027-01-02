@@ -67,64 +67,64 @@
     "rates": {
       "USD": {
         "notes": [
-          328.25,
-          340.25
+          328.1,
+          340.1
         ],
         "cheques": [
-          328.25,
-          339.0
+          328.1,
+          338.85
         ],
         "tt": [
-          329.5,
-          339.0
+          329.35,
+          338.85
         ]
       },
       "GBP": {
         "notes": [
-          412.71,
-          434.71
+          412.52,
+          434.52
         ],
         "cheques": [
-          413.21,
-          429.66
+          413.02,
+          429.47
         ],
         "tt": [
-          417.76,
-          429.66
+          417.57,
+          429.47
         ]
       },
       "AUD": {
         "notes": [
-          207.96,
-          224.96
+          207.85,
+          224.85
         ],
         "cheques": [
-          208.46,
-          221.46
+          208.35,
+          221.35
         ],
         "tt": [
-          211.46,
-          221.46
+          211.35,
+          221.35
         ]
       },
       "EUR": {
         "notes": [
-          341.33,
-          363.33
+          341.17,
+          363.17
         ],
         "cheques": [
-          341.83,
-          358.33
+          341.67,
+          358.17
         ],
         "tt": [
-          346.33,
-          358.33
+          346.17,
+          358.17
         ]
       }
     },
     "ok": true,
     "bank_date": null,
-    "read_at": "2027-01-01T21:40+05:30",
+    "read_at": "2027-01-02T17:46+05:30",
     "url": "https://www.dfcc.lk/rates-and-tariff/exchange-rates"
   },
   "NSB": {
@@ -172,7 +172,7 @@
     },
     "ok": true,
     "bank_date": "31/12/2026",
-    "read_at": "2027-01-01T21:40+05:30",
+    "read_at": "2027-01-02T17:46+05:30",
     "url": "https://www.nsb.lk/rates-tarriffs/nsb-exchange-rates/"
   },
   "HNB": {
@@ -204,7 +204,7 @@
     },
     "ok": true,
     "bank_date": "2027-01-01",
-    "read_at": "2027-01-01T21:40+05:30",
+    "read_at": "2027-01-02T17:47+05:30",
     "url": "https://www.hnb.lk/exchange-rates"
   },
   "NDB": {
@@ -267,8 +267,8 @@
       }
     },
     "ok": true,
-    "bank_date": "2027-01-01",
-    "read_at": "2027-01-01T21:40+05:30",
+    "bank_date": "2027-01-02",
+    "read_at": "2027-01-02T17:47+05:30",
     "url": "https://www.ndbbank.com/rates/exchange-rates"
   },
   "Seylan": {
@@ -369,7 +369,7 @@
     },
     "ok": true,
     "bank_date": null,
-    "read_at": "2027-01-01T21:41+05:30",
+    "read_at": "2027-01-02T17:47+05:30",
     "url": "https://www.unionb.com/exchange-rates/"
   },
   "SDB": {
@@ -401,7 +401,7 @@
     },
     "ok": true,
     "bank_date": null,
-    "read_at": "2027-01-01T21:41+05:30",
+    "read_at": "2027-01-02T17:48+05:30",
     "url": "https://www.sdb.lk/en/rates"
   }
 }
